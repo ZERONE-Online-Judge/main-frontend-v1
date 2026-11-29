@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ZOJ에서 알고리즘 대회에 참가하고, 문제를 만들고 검증하세요.">
+  <meta name="theme-color" content="#f6f7fb">
+  <link rel="icon" href="./assets/zoj-logo.png" type="image/png">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <title>ZOJ · 알고리즘 대회 플랫폼</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="ZOJ 홈">
+        <img src="./assets/zoj-logo.png" width="34" height="30" alt="">
+        <span>ZOJ</span>
+      </a>
+      <nav aria-label="주 메뉴">
+        <a href="#services">서비스</a>
+        <a href="#history">운영 이력</a>
+        <a class="support-link" href="https://contest.zoj.kr/support">지원 안내</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap main" id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">문제를 만들고,<br>코드로 겨룹니다.</h1>
+        <p>ZOJ는 문제 제작부터 대회 운영과 채점까지 연결하는 알고리즘 대회 플랫폼입니다.</p>
+        <a class="button button-light" href="#services">서비스 둘러보기</a>
+      </div>
+      <ol class="workflow" aria-label="대회 준비와 운영 절차">
+        <li class="flow-step"><span class="symbol symbol-editor" aria-hidden="true"></span><span>문제 제작과 검수</span></li>
+        <li class="flow-step"><span class="symbol symbol-contest" aria-hidden="true"></span><span>대회 운영과 참가</span></li>
+        <li class="flow-step"><span class="symbol symbol-check" aria-hidden="true"></span><span>자동 채점과 순위표</span></li>
+      </ol>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <h2 id="services-title">ZOJ 서비스</h2>
+      <div class="service-grid">
+{{available_services}}
+      </div>
+{{upcoming_services}}
+    </section>
+
+    <section class="section" id="history" aria-labelledby="history-title">
+      <h2 id="history-title">운영 이력</h2>
+      <ol class="events" aria-label="대회 운영 이력, 최신순">
+{{history}}
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>ZOJ · Zerone Online Judge</span>
+      <a href="https://contest.zoj.kr/support">지원 안내</a>
+    </div>
+  </footer>
+</body>
+</html>
