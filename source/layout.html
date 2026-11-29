@@ -10,11 +10,13 @@
   <link rel="stylesheet" href="/assets/contest-design-tokens.css">
 {{pageStyles}}
   <link rel="stylesheet" href="/assets/zoj-shared/v5/zoj-site-header.css">
+  <link rel="stylesheet" href="/assets/zoj-shared/v5/zoj-handle-enrollment.css">
   <link rel="stylesheet" href="/assets/spotlight.css">
   <script type="module" src="/assets/spotlight.js"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-service-links.js"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-site-footer.js"></script>
   <script type="module" src="/assets/site-session.js"></script>
+  <script type="module" src="/assets/zoj-shared/v5/zoj-handle-enrollment.js"></script>
 {{head}}
   <title>{{title}}</title>
 </head>
@@ -68,6 +70,7 @@
 {{body}}
   </main>
 
+  <zoj-handle-enrollment client="home" sso-origin="https://sso.zoj.kr" session-url="/api/main/v1/session"></zoj-handle-enrollment>
 {{footer}}
 </body>
 </html>

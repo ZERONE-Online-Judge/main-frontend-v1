@@ -11,11 +11,13 @@
   <link rel="stylesheet" href="/assets/legacy-base.css">
   <link rel="stylesheet" href="/assets/legacy-public.css">
   <link rel="stylesheet" href="/assets/zoj-shared/v5/zoj-site-header.css">
+  <link rel="stylesheet" href="/assets/zoj-shared/v5/zoj-handle-enrollment.css">
   <link rel="stylesheet" href="/assets/spotlight.css">
   <script type="module" src="/assets/spotlight.js"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-service-links.js"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-site-footer.js"></script>
   <script type="module" src="/assets/site-session.js"></script>
+  <script type="module" src="/assets/zoj-shared/v5/zoj-handle-enrollment.js"></script>
   <link rel="stylesheet" href="/assets/service-introduction.css">
   <title>ZOJ Home | 문제집 소개</title>
 </head>
@@ -109,6 +111,7 @@
     </div>
   </main>
 
+  <zoj-handle-enrollment client="home" sso-origin="https://sso.zoj.kr" session-url="/api/main/v1/session"></zoj-handle-enrollment>
   <zoj-site-footer product="home"></zoj-site-footer>
 </body>
 </html>

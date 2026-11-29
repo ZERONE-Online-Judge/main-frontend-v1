@@ -49,6 +49,8 @@ if (control) {
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) void refreshSession();
   });
+  window.addEventListener('zoj:handle-enrolled', refreshSession);
+  window.addEventListener('zoj:handle-session-ended', refreshSession);
   document.addEventListener('visibilitychange', refreshSession);
   void refreshSession();
 }

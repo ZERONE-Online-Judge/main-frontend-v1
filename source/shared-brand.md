@@ -13,6 +13,8 @@ python3 source/sync_shared_brand.py --check /path/to/contest /path/to/editor /pa
 
 Main의 `/api/main/v1/session`은 SSO의 `/api/header-session`에서 로그인 여부와 로그인한 본인의 아이디·이메일·프로필 이모지를 읽습니다. 대회와 에디터는 `profile-url`로 같은 정보를 읽고 `zoj-account-logout` 이벤트에서 기존 서비스 로그아웃 흐름을 실행합니다. 이 SSO 경로를 지원하는 릴리스를 먼저 배포합니다.
 
+`zoj-handle-enrollment.js`와 `zoj-handle-enrollment.css`는 아이디 등록이 필요한 기존 세션을 위한 공통 모달입니다. 서비스별 `client`와 설정된 `sso-origin`을 전달합니다. SSO의 등록 화면에서 중복 검사와 최종 확인을 진행하고, 완료 이벤트 `zoj:handle-enrolled`를 받으면 현재 페이지에서 세션을 다시 읽습니다. 공통 파일 두 개를 같은 버전으로 홈·대회·에디터·문제집·관리자에 적용합니다.
+
 공통 푸터는 모듈 `/assets/zoj-shared/v5/zoj-site-footer.js`와 `<zoj-site-footer product="home">`으로 표시합니다. 대회와 에디터는 각각 `contest`, `editor`를 사용하며, 서비스별 도움말·문의 주소는 해당 속성에 따라 결정됩니다. 서비스 이름과 주소는 `zoj-service-destinations.js`에서 관리합니다.
 
 각 홈에서 `zoj-public-notices.js`를 로드하고 `<zoj-public-notices>`를 삽입합니다. 같은 출처의 `GET /api/public/service-notices`로 공개 목록을 읽으며, 목록과 본문 링크는 Main으로 연결합니다. 에디터와 문제집은 이 읽기 경로만 Main의 공통 피드에 프록시합니다.
