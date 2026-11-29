@@ -21,7 +21,7 @@ def render_public(source, layout):
     pages = {}
     for path, (title, description, current) in PAGES.items():
         pages[path.lstrip("/") + "index.html"] = layout(
-            title=f"{title} · ZOJ",
+            title=title,
             description=description,
             head='<script type="module" src="/assets/legacy-public.js"></script>',
             body=f'    <div id="legacy-public">{rendered[path]}</div>',

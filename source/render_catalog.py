@@ -42,7 +42,7 @@ def navigation(current, *, mobile=False):
 def layout(*, title, description, head, body, current=None, legacy=False):
     page_styles = ['legacy-base.css', 'legacy-public.css'] if legacy else ['styles.css']
     return template("layout.html", {
-        "title": escape(title),
+        "title": escape(f"ZOJ Home | {title}" if title else "ZOJ Home"),
         "description": escape(description),
         "head": f"  {head}" if head else "",
         "pageStyles": "\n".join(f'  <link rel="stylesheet" href="/assets/{style}">' for style in page_styles),
@@ -88,7 +88,7 @@ def render(catalog):
         raise ValueError("Invalid service status")
     home = (SOURCE / "index.html").read_text(encoding="utf-8")
     pages = {"index.html": layout(
-        title="ZOJ · Zerone Online Judge",
+        title=None,
         description="대회, 에디터와 문제집을 둘러보고 공통 공지사항을 확인하세요.",
         head='<link rel="stylesheet" href="/assets/original-home.css">\n  <script type="module" src="/assets/original-home.js"></script>\n  <script type="module" src="/assets/zoj-shared/v5/zoj-public-notices.js"></script>',
         body=home,
@@ -100,7 +100,7 @@ def render(catalog):
             continue
         introduction = introductions[service_id]
         pages[f"services/{service_id}/index.html"] = layout(
-            title=f'{introduction["title"]} · ZOJ',
+            title=introduction["title"],
             description=introduction["introduction"],
             head='<link rel="stylesheet" href="/assets/service-introduction.css">',
             body=service_intro(service, introduction),
