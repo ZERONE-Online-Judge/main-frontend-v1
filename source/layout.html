@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#f6f7f2">
+  <link rel="icon" href="/assets/zoj-logo.png" type="image/png">
+  <link rel="stylesheet" href="/assets/zoj-shared/v1/zoj-brand-tokens.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/zoj-shared/v1/zoj-site-footer.js"></script>
+{{head}}
+  <title>{{title}}</title>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="ZOJ 홈">
+        <img src="/assets/zoj-logo.png" width="34" height="30" alt="">
+        <span>ZOJ</span>
+      </a>
+      <nav class="main-nav" aria-label="서비스 소개">
+{{navigation}}
+      </nav>
+      <a class="header-support" href="https://contest.zoj.kr/support">지원 안내</a>
+    </div>
+  </header>
+
+  <main id="main">
+{{body}}
+  </main>
+
+{{footer}}
+</body>
+</html>

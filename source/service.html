@@ -1,0 +1,19 @@
+    <section class="service-intro service-intro--{{id}}" aria-labelledby="service-title">
+      <div class="wrap service-intro-inner">
+        <div>
+          <a class="return-link" href="/#services"><span aria-hidden="true">←</span> ZOJ 서비스</a>
+          <h1 id="service-title">{{name}} 소개</h1>
+          <p>{{introduction}}</p>
+          {{action}}
+        </div>
+        {{featurePreview}}
+      </div>
+    </section>
+
+    <section class="wrap section service-detail" aria-labelledby="detail-heading">
+      <h2 id="detail-heading">{{detailsTitle}}</h2>
+      <div class="feature-grid">
+{{features}}
+      </div>
+    </section>
+{{extra}}

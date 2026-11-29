@@ -3,73 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ZOJ에서 알고리즘 대회에 참가하고, 문제를 만들고 검증하세요.">
-  <meta name="theme-color" content="#f6f7fb">
-  <link rel="icon" href="./assets/zoj-logo.png" type="image/png">
-  <link rel="stylesheet" href="./assets/styles.css">
-  <title>ZOJ · 알고리즘 대회 플랫폼</title>
+  <meta name="description" content="ZOJ Contest, Editor, Problems와 공개 대회를 확인하세요.">
+  <meta name="theme-color" content="#f6f7f2">
+  <link rel="icon" href="/assets/zoj-logo.png" type="image/png">
+  <link rel="stylesheet" href="/assets/zoj-shared/v1/zoj-brand-tokens.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/zoj-shared/v1/zoj-site-footer.js"></script>
+  <link rel="stylesheet" href="/assets/home-hero.css">
+  <script src="/assets/contests.js" defer></script>
+  <title>ZOJ · Zerone Online Judge</title>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="./" aria-label="ZOJ 홈">
-        <img src="./assets/zoj-logo.png" width="34" height="30" alt="">
+      <a class="brand" href="/" aria-label="ZOJ 홈">
+        <img src="/assets/zoj-logo.png" width="34" height="30" alt="">
         <span>ZOJ</span>
       </a>
-      <nav aria-label="주 메뉴">
-        <a href="#services">서비스</a>
-        <a href="#history">운영 이력</a>
-        <a class="support-link" href="https://contest.zoj.kr/support">지원 안내</a>
+      <nav class="main-nav" aria-label="서비스 소개">
+        <a href="/services/contest/">Contest</a>
+        <a href="/services/editor/">Editor</a>
+        <a href="/services/problems/">Problems</a>
       </nav>
+      <a class="header-support" href="https://contest.zoj.kr/support">지원 안내</a>
     </div>
   </header>
 
-  <main class="wrap main" id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">문제를 만들고,<br>코드로 겨룹니다.</h1>
-        <p>ZOJ는 문제 제작부터 대회 운영과 채점까지 연결하는 알고리즘 대회 플랫폼입니다.</p>
-        <a class="button button-light" href="#services">서비스 둘러보기</a>
+  <main id="main">
+    <section class="home-launch" aria-labelledby="home-launch-title">
+      <div class="home-launch-aurora" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="home-launch-heading">
+          <p>ZERONE ONLINE JUDGE</p>
+          <h1 id="home-launch-title">당신의 다음 프로그래밍 플랫폼</h1>
+          <p class="home-launch-description">문제 출제 · 코드 제출 · 자동 채점 · 스코어보드</p>
+        </div>
+        <div class="home-universe" aria-hidden="true">
+          <div class="home-universe-halo"></div>
+          <div class="home-orbit home-orbit-one"><i></i></div>
+          <div class="home-orbit home-orbit-two"><i></i></div>
+          <div class="home-monogram">Z<span>O</span>J<span class="home-monogram-dot"></span></div>
+          <div class="home-satellite is-code">
+            <span>&lt;/&gt;</span>
+            <div><small>C++17</small><strong>int main() { return 0; }</strong></div>
+          </div>
+          <div class="home-satellite is-result">
+            <span>✓</span>
+            <div><small>판정 예시</small><strong>Accepted</strong></div>
+          </div>
+          <span class="home-star is-first">✳</span>
+          <span class="home-star is-second">✦</span>
+          <span class="home-universe-coordinate">ZERONE<br>ONLINE JUDGE</span>
+        </div>
+        <div class="home-launch-bottom">
+          <a href="#services" class="home-about-link">ZOJ 알아보기 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <ol class="workflow" aria-label="대회 준비와 운영 절차">
-        <li class="flow-step"><span class="symbol symbol-editor" aria-hidden="true"></span><span>문제 제작과 검수</span></li>
-        <li class="flow-step"><span class="symbol symbol-contest" aria-hidden="true"></span><span>대회 운영과 참가</span></li>
-        <li class="flow-step"><span class="symbol symbol-check" aria-hidden="true"></span><span>자동 채점과 순위표</span></li>
-      </ol>
     </section>
 
-    <section class="section" id="services" aria-labelledby="services-title">
+    <section class="wrap section" id="services" aria-labelledby="services-title">
       <h2 id="services-title">ZOJ 서비스</h2>
       <div class="service-grid">
-        <article class="service-card">
-          <span class="service-icon symbol symbol-contest" aria-hidden="true"></span>
-          <div>
-            <h3>ZOJ Contest</h3>
-            <p>대회에 참가해 코드를 제출하거나, 대회를 열고 채점과 순위표를 운영하세요.</p>
+        <a class="service-card service-card--contest" href="/services/contest/" aria-labelledby="card-contest">
+          <div class="service-card-top">
+            <span class="service-icon symbol symbol-contest" aria-hidden="true"></span>
           </div>
-          <a class="button button-solid" href="https://contest.zoj.kr/contests">대회 목록</a>
-        </article>
-        <article class="service-card editor">
-          <span class="service-icon symbol symbol-editor" aria-hidden="true"></span>
-          <div>
-            <h3>ZOJ Editor</h3>
-            <p>문제를 함께 만들고, 테스트 데이터와 풀이를 검증해 대회에 쓸 패키지를 준비하세요.</p>
+          <h3 id="card-contest">ZOJ Contest</h3>
+          <p>대회에 참가해 코드를 제출하거나, 대회를 열고 채점과 순위표를 운영하세요.</p>
+          <span class="service-card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="service-card service-card--editor" href="/services/editor/" aria-labelledby="card-editor">
+          <div class="service-card-top">
+            <span class="service-icon symbol symbol-editor" aria-hidden="true"></span>
           </div>
-          <a class="button button-outline" href="https://editor.zoj.kr/">에디터 열기</a>
-        </article>
-      </div>
-      <article class="upcoming">
-        <span class="service-icon symbol symbol-problems" aria-hidden="true"></span>
-        <div>
-          <h3>ZOJ Problems</h3>
+          <h3 id="card-editor">ZOJ Editor</h3>
+          <p>문제를 함께 만들고, 테스트 데이터와 풀이를 검증해 대회에 쓸 패키지를 준비하세요.</p>
+          <span class="service-card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="service-card service-card--problems" href="/services/problems/" aria-labelledby="card-problems">
+          <div class="service-card-top">
+            <span class="service-icon symbol symbol-problems" aria-hidden="true"></span><span class="status">준비 중</span>
+          </div>
+          <h3 id="card-problems">ZOJ Problems</h3>
           <p>평소에도 알고리즘 문제를 풀고 문제집을 만들 수 있는 공간입니다.</p>
-        </div>
-        <span class="status">준비 중</span>
-      </article>
+          <span class="service-card-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
     </section>
 
-    <section class="section" id="history" aria-labelledby="history-title">
+    <section class="wrap section contest-preview" id="contests" aria-labelledby="contests-title" data-contest-feed>
+      <div class="section-heading">
+        <h2 id="contests-title">대회 목록</h2>
+        <a class="text-link" href="https://contest.zoj.kr/contests">전체 대회 보기 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="contest-feed-message" data-contest-message>
+        <p role="status" data-contest-status>ZOJ Contest에서 공개 대회를 확인할 수 있습니다.</p>
+        <button class="text-link" type="button" data-contest-retry hidden>다시 확인하기</button>
+      </div>
+      <ul class="contest-rows" aria-label="공개 대회" data-contest-items hidden></ul>
+    </section>
+
+    <section class="wrap section" id="history" aria-labelledby="history-title">
       <h2 id="history-title">운영 이력</h2>
       <ol class="events" aria-label="대회 운영 이력, 최신순">
         <li>
@@ -91,11 +126,6 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>ZOJ · Zerone Online Judge</span>
-      <a href="https://contest.zoj.kr/support">지원 안내</a>
-    </div>
-  </footer>
+  <zoj-site-footer></zoj-site-footer>
 </body>
 </html>
