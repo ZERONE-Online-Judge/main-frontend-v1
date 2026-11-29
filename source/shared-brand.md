@@ -1,6 +1,6 @@
 # ZOJ 공통 웹 디자인
 
-공통 헤더, 서비스 링크, 푸터와 디자인 토큰의 원본은 `dist/assets/zoj-shared/v5/`에 있습니다. Main에서는 원본을 바로 제공하며, 각 서비스는 `public/assets/zoj-shared/v5/`의 사본을 빌드에 포함합니다. 사용자 브라우저는 현재 접속한 서비스에서 파일을 내려받습니다.
+공통 자산의 원본은 `dist/assets/zoj-shared/`에 있습니다. 헤더 스타일시트는 `v6/zoj-site-header.css`를 사용하며, 서비스 링크, 푸터, 디자인 토큰 등 나머지 자산은 `v5/`에 있습니다. 각 서비스는 `public/assets/zoj-shared/`에 같은 버전의 파일을 포함합니다. 브라우저는 현재 접속한 서비스에서 파일을 내려받습니다.
 
 ```sh
 python3 source/sync_shared_brand.py /path/to/contest /path/to/editor /path/to/problems

@@ -5,8 +5,9 @@ from pathlib import Path
 import shutil
 
 
-ASSET_DIR = Path("assets/zoj-shared/v5")
+ASSET_DIR = Path("assets/zoj-shared")
 SOURCE = Path(__file__).resolve().parents[1] / "dist" / ASSET_DIR
+ACTIVE_VERSIONS = ("v5", "v6")
 
 
 def main():
@@ -21,17 +22,18 @@ def main():
 
     mismatches = []
     for repo in options.repos:
-        target = repo / "public" / ASSET_DIR
-        if not options.check:
-            target.mkdir(parents=True, exist_ok=True)
+        for version in ACTIVE_VERSIONS:
+            target = repo / "public" / ASSET_DIR / version
+            if not options.check:
+                target.mkdir(parents=True, exist_ok=True)
 
-        for asset in sorted(SOURCE.iterdir()):
-            copy = target / asset.name
-            if options.check:
-                if not copy.is_file() or copy.read_bytes() != asset.read_bytes():
-                    mismatches.append(str(copy))
-            else:
-                shutil.copyfile(asset, copy)
+            for asset in sorted((SOURCE / version).iterdir()):
+                copy = target / asset.name
+                if options.check:
+                    if not copy.is_file() or copy.read_bytes() != asset.read_bytes():
+                        mismatches.append(str(copy))
+                else:
+                    shutil.copyfile(asset, copy)
 
     if mismatches:
         parser.exit(1, "Shared brand files differ:\n" + "\n".join(mismatches) + "\n")
