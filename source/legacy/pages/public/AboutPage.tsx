@@ -259,12 +259,13 @@ export default function AboutPage() {
             <p className="experience-eyebrow">ZERONE ONLINE JUDGE</p>
             <h1 id="about-heading">ZOJ 소개</h1>
             <p className="experience-lead">
-              ZOJ는 문제 등록, 코드 제출, 자동 채점과 스코어보드를 제공하는
-              프로그래밍 대회 플랫폼입니다.
+              ZOJ에서는 프로그래밍 대회에 참가하거나 대회를 열고, 에디터에서
+              사용할 문제를 만들고 검증할 수 있습니다. 평소에 알고리즘을
+              연습할 수 있는 문제집도 준비하고 있습니다.
             </p>
             <div className="experience-actions">
-              <Link className="experience-button is-lime" to="https://contest.zoj.kr/contests">
-                대회 둘러보기 <Arrow />
+              <Link className="experience-button is-lime" reloadDocument to="/#home-explore">
+                서비스 둘러보기 <Arrow />
               </Link>
               <a className="experience-text-link" href="#about-coding-tests">
                 코딩 테스트부터 알아보기{' '}

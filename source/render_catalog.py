@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "source"
 DEFAULT_CATALOG = ROOT.parent / "main_backend_v1" / "zoj_main" / "catalog.json"
 SERVICE_IDS = {"contest", "editor", "problems"}
-FEED_SCRIPT = '<script src="/assets/contests.js" defer></script>'
 
 
 def template(filename, values):
@@ -22,30 +21,20 @@ def template(filename, values):
     return re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], text)
 
 
-def intro_url(service_id):
-    return f"/services/{service_id}/"
-
-
 def navigation(current, *, mobile=False):
     paths = (
         ("/about/", "about", "ZOJ 소개"),
         ("/services/contest/", "contest", "대회 소개"),
         ("/services/editor/", "editor", "에디터 소개"),
-        ("/services/problems/", "problems", "문제 소개"),
-        ("https://contest.zoj.kr/contests", "contests", "대회 목록"),
+        ("/services/problems/", "problems", "문제집 소개"),
         ("/notices/", "notices", "공지사항"),
         ("/judge-status/", "judge", "채점 안내"),
-        ("/support/", "support", "지원 안내"),
-        ("https://editor.zoj.kr/", "editor-shortcut", "에디터 바로가기"),
+        ("/support/help/", "support", "도움말"),
     )
     links = []
     for path, page, label in paths:
-        classes = "zoj-header__item"
         active = ' aria-current="page"' if page == current else ""
-        if page == "editor-shortcut":
-            classes += " zoj-header__item--shortcut"
-            label += ' <span aria-hidden="true">↗</span>'
-        link = f'<a href="{path}" class="{classes}"{active}>{label}</a>'
+        link = f'<a href="{path}" class="zoj-header__item"{active}>{label}</a>'
         links.append(f"          {link}" if mobile else f"          <li>{link}</li>")
     return "\n".join(links)
 
@@ -61,44 +50,33 @@ def layout(*, title, description, head, body, current=None, legacy=False):
         "body": body.rstrip(),
         "navigation": navigation(current),
         "mobileNavigation": navigation(current, mobile=True),
-        "footer": "  <zoj-site-footer></zoj-site-footer>",
+        "footer": '  <zoj-site-footer product="home"></zoj-site-footer>',
     })
 
 
-def service_intro(service, introduction, extra):
-    service_id = service["id"]
+def service_intro(service, introduction):
     if service["status"] == "in_preparation":
-        action = '<span class="status intro-status">준비 중</span>'
+        action = '<span class="hub-intro-status">준비 중</span>'
     else:
         link = urlsplit(service["url"])
         if link.scheme != "https" or not link.hostname or link.username or link.password:
-            raise ValueError(f"Invalid public URL for {service_id}")
+            raise ValueError(f'Invalid public URL for {service["id"]}')
         action = (
-            f'<a class="button button-solid" href="{escape(service["url"])}">'
+            f'<a class="experience-button is-lime" href="{escape(service["url"])}">'
             f'{escape(service["action"])} <span aria-hidden="true">↗</span></a>'
         )
-        if detail_url := introduction.get("detailUrl"):
-            detail = urlsplit(detail_url)
-            if detail_url != "/about/" and (detail.scheme != "https" or not detail.hostname or detail.username or detail.password):
-                raise ValueError(f"Invalid introduction URL for {service_id}")
-            action = (
-                f'<div class="intro-actions">{action}'
-                f'<a class="button intro-detail" href="{escape(detail_url)}">'
-                '자세한 소개 <span aria-hidden="true">↗</span></a></div>'
-            )
     preview = "".join(f"<li>{escape(step)}</li>" for step in introduction["preview"])
     return template("service.html", {
-        "id": service_id,
-        "name": escape(service["name"]),
+        "brand": escape(service["name"].upper()),
+        "title": escape(introduction["title"]),
         "introduction": escape(introduction["introduction"]),
         "action": action,
-        "featurePreview": f'<ol class="service-flow" aria-label="주요 기능">{preview}</ol>',
+        "featurePreview": f'<ol class="hub-intro-flow" aria-label="서비스 이용 흐름">{preview}</ol>',
         "detailsTitle": escape(introduction["detailsTitle"]),
         "features": "\n".join(
             f'        <article><h3>{escape(title)}</h3><p>{escape(detail)}</p></article>'
             for title, detail in introduction["features"]
         ),
-        "extra": extra.rstrip(),
     })
 
 
@@ -108,12 +86,11 @@ def render(catalog):
         raise ValueError("Catalog must contain the three ZOJ services")
     if any(service["status"] not in {"available", "in_preparation"} for service in services):
         raise ValueError("Invalid service status")
-    contests = (SOURCE / "contests.html").read_text(encoding="utf-8").rstrip()
     home = (SOURCE / "index.html").read_text(encoding="utf-8")
     pages = {"index.html": layout(
         title="ZOJ · Zerone Online Judge",
-        description="ZOJ Contest, Editor, Problems와 공개 대회를 확인하세요.",
-        head='<link rel="stylesheet" href="/assets/original-home.css">\n  <script type="module" src="/assets/original-home.js"></script>',
+        description="대회, 에디터와 문제집을 둘러보고 공통 공지사항을 확인하세요.",
+        head='<link rel="stylesheet" href="/assets/original-home.css">\n  <script type="module" src="/assets/original-home.js"></script>\n  <script type="module" src="/assets/zoj-shared/v4/zoj-public-notices.js"></script>',
         body=home,
     )}
     introductions = json.loads((SOURCE / "introductions.json").read_text(encoding="utf-8"))
@@ -122,13 +99,13 @@ def render(catalog):
         if service_id == "editor":
             continue
         introduction = introductions[service_id]
-        is_contest = service_id == "contest"
         pages[f"services/{service_id}/index.html"] = layout(
-            title=f'{service["name"]} 소개 · ZOJ',
+            title=f'{introduction["title"]} · ZOJ',
             description=introduction["introduction"],
-            head=FEED_SCRIPT if is_contest else "",
-            body=service_intro(service, introduction, contests if is_contest else ""),
+            head='<link rel="stylesheet" href="/assets/service-introduction.css">',
+            body=service_intro(service, introduction),
             current=service_id,
+            legacy=True,
         )
     pages.update(render_public(SOURCE, layout))
     pages["editor/index.html"] = pages["services/editor/index.html"]

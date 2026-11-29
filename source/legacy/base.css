@@ -32,3 +32,30 @@ body.legacy-public-page {
 .legacy-public-page .skip-link:focus {
   transform: none;
 }
+
+.home-service-help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 14px;
+}
+
+.home-service-help .home-service-help-links a {
+  margin-top: 0;
+  min-height: 40px;
+}
+
+@media (max-width: 767px) {
+  .support-faq-layout .home-service-help {
+    display: block;
+    grid-row: 2;
+    padding: 18px;
+    border: 1px solid var(--zoj-border);
+    border-radius: var(--zoj-radius-card);
+    background: var(--zoj-surface);
+  }
+
+  .home-service-help .support-large-mark {
+    display: none;
+  }
+}

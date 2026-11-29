@@ -1,19 +1,27 @@
-    <section class="service-intro service-intro--{{id}}" aria-labelledby="service-title">
-      <div class="wrap service-intro-inner">
-        <div>
-          <a class="return-link" href="/"><span aria-hidden="true">←</span> ZOJ 서비스</a>
-          <h1 id="service-title">{{name}} 소개</h1>
-          <p>{{introduction}}</p>
-          {{action}}
+    <div class="public-experience hub-introduction">
+      <section class="experience-hero public-hero" aria-labelledby="service-title">
+        <div class="public-hero-orbit" aria-hidden="true"></div>
+        <div class="public-hero-orbit is-two" aria-hidden="true"></div>
+        <div class="experience-container">
+          <div class="experience-hero-grid">
+            <div class="experience-hero-copy">
+              <p class="experience-eyebrow">{{brand}}</p>
+              <h1 id="service-title">{{title}}</h1>
+              <p class="experience-lead">{{introduction}}</p>
+              <div class="experience-actions">{{action}}</div>
+            </div>
+            <div class="hub-intro-preview">
+              {{featurePreview}}
+            </div>
+          </div>
         </div>
-        {{featurePreview}}
-      </div>
-    </section>
-
-    <section class="wrap section service-detail" aria-labelledby="detail-heading">
-      <h2 id="detail-heading">{{detailsTitle}}</h2>
-      <div class="feature-grid feature-grid--{{id}}">
+      </section>
+      <section class="experience-container experience-section" aria-labelledby="detail-heading">
+        <div class="experience-section-heading">
+          <h2 id="detail-heading">{{detailsTitle}}</h2>
+        </div>
+        <div class="hub-intro-features">
 {{features}}
-      </div>
-    </section>
-{{extra}}
+        </div>
+      </section>
+    </div>

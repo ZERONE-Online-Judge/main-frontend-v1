@@ -17,7 +17,7 @@ const common = {
 };
 const paths = [
   '/about/', '/services/editor/', '/notices/', '/judge-status/', '/support/',
-  '/support/guide/', '/support/rules/', '/support/help/', '/support/privacy/', '/support/contact/',
+  '/support/guide/', '/support/help/', '/support/privacy/', '/support/contact/',
 ];
 
 try {

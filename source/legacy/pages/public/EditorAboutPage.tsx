@@ -221,7 +221,7 @@ export default function EditorAboutPage() {
             <p className="experience-eyebrow editor-about-eyebrow">
               <span className="editor-about-new">NEW</span> ZOJ EDITOR
             </p>
-            <h1>ZOJ Editor 소개</h1>
+            <h1>에디터 소개</h1>
             <p className="experience-lead">
               지문·테스트·풀이를 작성하고 ZOJ 채점기로 검증하는 문제 제작
               도구입니다. 검증된 문제는 권한이 있는 ZOJ 대회에 등록할 수
@@ -232,7 +232,7 @@ export default function EditorAboutPage() {
                 {'</>'}
               </span>
               <span className="editor-about-entry-copy">
-                <strong>Editor 바로가기</strong>
+                <strong>에디터 열기</strong>
                 <span>문제·테스트·풀이 관리</span>
               </span>
               <ExperienceArrow />

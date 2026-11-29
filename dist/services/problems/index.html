@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="평소에도 알고리즘 문제를 풀고, 관심 있는 문제를 문제집으로 모아 볼 수 있는 공간을 준비하고 있습니다.">
+  <meta name="description" content="알고리즘 문제를 풀고, 관심 있는 문제를 문제셋으로 모아 연습할 수 있는 공간을 준비하고 있습니다.">
   <meta name="theme-color" content="#f6f7f2">
   <link rel="icon" href="/assets/zoj-logo.png" type="image/png">
-  <link rel="stylesheet" href="/assets/zoj-shared/v3/zoj-brand-tokens.css">
+  <link rel="stylesheet" href="/assets/zoj-shared/v4/zoj-brand-tokens.css">
   <link rel="stylesheet" href="/assets/contest-design-tokens.css">
-  <link rel="stylesheet" href="/assets/styles.css">
-  <link rel="stylesheet" href="/assets/zoj-shared/v3/zoj-site-header.css">
+  <link rel="stylesheet" href="/assets/legacy-base.css">
+  <link rel="stylesheet" href="/assets/legacy-public.css">
+  <link rel="stylesheet" href="/assets/zoj-shared/v4/zoj-site-header.css">
   <link rel="stylesheet" href="/assets/spotlight.css">
   <script type="module" src="/assets/spotlight.js"></script>
-  <script type="module" src="/assets/zoj-shared/v3/zoj-service-links.js"></script>
-  <script type="module" src="/assets/zoj-shared/v3/zoj-site-footer.js"></script>
-
-  <title>ZOJ Problems 소개 · ZOJ</title>
+  <script type="module" src="/assets/zoj-shared/v4/zoj-service-links.js"></script>
+  <script type="module" src="/assets/zoj-shared/v4/zoj-site-footer.js"></script>
+  <link rel="stylesheet" href="/assets/service-introduction.css">
+  <title>문제집 소개 · ZOJ</title>
 </head>
-<body id="top">
+<body id="top" class="zoj-product legacy-public-page">
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="zoj-header">
       <div class="zoj-header__inner">
@@ -40,33 +41,29 @@
           <a href="/about/" class="zoj-header__item">ZOJ 소개</a>
           <a href="/services/contest/" class="zoj-header__item">대회 소개</a>
           <a href="/services/editor/" class="zoj-header__item">에디터 소개</a>
-          <a href="/services/problems/" class="zoj-header__item" aria-current="page">문제 소개</a>
-          <a href="https://contest.zoj.kr/contests" class="zoj-header__item">대회 목록</a>
+          <a href="/services/problems/" class="zoj-header__item" aria-current="page">문제집 소개</a>
           <a href="/notices/" class="zoj-header__item">공지사항</a>
           <a href="/judge-status/" class="zoj-header__item">채점 안내</a>
-          <a href="/support/" class="zoj-header__item">지원 안내</a>
-          <a href="https://editor.zoj.kr/" class="zoj-header__item zoj-header__item--shortcut">에디터 바로가기 <span aria-hidden="true">↗</span></a>
+          <a href="/support/help/" class="zoj-header__item">도움말</a>
           </nav>
         </details>
         <div class="zoj-header__brand">
           <a class="zoj-header__home" href="/" aria-label="ZOJ 홈">
-            <img class="zoj-header__mark" src="/assets/zoj-shared/v3/zoj-mark.png" width="32" height="32" alt="">
+            <img class="zoj-header__mark" src="/assets/zoj-shared/v4/zoj-mark.png" width="32" height="32" alt="">
             <span class="zoj-header__name">ZOJ</span>
           </a>
           <a class="zoj-header__product" href="/" aria-label="홈">Home</a>
           <span class="zoj-header__description">프로그래밍 플랫폼</span>
         </div>
-        <nav class="zoj-header__nav zoj-header__nav--home" aria-label="주 메뉴">
+        <nav class="zoj-header__nav" aria-label="주 메뉴">
           <ul>
           <li><a href="/about/" class="zoj-header__item">ZOJ 소개</a></li>
           <li><a href="/services/contest/" class="zoj-header__item">대회 소개</a></li>
           <li><a href="/services/editor/" class="zoj-header__item">에디터 소개</a></li>
-          <li><a href="/services/problems/" class="zoj-header__item" aria-current="page">문제 소개</a></li>
-          <li><a href="https://contest.zoj.kr/contests" class="zoj-header__item">대회 목록</a></li>
+          <li><a href="/services/problems/" class="zoj-header__item" aria-current="page">문제집 소개</a></li>
           <li><a href="/notices/" class="zoj-header__item">공지사항</a></li>
           <li><a href="/judge-status/" class="zoj-header__item">채점 안내</a></li>
-          <li><a href="/support/" class="zoj-header__item">지원 안내</a></li>
-          <li><a href="https://editor.zoj.kr/" class="zoj-header__item zoj-header__item--shortcut">에디터 바로가기 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/support/help/" class="zoj-header__item">도움말</a></li>
           </ul>
         </nav>
         <div class="zoj-header__actions">
@@ -83,28 +80,37 @@
     </header>
 
   <main id="main">
-    <section class="service-intro service-intro--problems" aria-labelledby="service-title">
-      <div class="wrap service-intro-inner">
-        <div>
-          <a class="return-link" href="/"><span aria-hidden="true">←</span> ZOJ 서비스</a>
-          <h1 id="service-title">ZOJ Problems 소개</h1>
-          <p>평소에도 알고리즘 문제를 풀고, 관심 있는 문제를 문제집으로 모아 볼 수 있는 공간을 준비하고 있습니다.</p>
-          <span class="status intro-status">준비 중</span>
+    <div class="public-experience hub-introduction">
+      <section class="experience-hero public-hero" aria-labelledby="service-title">
+        <div class="public-hero-orbit" aria-hidden="true"></div>
+        <div class="public-hero-orbit is-two" aria-hidden="true"></div>
+        <div class="experience-container">
+          <div class="experience-hero-grid">
+            <div class="experience-hero-copy">
+              <p class="experience-eyebrow">ZOJ PROBLEMS</p>
+              <h1 id="service-title">문제집 소개</h1>
+              <p class="experience-lead">알고리즘 문제를 풀고, 관심 있는 문제를 문제셋으로 모아 연습할 수 있는 공간을 준비하고 있습니다.</p>
+              <div class="experience-actions"><span class="hub-intro-status">준비 중</span></div>
+            </div>
+            <div class="hub-intro-preview">
+              <ol class="hub-intro-flow" aria-label="서비스 이용 흐름"><li>문제 목록</li><li>문제셋</li><li>커뮤니티</li></ol>
+            </div>
+          </div>
         </div>
-        <ol class="service-flow" aria-label="주요 기능"><li>문제 목록</li><li>문제집</li><li>커뮤니티</li></ol>
-      </div>
-    </section>
-
-    <section class="wrap section service-detail" aria-labelledby="detail-heading">
-      <h2 id="detail-heading">준비 중인 기능</h2>
-      <div class="feature-grid feature-grid--problems">
+      </section>
+      <section class="experience-container experience-section" aria-labelledby="detail-heading">
+        <div class="experience-section-heading">
+          <h2 id="detail-heading">준비 중인 기능</h2>
+        </div>
+        <div class="hub-intro-features">
         <article><h3>문제 풀이</h3><p>공개된 알고리즘 문제를 찾아 풀고 채점 결과를 확인합니다.</p></article>
-        <article><h3>커스텀 문제집</h3><p>주제나 난이도에 맞춰 문제를 모아 학습용 문제집을 만듭니다.</p></article>
+        <article><h3>문제셋</h3><p>주제나 난이도에 맞게 원하는 문제를 모아 나만의 문제셋을 만듭니다.</p></article>
         <article><h3>문제 등록과 커뮤니티</h3><p>Editor에서 제작한 문제를 검토 후 공개하고 풀이에 관한 질문을 나눕니다.</p></article>
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <zoj-site-footer></zoj-site-footer>
+  <zoj-site-footer product="home"></zoj-site-footer>
 </body>
 </html>

@@ -1,223 +1,58 @@
+import { createElement } from 'react';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import HomeHero from './HomeHero';
-import {
-  ExperienceArrow,
-  ExperienceReveal,
-} from '@/components/common/PublicExperience';
-import ContestListItem from '@/components/ui/ContestListItem';
-import { contestAccessPhase } from '@/domains/contestAdministration/logic';
-import { toContestCardData } from '@/domains/contestAdministration/presentation';
-import '@/pages/public/ContestsPage.css';
+import { ExperienceArrow, ExperienceReveal } from '@/components/common/PublicExperience';
 import './MainPage.css';
-import { usePublicFeed } from '@/usePublicFeed';
 
-const shortcuts = [
+const services = [
   {
-    number: '01',
-    title: '서비스 소개',
-    description: 'ZOJ의 기능과 운영 이력입니다.',
-    to: '/about/',
-    label: 'ZOJ 소개',
-    symbol: 'asterisk',
+    title: '대회',
+    description: '프로그래밍 대회에 참가하거나 코드 제출, 채점과 순위표를 운영하세요.',
+    href: '/services/contest/',
+    icon: 'people',
   },
   {
-    number: '02',
-    title: '참가 안내',
-    description: '로그인, 문제 제출, 결과 확인 방법입니다.',
-    to: '/support/',
-    label: '참가 방법',
-    symbol: 'arrowUpRight',
+    title: '에디터',
+    description: '지문과 테스트를 작성하고 풀이를 검증해 대회에 사용할 문제를 만드세요.',
+    href: '/services/editor/',
+    icon: 'code',
   },
   {
-    number: '03',
-    title: '채점 안내',
-    description: '채점 서버 상태와 판정 기준을 확인합니다.',
-    to: '/judge-status/',
-    label: '채점 안내',
-    symbol: 'code',
+    title: '문제집',
+    description: '알고리즘 문제를 풀고 원하는 문제를 모아 나만의 문제셋을 만들 수 있어요.',
+    href: '/services/problems/',
+    icon: 'list',
+    upcoming: true,
   },
 ] as const;
 
 export default function MainPage() {
-  const noticesQuery = usePublicFeed('/api/public/service-notices', 'items');
-  const contestsQuery = usePublicFeed('/api/public/contests');
-  const notices = [...(noticesQuery.data ?? [])]
-    .sort(
-      (a, b) =>
-        Number(b.emergency) - Number(a.emergency) ||
-        new Date(b.published_at).getTime() - new Date(a.published_at).getTime(),
-    )
-    .slice(0, 5);
-  const phaseOrder = { running: 0, before: 1, schedule_tbd: 2, ended: 3 };
-  const contests = [...(contestsQuery.data ?? [])]
-    .sort((a, b) => {
-      const aPhase = contestAccessPhase(a),
-        bPhase = contestAccessPhase(b);
-      return (
-        phaseOrder[aPhase] - phaseOrder[bPhase] ||
-        (aPhase === 'before'
-          ? new Date(a.start_at).getTime() - new Date(b.start_at).getTime()
-          : new Date(b.start_at).getTime() - new Date(a.start_at).getTime())
-      );
-    })
-    .slice(0, 4);
   return (
-    <div className="public-experience contest-directory home-experience">
+    <div className="public-experience home-experience">
       <HomeHero />
       <section
-        className="experience-container home-explore"
+        className="experience-container experience-section home-explore"
         id="home-explore"
-        aria-label="ZOJ 둘러보기"
+        aria-labelledby="home-services-title"
       >
+        <div className="experience-section-heading">
+          <h2 id="home-services-title">ZOJ 서비스</h2>
+        </div>
         <ExperienceReveal className="home-shortcuts">
-          {shortcuts.map((item) => (
-            <a key={item.to} href={item.to}>
+          {services.map((item) => (
+            <a key={item.href} href={item.href}>
               <div>
-                <span>
-                  {item.number} / {item.label}
-                </span>
-                <i aria-hidden="true">
-                  <InterfaceIcon name={item.symbol} />
-                </i>
+                <i aria-hidden="true"><InterfaceIcon name={item.icon} /></i>
+                {'upcoming' in item && <span className="home-service-status">준비 중</span>}
               </div>
-              <h2>{item.title}</h2>
+              <h3>{item.title}</h3>
               <p>{item.description}</p>
-              <span className="home-shortcut-arrow">
-                <ExperienceArrow />
-              </span>
+              <span className="home-shortcut-arrow"><ExperienceArrow /></span>
             </a>
           ))}
         </ExperienceReveal>
       </section>
-      <section className="experience-container experience-section home-contests">
-        <div className="experience-section-heading">
-          <div>
-            <p className="experience-eyebrow">CONTESTS</p>
-            <h2>대회 목록</h2>
-          </div>
-          <a className="experience-text-link" href="https://contest.zoj.kr/contests">
-            전체 대회 보기 <ExperienceArrow />
-          </a>
-        </div>
-        {contestsQuery.isPending ? (
-          <p className="home-feed-message" role="status">
-            대회 일정을 불러오는 중입니다.
-          </p>
-        ) : null}
-        {contestsQuery.isError ? (
-          <div className="home-feed-message is-error" role="alert">
-            <p>대회 정보를 불러오지 못했습니다.</p>
-            <button
-              type="button"
-              disabled={contestsQuery.isFetching}
-              onClick={() => void contestsQuery.refetch()}
-            >
-              다시 확인하기 <InterfaceIcon name="refresh" />
-            </button>
-          </div>
-        ) : null}
-        {contests.length ? (
-          <ul className="home-contest-list">
-            {contests.map((contest) => {
-              const phase = contestAccessPhase(contest);
-              return (
-                <ContestListItem
-                  key={contest.contest_id}
-                  {...toContestCardData(contest)}
-                  directoryMeta={{
-                    phase:
-                      phase === 'running'
-                        ? 'running'
-                        : phase === 'ended'
-                          ? 'ended'
-                          : 'upcoming',
-                    startAt: contest.start_at,
-                    endAt: contest.end_at,
-                    scheduleTbd: phase === 'schedule_tbd',
-                  }}
-                />
-              );
-            })}
-          </ul>
-        ) : !contestsQuery.isPending && !contestsQuery.isError ? (
-          <div className="home-feed-message">
-            <span aria-hidden="true">
-              <InterfaceIcon name="asterisk" />
-            </span>
-            <h3>공개된 대회가 없습니다.</h3>
-            <p>공개된 대회는 이 목록에 표시됩니다.</p>
-          </div>
-        ) : null}
-      </section>
-      <section
-        className="experience-soft-section"
-        aria-labelledby="home-notice-heading"
-      >
-        <div className="experience-container experience-section home-news">
-          <div className="home-news-heading">
-            <div>
-              <h2 id="home-notice-heading">공지사항</h2>
-              <p>서비스 업데이트와 점검 안내</p>
-            </div>
-            <a href="/notices/" className="experience-text-link">
-              전체 보기 <ExperienceArrow />
-            </a>
-          </div>
-          <div>
-            {noticesQuery.isPending ? (
-              <p className="home-feed-message" role="status">
-                공지사항을 불러오는 중입니다.
-              </p>
-            ) : null}
-            {noticesQuery.isError ? (
-              <div className="home-feed-message is-error" role="alert">
-                <p>공지사항을 불러오지 못했습니다.</p>
-                <button
-                  type="button"
-                  disabled={noticesQuery.isFetching}
-                  onClick={() => void noticesQuery.refetch()}
-                >
-                  다시 확인하기 <InterfaceIcon name="refresh" />
-                </button>
-              </div>
-            ) : null}
-            {notices.length ? (
-              <ul className="home-notice-list">
-                {notices.map((notice) => (
-                  <li key={notice.service_notice_id}>
-                    <a
-                      href={`/notices/${encodeURIComponent(notice.service_notice_id)}`}
-                    >
-                      <span
-                        className={`home-notice-badge ${notice.emergency ? 'is-emergency' : ''}`}
-                      >
-                        {notice.emergency ? '긴급' : '공지'}
-                      </span>
-                      <h3>{notice.title}</h3>
-                      <time dateTime={notice.published_at}>
-                        {new Intl.DateTimeFormat('ko-KR', {
-                          year: 'numeric',
-                          month: '2-digit',
-                          day: '2-digit',
-                        }).format(new Date(notice.published_at))}
-                      </time>
-                      <ExperienceArrow />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : !noticesQuery.isPending && !noticesQuery.isError ? (
-              <div className="home-feed-message">
-                <h3>등록된 공지사항이 없습니다.</h3>
-                <p>이용 방법은 지원 안내에서 확인할 수 있습니다.</p>
-                <a href="/support/" className="experience-text-link">
-                  지원 안내 <ExperienceArrow />
-                </a>
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </section>
+      {createElement('zoj-public-notices')}
     </div>
   );
 }

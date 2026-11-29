@@ -6,7 +6,7 @@
 python3 -m http.server 8120 --bind 0.0.0.0 --directory dist
 ```
 
-기존 홈과 공개 페이지를 빌드 시 HTML로 미리 렌더링합니다. 브라우저에서는 이스터에그, 공개 목록과 공지 검색, 채점 안내 예시와 지원 양식을 연결합니다. 대회 소개의 공개 대회 목록은 Main API의 `/api/main/v1/contests`에서 가져옵니다.
+기존 홈과 공개 페이지를 빌드 시 HTML로 미리 렌더링합니다. 브라우저에서는 이스터에그, 공통 공지와 공지 검색, 채점 안내 예시와 문의 양식을 연결합니다. 대회 목록과 대회 지원 페이지는 대회 서비스에서 제공합니다.
 
 서비스 카탈로그의 원본은 Main Backend의 `zoj_main/catalog.json`입니다. 공개 페이지와 이력·안내 콘텐츠는 [`source/legacy/`](source/legacy/)에서 관리합니다. 두 저장소를 같은 디렉터리에 `main_frontend_v1`, `main_backend_v1` 이름으로 체크아웃하고, 원본이 바뀌면 아래 명령으로 배포용 HTML도 갱신합니다.
 

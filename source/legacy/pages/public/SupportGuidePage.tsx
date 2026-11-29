@@ -15,7 +15,6 @@ import {
 import './PublicExperience.css';
 import { createPublicContactInquiry } from '@/domains/serviceCommunication/api';
 import {
-  operatorGuideSteps,
   supportSections,
   type SupportTabId,
 } from '@/data/supportGuideContent';
@@ -30,7 +29,7 @@ const emptyContactForm = {
 };
 
 function supportPath(tabId: SupportTabId) {
-  return tabId === 'guide' ? '/support' : `/support/${tabId}`;
+  return `/support/${tabId}/`;
 }
 
 export default function SupportGuidePage() {
@@ -43,8 +42,9 @@ export default function SupportGuidePage() {
     (section) => section.id === requestedTab,
   )
     ? (requestedTab as SupportTabId)
-    : 'guide';
+    : 'help';
   const activeTab = initialTab;
+  const serviceContext = searchParams.get('service') === 'editor' ? '에디터' : null;
   const [contactForm, setContactForm] = useState(emptyContactForm);
   const [contactMessage, setContactMessage] = useState('');
   const activeSection =
@@ -59,7 +59,7 @@ export default function SupportGuidePage() {
   const contactMutation = useMutation({
     mutationFn: () =>
       createPublicContactInquiry({
-        title: contactForm.title.trim(),
+        title: serviceContext ? `[${serviceContext}] ${contactForm.title.trim()}` : contactForm.title.trim(),
         sender_name: contactForm.senderName.trim(),
         sender_email: contactForm.senderEmail.trim(),
         body: contactForm.body.trim(),
@@ -93,9 +93,9 @@ export default function SupportGuidePage() {
         <div className="experience-hero-grid">
           <div className="experience-hero-copy">
             <p className="experience-eyebrow">ZOJ</p>
-            <h1>지원 안내</h1>
+            <h1>ZOJ 도움말</h1>
             <p className="experience-lead">
-              이용 방법, 참가 규정, 자주 묻는 질문과 문의 양식을 제공합니다.
+              공통 계정과 서비스 이용 방법을 확인하고, 도움이 필요하면 문의를 남겨 주세요.
             </p>
             <a className="experience-text-link" href="#support-content">
               필요한 안내 찾아보기 <ExperienceArrow />
@@ -104,19 +104,19 @@ export default function SupportGuidePage() {
           <div className="support-art" aria-hidden="true">
             <div className="support-art-orbit" />
             <div className="support-art-card back">
-              <span>ZOJ GUIDE</span>
+              <span>ZOJ HELP</span>
               <i />
               <i />
               <i />
             </div>
             <div className="support-art-card front">
               <span className="support-art-mark">?</span>
-              <strong>이용안내</strong>
-              <p>로그인·대회 참가·코드 제출</p>
+              <strong>ZOJ 도움말</strong>
+              <p>서비스 이동 · 공통 계정 · 문의</p>
               <div>
                 <span>로그인</span>
-                <span>대회 참여</span>
-                <span>코드 제출</span>
+                <span>서비스 이동</span>
+                <span>문의</span>
               </div>
             </div>
             <div className="support-art-ticket">
@@ -124,7 +124,7 @@ export default function SupportGuidePage() {
                 <InterfaceIcon name="check" />
               </span>
               <div>
-                준비됐나요?<small>LET’S GET STARTED</small>
+                어떤 도움이 필요하신가요?
               </div>
               <span>
                 <InterfaceIcon name="arrowUpRight" />
@@ -141,7 +141,7 @@ export default function SupportGuidePage() {
         <div className="experience-container">
           <div
             role="tablist"
-            aria-label="지원 안내 메뉴"
+            aria-label="ZOJ 도움말 메뉴"
             onKeyDown={(event) => {
               if (
                 !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
@@ -216,84 +216,9 @@ export default function SupportGuidePage() {
               <p>{activeSection.description}</p>
             </div>
 
-            {activeTab === 'guide' ? (
-              <>
-                <ol className="support-steps">
-                  {activeSection.groups.map((group, i) => (
-                    <li key={group.title}>
-                      <div className="support-step-number">0{i + 1}</div>
-                      <div>
-                        <h3>{group.title}</h3>
-                        {group.items.map((item) => (
-                          <p key={item}>{item}</p>
-                        ))}
-                      </div>
-                      <span className="support-step-icon" aria-hidden="true">
-                        <InterfaceIcon
-                          name={(['arrowUpRight', 'code', 'check'] as const)[i]}
-                        />
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-                <div className="support-guide-links">
-                  <Link to="https://contest.zoj.kr/contests" className="experience-button is-dark">
-                    대회 둘러보기 <ExperienceArrow />
-                  </Link>
-                  <Link reloadDocument to="/judge-status" className="experience-text-link">
-                    채점 서버 상태 확인 <ExperienceArrow />
-                  </Link>
-                </div>
-                <section className="support-operator">
-                  <div>
-                    <p className="experience-eyebrow">FOR ORGANIZERS</p>
-                    <h2>
-                      대회를 만드는
-                      <br />
-                      사람들을 위해.
-                    </h2>
-                    <p>부여받은 권한에 따라 운영 메뉴가 표시됩니다.</p>
-                  </div>
-                  <ol>
-                    {operatorGuideSteps.map((step, i) => (
-                      <li key={step.title}>
-                        <span>0{i + 1}</span>
-                        <div>
-                          <h3>{step.title}</h3>
-                          <p>{step.description}</p>
-                          {i === 0 ? (
-                            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
-                              <Link
-                                className="experience-text-link"
-                                to="/support/contact"
-                              >
-                                대회 개설 문의 <ExperienceArrow />
-                              </Link>
-                              <a
-                                className="experience-text-link"
-                                href={`mailto:zoj.service@gmail.com?subject=${encodeURIComponent('ZOJ 대회 개설 문의')}`}
-                              >
-                                이메일 보내기 <ExperienceArrow />
-                              </a>
-                            </div>
-                          ) : null}
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-                <div className="support-inline-note">
-                  <strong>대회가 끝나도 배움은 계속돼요.</strong>
-                  <p>
-                    운영진이 공개한 문제와 해설을 다시 살펴보세요. 모의채점이
-                    허용된 대회에서는 순위에 영향을 주지 않고 코드를 실행해 볼
-                    수 있습니다.
-                  </p>
-                </div>
-              </>
-            ) : activeTab === 'help' ? (
+            {activeTab === 'help' ? (
               <div className="support-faq-layout">
-                <aside>
+                <aside className="home-service-help">
                   <span className="support-large-mark" aria-hidden="true">
                     ?
                   </span>
@@ -302,10 +227,15 @@ export default function SupportGuidePage() {
                     <br />
                     하나씩 풀어볼까요?
                   </h3>
-                  <p>대회 문제에 관한 질문은 해당 대회 게시판에 남겨 주세요.</p>
-                  <Link className="experience-text-link" reloadDocument to="/judge-status">
-                    현재 채점 상태 <ExperienceArrow />
-                  </Link>
+                  <p>대회 참가나 문제 제작에 관한 질문은 각 서비스 도움말에서 확인할 수 있습니다.</p>
+                  <div className="home-service-help-links">
+                    <a className="experience-text-link" href="https://contest.zoj.kr/support/help">
+                      대회 도움말 <ExperienceArrow />
+                    </a>
+                    <a className="experience-text-link" href="https://editor.zoj.kr/help">
+                      에디터 도움말 <ExperienceArrow />
+                    </a>
+                  </div>
                 </aside>
                 <div className="support-faq">
                   {activeSection.groups.map((group, i) => (
@@ -324,35 +254,6 @@ export default function SupportGuidePage() {
                   ))}
                 </div>
               </div>
-            ) : activeTab === 'rules' ? (
-              <>
-                <div className="support-rules">
-                  {activeSection.groups.map((group, i) => (
-                    <section key={group.title}>
-                      <span className="support-rule-index">0{i + 1} /</span>
-                      <div className="support-rule-art" aria-hidden="true">
-                        <InterfaceIcon
-                          name={
-                            (['exchange', 'clock', 'arrowUpRight'] as const)[i]
-                          }
-                        />
-                      </div>
-                      <h3>{group.title}</h3>
-                      {group.items.map((item) => (
-                        <p key={item}>{item}</p>
-                      ))}
-                    </section>
-                  ))}
-                </div>
-                <div className="support-inline-note">
-                  <strong>대회별 안내도 꼭 확인해 주세요.</strong>
-                  <p>
-                    참가 자격, 허용 자료, 순위 산정 등 세부 규정은 대회마다 다를
-                    수 있습니다. 해당 대회 공지와 운영진 안내를 함께 확인해
-                    주세요.
-                  </p>
-                </div>
-              </>
             ) : activeTab === 'privacy' ? (
               <div className="support-privacy">
                 <aside>
@@ -409,7 +310,7 @@ export default function SupportGuidePage() {
                   <ul>
                     <li>어떤 화면에서 문제가 생겼나요?</li>
                     <li>어떤 동작을 했을 때 발생했나요?</li>
-                    <li>대회명이나 제출번호가 있나요?</li>
+                    <li>어떤 서비스와 주소를 이용하셨나요?</li>
                   </ul>
                   <p>비밀번호나 인증번호는 적지 않아도 됩니다.</p>
                   <div className="support-contact-email">
@@ -434,7 +335,7 @@ export default function SupportGuidePage() {
                     <legend className="sr-only">서비스 문의 내용</legend>
                     <div className="support-form-heading">
                       <h3>문의 남기기</h3>
-                      <span>모든 항목을 입력해 주세요</span>
+                      <span>{serviceContext ? `문의 대상 · ${serviceContext}` : '모든 항목을 입력해 주세요'}</span>
                     </div>
                     <ContactInput
                       label="제목"

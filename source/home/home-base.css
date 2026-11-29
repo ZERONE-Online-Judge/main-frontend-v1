@@ -11,41 +11,6 @@ body:has(#home-app) > main {
   font-family: inherit;
 }
 
-:where(#home-app) :is(ul, ol) {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-#home-app .directory-card {
-  overflow: hidden;
-}
-
-#home-app .directory-card > a {
-  display: block;
-}
-
-#home-app .contest-visibility-tag {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 6px;
-  padding: 4px 12px;
-  background: #ecfdf5;
-  color: #047857;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-#home-app .contest-visibility-tag[data-visibility='private'] {
-  background: #fffbeb;
-  color: #92400e;
-}
-
-#home-app .contest-visibility-tag[data-visibility='operators'] {
-  background: #f5f3ff;
-  color: #6d28d9;
-}
-
 .home-launch-heading > p {
   line-height: 1.5;
 }
