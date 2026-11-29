@@ -1,7 +1,6 @@
 """Render the static Main pages from the shared public catalog."""
 
 import argparse
-from datetime import date
 from html import escape
 import json
 from pathlib import Path
@@ -27,55 +26,35 @@ def intro_url(service_id):
     return f"/services/{service_id}/"
 
 
-def service_card(service):
-    service_id = service["id"]
-    name = escape(service["name"])
-    description = escape(service["description"])
-    status = '<span class="status">준비 중</span>' if service["status"] == "in_preparation" else ""
-    return f'''        <a class="service-card service-card--{service_id}" href="{intro_url(service_id)}" aria-labelledby="card-{service_id}">
-          <div class="service-card-top">
-            <span class="service-icon symbol symbol-{service_id}" aria-hidden="true"></span>{status}
-          </div>
-          <h3 id="card-{service_id}">{name}</h3>
-          <p>{description}</p>
-          <span class="service-card-arrow" aria-hidden="true">→</span>
-        </a>'''
-
-
-def history_item(item):
-    day = date.fromisoformat(item["date"])
-    team_count = int(item["team_count"])
-    return f'''        <li>
-          <time datetime="{day.isoformat()}">{day:%Y.%m.%d}</time>
-          <div><h3>{escape(item['name'])}</h3><p>{escape(item['organization'])}</p></div>
-          <span class="teams">{team_count}팀 참가</span>
-        </li>'''
-
-
-def navigation(services, current):
-    links = []
-    for service in services:
-        service_id = service["id"]
-        active = ' aria-current="page"' if service_id == current else ""
-        label = escape(service["name"].removeprefix("ZOJ "))
-        links.append(f'        <a href="{intro_url(service_id)}"{active}>{label}</a>')
-    for path, page, label in (
+def navigation(current, *, mobile=False):
+    paths = (
+        ("/about/", "about", "ZOJ 소개"),
+        ("/services/editor/", "editor", "Editor 소개"),
+        ("https://contest.zoj.kr/contests", "contests", "대회 목록"),
         ("/notices/", "notices", "공지사항"),
         ("/judge-status/", "judge", "채점 안내"),
         ("/support/", "support", "지원 안내"),
-    ):
-        active = ' aria-current="page"' if page == current else ""
-        links.append(f'        <a href="{path}"{active}>{label}</a>')
+        ("https://editor.zoj.kr/", "editor-shortcut", "에디터 바로가기"),
+    )
+    links = []
+    for path, page, label in paths:
+        attrs = ' class="is-active" aria-current="page"' if page == current else ""
+        if page == "editor-shortcut":
+            attrs = ' class="site-nav-shortcut"'
+            label += ' <span aria-hidden="true">↗</span>'
+        link = f'<a href="{path}"{attrs}>{label}</a>'
+        links.append(f"          {link}" if mobile else f"          <li>{link}</li>")
     return "\n".join(links)
 
 
-def layout(*, services, title, description, head, body, current=None):
+def layout(*, title, description, head, body, current=None):
     return template("layout.html", {
         "title": escape(title),
         "description": escape(description),
         "head": f"  {head}" if head else "",
         "body": body.rstrip(),
-        "navigation": navigation(services, current),
+        "navigation": navigation(current),
+        "mobileNavigation": navigation(current, mobile=True),
         "footer": "  <zoj-site-footer></zoj-site-footer>",
     })
 
@@ -124,17 +103,11 @@ def render(catalog):
     if any(service["status"] not in {"available", "in_preparation"} for service in services):
         raise ValueError("Invalid service status")
     contests = (SOURCE / "contests.html").read_text(encoding="utf-8").rstrip()
-    history = sorted(catalog["history"], key=lambda item: item["date"], reverse=True)
-    home = template("index.html", {
-        "services": "\n".join(service_card(service) for service in services),
-        "history": "\n".join(history_item(item) for item in history),
-        "contests": contests,
-    })
+    home = (SOURCE / "index.html").read_text(encoding="utf-8")
     pages = {"index.html": layout(
-        services=services,
         title="ZOJ · Zerone Online Judge",
         description="ZOJ Contest, Editor, Problems와 공개 대회를 확인하세요.",
-        head='<link rel="stylesheet" href="/assets/home-hero.css">\n  ' + FEED_SCRIPT,
+        head='<link rel="stylesheet" href="/assets/original-home.css">\n  <script type="module" src="/assets/original-home.js"></script>',
         body=home,
     )}
     introductions = json.loads((SOURCE / "introductions.json").read_text(encoding="utf-8"))
@@ -143,14 +116,13 @@ def render(catalog):
         introduction = introductions[service_id]
         is_contest = service_id == "contest"
         pages[f"services/{service_id}/index.html"] = layout(
-            services=services,
             title=f'{service["name"]} 소개 · ZOJ',
             description=introduction["introduction"],
             head=FEED_SCRIPT if is_contest else "",
             body=service_intro(service, introduction, contests if is_contest else ""),
             current=service_id,
         )
-    pages.update(render_public(services, template, layout))
+    pages.update(render_public(template, layout))
     pages["editor/index.html"] = pages["services/editor/index.html"]
     return pages
 

@@ -130,14 +130,13 @@ def judge_values():
     }
 
 
-def render_public(services, template, layout):
+def render_public(template, layout):
     pages = {}
     def add(path, title, description, filename, values=None, script=False, current=None):
         head = PUBLIC_STYLES + ("\n  " + PUBLIC_SCRIPT if script else "")
         if filename == "judge.html":
             head += '\n  <script type="module" src="/assets/judge-benchmarks.js"></script>'
         pages[path] = layout(
-            services=services,
             title=f"{title} · ZOJ",
             description=description,
             head=head,
@@ -145,7 +144,7 @@ def render_public(services, template, layout):
             current=current,
         )
 
-    add("about/index.html", "ZOJ 소개", "ZOJ의 서비스와 프로그래밍 대회 운영 이력을 확인하세요.", "about.html", {"history": about_history()})
+    add("about/index.html", "ZOJ 소개", "ZOJ의 서비스와 프로그래밍 대회 운영 이력을 확인하세요.", "about.html", {"history": about_history()}, current="about")
     support = read_json("support-content.json")
     for section in support["supportSections"]:
         path = support_path(section["id"]) + "index.html"

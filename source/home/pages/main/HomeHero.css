@@ -32,7 +32,7 @@
   text-align: center;
   padding-top: 45px;
 }
-.home-launch-heading > p {
+.home-experience .home-launch-heading > p {
   color: #777687;
   font-size: 12px;
   margin-bottom: 16px;
@@ -41,7 +41,6 @@
   font-size: clamp(30px, 3.8vw, 52px);
   line-height: 1.3;
   font-weight: 750;
-  word-break: keep-all;
   letter-spacing: -0.06em;
 }
 .home-launch h1 span {
@@ -97,11 +96,26 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.home-monogram-dot {
+.home-monogram-dot.home-egg-trigger {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin-left: 0.02em;
+  border: 0;
+  background: none;
+  vertical-align: baseline;
+}
+.home-dot-core {
+  display: block;
   width: clamp(16px, 2vw, 25px);
   height: clamp(16px, 2vw, 25px);
-  margin-left: .12em;
   background: #7c629f;
+}
+.home-monogram-dot.is-playing .home-dot-core {
+  opacity: 0;
 }
 .home-orbit {
   position: absolute;
@@ -147,7 +161,7 @@
   box-shadow: 0 12px 35px #3b355a0d;
   animation: home-satellite-float 7s ease-in-out infinite;
 }
-.home-satellite > span {
+.home-satellite > span:not(.home-satellite-copy) {
   display: grid;
   place-items: center;
   width: 34px;
@@ -159,7 +173,8 @@
     600 16px ui-monospace,
     monospace;
 }
-.home-satellite > div {
+.home-satellite > div,
+.home-satellite-copy {
   display: grid;
   gap: 5px;
 }
@@ -218,6 +233,12 @@
   text-align: center;
   padding: 22px 0 46px;
 }
+.home-launch-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .home-about-link {
   align-items: center;
   justify-content: center;
@@ -251,7 +272,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-launch .home-launch-aurora,
   .home-launch *,
   .home-launch *::after {
     animation: none !important;
@@ -284,7 +304,7 @@
   .home-launch-heading {
     padding-top: 34px;
   }
-  .home-launch-heading > p {
+  .home-experience .home-launch-heading > p {
     font-size: 10px;
   }
   .home-universe {
@@ -316,7 +336,7 @@
   .home-satellite small {
     font-size: 6px;
   }
-  .home-satellite > span {
+  .home-satellite > span:not(.home-satellite-copy) {
     width: 27px;
     height: 27px;
     font-size: 13px;
@@ -348,14 +368,30 @@
   }
 }
 
-.home-launch-heading > .home-launch-description {
+.home-egg-trigger {
+  cursor: default;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.home-egg-trigger:focus-visible {
+  outline: 2px solid #7666bc;
+  outline-offset: 5px;
+}
+.home-star.home-egg-trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  min-width: 44px;
+  min-height: 44px;
+}
+.home-experience .home-launch-heading > .home-launch-description {
   margin: 16px 0 24px;
   font-size: 14px;
   letter-spacing: 0;
 }
 
-
-.home-about-link:hover {
-  text-decoration: underline;
-  text-underline-offset: .25em;
+.home-satellite.home-egg-trigger {
+  cursor: pointer;
 }
