@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from render_public import render_public
+
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "source"
@@ -57,6 +59,13 @@ def navigation(services, current):
         active = ' aria-current="page"' if service_id == current else ""
         label = escape(service["name"].removeprefix("ZOJ "))
         links.append(f'        <a href="{intro_url(service_id)}"{active}>{label}</a>')
+    for path, page, label in (
+        ("/notices/", "notices", "공지사항"),
+        ("/judge-status/", "judge", "채점 안내"),
+        ("/support/", "support", "지원 안내"),
+    ):
+        active = ' aria-current="page"' if page == current else ""
+        links.append(f'        <a href="{path}"{active}>{label}</a>')
     return "\n".join(links)
 
 
@@ -85,7 +94,7 @@ def service_intro(service, introduction, extra):
         )
         if detail_url := introduction.get("detailUrl"):
             detail = urlsplit(detail_url)
-            if detail.scheme != "https" or not detail.hostname or detail.username or detail.password:
+            if detail_url != "/about/" and (detail.scheme != "https" or not detail.hostname or detail.username or detail.password):
                 raise ValueError(f"Invalid introduction URL for {service_id}")
             action = (
                 f'<div class="intro-actions">{action}'
@@ -141,6 +150,8 @@ def render(catalog):
             body=service_intro(service, introduction, contests if is_contest else ""),
             current=service_id,
         )
+    pages.update(render_public(services, template, layout))
+    pages["editor/index.html"] = pages["services/editor/index.html"]
     return pages
 
 

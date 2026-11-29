@@ -29,10 +29,9 @@ main { padding-bottom: 80px; }
 .header { background: #fff; border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; min-height: 68px; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; font-size: 1.42rem; font-weight: 850; letter-spacing: -.05em; }
-.main-nav { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9375rem; font-weight: 680; }
-.main-nav a, .header-support { padding: 10px 12px; border-radius: 8px; }
-.main-nav a:hover, .main-nav a[aria-current='page'], .header-support:hover { color: var(--indigo); background: #f0eefb; }
-.header-support { margin-left: auto; color: var(--muted); font-size: .9375rem; font-weight: 650; white-space: nowrap; }
+.main-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-left: auto; gap: 8px; color: var(--muted); font-size: .9375rem; font-weight: 680; }
+.main-nav a { padding: 10px 12px; border-radius: 8px; }
+.main-nav a:hover, .main-nav a[aria-current='page'] { color: var(--indigo); background: #f0eefb; }
 
 .section { margin-top: 64px; }
 .section h2 { margin-bottom: 20px; font-size: clamp(1.5rem, 3.3vw, 2.25rem); line-height: 1.2; font-weight: 760; }
@@ -123,9 +122,8 @@ main { padding-bottom: 80px; }
   .header-inner { min-height: 58px; gap: 10px; }
   .brand { gap: 6px; font-size: 1.2rem; }
   .brand img { width: 29px; height: auto; }
-  .main-nav { gap: 3px; margin-left: auto; font-size: .875rem; }
-  .main-nav a { padding: 9px 6px; }
-  .header-support { display: none; }
+  .main-nav { gap: 1px 4px; font-size: .8125rem; }
+  .main-nav a { padding: 7px 5px; white-space: nowrap; }
   .section { margin-top: 45px; }
   main { padding-bottom: 56px; }
   .service-grid, .feature-grid { grid-template-columns: 1fr; gap: 11px; }
@@ -146,6 +144,10 @@ main { padding-bottom: 80px; }
   .events li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding-block: 15px; }
   .events time, .events li div { grid-column: 1; }
   .teams { grid-column: 2; grid-row: 2; }
+}
+
+@media (max-width: 480px) {
+  .main-nav { display: grid; grid-template-columns: repeat(3, max-content); text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

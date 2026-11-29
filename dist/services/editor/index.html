@@ -6,9 +6,9 @@
   <meta name="description" content="지문 작성부터 테스트 생성, 풀이 검증까지 단계별로 진행하는 문제 제작 플랫폼입니다. 완성한 문제는 Polygon 호환 패키지로 내보내거나 ZOJ Contest에 등록할 수 있습니다.">
   <meta name="theme-color" content="#f6f7f2">
   <link rel="icon" href="/assets/zoj-logo.png" type="image/png">
-  <link rel="stylesheet" href="/assets/zoj-shared/v1/zoj-brand-tokens.css">
+  <link rel="stylesheet" href="/assets/zoj-shared/v2/zoj-brand-tokens.css">
   <link rel="stylesheet" href="/assets/styles.css">
-  <script type="module" src="/assets/zoj-shared/v1/zoj-site-footer.js"></script>
+  <script type="module" src="/assets/zoj-shared/v2/zoj-site-footer.js"></script>
 
   <title>ZOJ Editor 소개 · ZOJ</title>
 </head>
@@ -20,12 +20,14 @@
         <img src="/assets/zoj-logo.png" width="34" height="30" alt="">
         <span>ZOJ</span>
       </a>
-      <nav class="main-nav" aria-label="서비스 소개">
+      <nav class="main-nav" aria-label="주 메뉴">
         <a href="/services/contest/">Contest</a>
         <a href="/services/editor/" aria-current="page">Editor</a>
         <a href="/services/problems/">Problems</a>
+        <a href="/notices/">공지사항</a>
+        <a href="/judge-status/">채점 안내</a>
+        <a href="/support/">지원 안내</a>
       </nav>
-      <a class="header-support" href="https://contest.zoj.kr/support">지원 안내</a>
     </div>
   </header>
 
@@ -36,7 +38,7 @@
           <a class="return-link" href="/#services"><span aria-hidden="true">←</span> ZOJ 서비스</a>
           <h1 id="service-title">ZOJ Editor 소개</h1>
           <p>지문 작성부터 테스트 생성, 풀이 검증까지 단계별로 진행하는 문제 제작 플랫폼입니다. 완성한 문제는 Polygon 호환 패키지로 내보내거나 ZOJ Contest에 등록할 수 있습니다.</p>
-          <div class="intro-actions"><a class="button button-solid" href="https://editor.zoj.kr/">에디터 열기 <span aria-hidden="true">↗</span></a><a class="button intro-detail" href="https://contest.zoj.kr/editor">자세한 소개 <span aria-hidden="true">↗</span></a></div>
+          <a class="button button-solid" href="https://editor.zoj.kr/">에디터 열기 <span aria-hidden="true">↗</span></a>
         </div>
         <ol class="service-flow" aria-label="주요 기능"><li>지문·테스트</li><li>풀이 검증</li><li>패키지 생성</li></ol>
       </div>
@@ -46,6 +48,8 @@
       <h2 id="detail-heading">문제를 만들고 활용하는 방법</h2>
       <div class="feature-grid feature-grid--editor">
         <article><h3>직관적인 문제 제작</h3><p>지문과 예제, 테스트 데이터, 풀이를 순서대로 준비하고 팀과 함께 검수할 수 있습니다.</p></article>
+        <article><h3>문제 리비전과 검수 기록</h3><p>개인 작업 사본을 커밋해 팀과 공유하고, 같은 리비전에서 검수 의견과 실행 결과를 확인합니다.</p></article>
+        <article><h3>ZOJ 채점기로 풀이 검증</h3><p>정답 풀이와 오답 풀이를 같은 테스트에 실행해 출력, 판정, 실행 시간과 메모리 사용량을 확인합니다.</p></article>
         <article><h3>Polygon 패키지 호환</h3><p>Polygon 패키지를 가져오거나 Editor / Polygon 형식 ZIP으로 내보낼 수 있습니다. 백준 등 다른 저지에는 각 플랫폼의 등록 절차와 지원 형식에 맞춰 문제 자료를 활용할 수 있습니다.</p></article>
         <article><h3>ZOJ Contest에 등록</h3><p>검증한 문제를 문제 등록 권한이 있는 ZOJ Contest 대회에 바로 등록합니다.</p></article>
         <article><h3>ZOJ Problems에 공개 · 예정</h3><p>서비스가 열리면 Editor에서 공개 심사를 요청하고, 승인된 문제를 ZOJ Problems에 올릴 수 있습니다.</p></article>

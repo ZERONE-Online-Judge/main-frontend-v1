@@ -1,0 +1,22 @@
+    <header class="public-heading wrap">
+      <h1>공지사항</h1>
+      <p>서비스 업데이트, 점검과 긴급 안내를 확인합니다.</p>
+    </header>
+    <section class="wrap public-content" data-notices aria-label="공지 목록">
+      <form class="notice-tools" action="/notices/">
+        <div class="notice-filters" aria-label="공지 유형">
+          <a href="/notices/" data-notice-filter="">전체 <span data-notice-count="all"></span></a>
+          <a href="/notices/?filter=emergency" data-notice-filter="emergency">긴급 안내 <span data-notice-count="emergency"></span></a>
+        </div>
+        <div class="notice-search">
+          <label for="notice-search">공지 검색</label>
+          <input type="search" name="q" id="notice-search" placeholder="제목 또는 내용" maxlength="120">
+          <button type="submit" class="public-button">검색</button>
+        </div>
+      </form>
+      <p class="public-message" data-public-message role="status">공지사항을 불러오는 중입니다.</p>
+      <button class="public-button public-button--secondary" data-public-retry hidden type="button">다시 확인</button>
+      <ol class="notice-list" data-notice-list hidden></ol>
+      <nav class="notice-pagination" data-notice-pagination aria-label="공지 목록 페이지" hidden></nav>
+      <noscript><p>공지사항을 보려면 JavaScript를 켜 주세요.</p></noscript>
+    </section>
