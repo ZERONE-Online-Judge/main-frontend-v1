@@ -28,7 +28,6 @@ def navigation(current, *, mobile=False):
         ("/services/editor/", "editor", "에디터 소개"),
         ("/services/problems/", "problems", "문제집 소개"),
         ("/notices/", "notices", "공지사항"),
-        ("/judge-status/", "judge", "채점 안내"),
         ("/support/help/", "support", "도움말"),
     )
     links = []
@@ -96,7 +95,7 @@ def render(catalog):
     introductions = json.loads((SOURCE / "introductions.json").read_text(encoding="utf-8"))
     for service in services:
         service_id = service["id"]
-        if service_id == "editor":
+        if service_id in {"contest", "editor"}:
             continue
         introduction = introductions[service_id]
         pages[f"services/{service_id}/index.html"] = layout(

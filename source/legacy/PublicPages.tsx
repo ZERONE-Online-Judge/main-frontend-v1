@@ -2,8 +2,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useCallback, useState, type ReactNode } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import AboutPage from '@/pages/public/AboutPage';
+import ContestAboutPage from '@/pages/public/ContestAboutPage';
 import EditorAboutPage from '@/pages/public/EditorAboutPage';
-import JudgeStatusPage from '@/pages/public/JudgeStatusPage';
 import NoticesPage from '@/pages/public/NoticesPage';
 import SupportGuidePage from '@/pages/public/SupportGuidePage';
 import { PublicEggContext } from '@/components/public/easterEggs/context';
@@ -38,10 +38,10 @@ export default function PublicPages() {
     <QueryClientProvider client={client}>
       <Routes>
         <Route path="/about" element={<AboutExperience><AboutPage /></AboutExperience>} />
+        <Route path="/services/contest" element={<ContestAboutPage />} />
         <Route path="/editor" element={<EditorAboutPage />} />
         <Route path="/services/editor" element={<EditorAboutPage />} />
         <Route path="/notices/:noticeId?" element={<NoticesPage />} />
-        <Route path="/judge-status" element={<JudgeStatusPage />} />
         <Route path="/support/*" element={<SupportGuidePage />} />
       </Routes>
     </QueryClientProvider>

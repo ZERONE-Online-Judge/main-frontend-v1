@@ -1,6 +1,6 @@
 # ZOJ 공통 웹 디자인
 
-공통 자산의 원본은 `dist/assets/zoj-shared/`에 있습니다. 헤더 스타일시트는 `v6/zoj-site-header.css`를 사용하며, 서비스 링크, 푸터, 디자인 토큰 등 나머지 자산은 `v5/`에 있습니다. 각 서비스는 `public/assets/zoj-shared/`에 같은 버전의 파일을 포함합니다. 브라우저는 현재 접속한 서비스에서 파일을 내려받습니다.
+공통 자산의 원본은 `dist/assets/zoj-shared/`에 있습니다. 헤더 스타일시트와 푸터의 최신 모듈은 `v6/`에 있으며, 서비스 링크, 디자인 토큰과 푸터 스타일시트는 `v5/`에 있습니다. 각 서비스는 `public/assets/zoj-shared/`에 같은 버전의 파일을 포함합니다. 브라우저는 현재 접속한 서비스에서 파일을 내려받습니다.
 
 ```sh
 python3 source/sync_shared_brand.py /path/to/contest /path/to/editor /path/to/problems
@@ -15,7 +15,7 @@ Main의 `/api/main/v1/session`은 SSO의 `/api/header-session`에서 로그인 �
 
 `zoj-handle-enrollment.js`와 `zoj-handle-enrollment.css`는 아이디 등록이 필요한 기존 세션을 위한 공통 모달입니다. 서비스별 `client`와 설정된 `sso-origin`을 전달합니다. SSO의 등록 화면에서 중복 검사와 최종 확인을 진행하고, 완료 이벤트 `zoj:handle-enrolled`를 받으면 현재 페이지에서 세션을 다시 읽습니다. 공통 파일 두 개를 같은 버전으로 홈·대회·에디터·문제집·관리자에 적용합니다.
 
-공통 푸터는 모듈 `/assets/zoj-shared/v5/zoj-site-footer.js`와 `<zoj-site-footer product="home">`으로 표시합니다. 대회와 에디터는 각각 `contest`, `editor`를 사용하며, 서비스별 도움말·문의 주소는 해당 속성에 따라 결정됩니다. 서비스 이름과 주소는 `zoj-service-destinations.js`에서 관리합니다.
+공통 푸터는 모듈 `/assets/zoj-shared/v6/zoj-site-footer.js`와 `<zoj-site-footer product="home">`으로 표시합니다. 서비스별 `product` 속성은 `home`, `contest`, `editor`, `admin`을 사용합니다. 서비스별 도움말·문의 링크는 해당 속성에 따라 결정되며, 채점 안내는 대회 푸터에서 연결합니다. 서비스 이름과 주소는 `zoj-service-destinations.js`에서 관리합니다.
 
 각 홈에서 `zoj-public-notices.js`를 로드하고 `<zoj-public-notices>`를 삽입합니다. 같은 출처의 `GET /api/public/service-notices`로 공개 목록을 읽으며, 목록과 본문 링크는 Main으로 연결합니다. 에디터와 문제집은 이 읽기 경로만 Main의 공통 피드에 프록시합니다.
 

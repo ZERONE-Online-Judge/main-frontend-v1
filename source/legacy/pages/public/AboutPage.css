@@ -118,6 +118,46 @@
   isolation: isolate;
   overflow: hidden;
 }
+.about-service-overview {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.about-service-overview > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(16px, 2.4vw, 25px);
+  border: 1px solid #ffffff29;
+  border-radius: var(--zoj-radius-card);
+  background: #ffffff0c;
+  color: #fff;
+}
+.about-service-overview > a:hover {
+  border-color: #c4b4ff;
+  background: #ffffff19;
+}
+.about-service-overview h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+}
+.about-service-overview h2 span {
+  color: #c4b4ff;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+.about-service-overview p {
+  margin-top: 5px;
+  color: #d4d7e7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.about-service-overview svg { flex: none; }
 .about-hero::before {
   content: '';
   position: absolute;

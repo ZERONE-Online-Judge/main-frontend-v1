@@ -1,9 +1,14 @@
 import './zoj-shared/v5/zoj-header-account.js';
 
 const control = document.querySelector('zoj-header-account');
+const adminShortcuts = document.querySelectorAll('[data-admin-shortcut]');
 const ssoOrigin = control && new URL(control.getAttribute('href'), location.origin).origin;
 let pending = false;
 let sessionRevision = 0;
+
+function setAdminAccess(allowed) {
+  for (const shortcut of adminShortcuts) shortcut.hidden = !allowed;
+}
 
 function updateTarget() {
   const page = control.getAttribute('state') === 'signed-out' ? 'login' : 'account';
@@ -27,9 +32,13 @@ async function refreshSession() {
     if (revision !== sessionRevision) return;
     control.setAttribute('state', data.signed_in ? 'signed-in' : 'signed-out');
     control.profile = data.account;
+    setAdminAccess(data.signed_in && data.can_access_admin === true);
   } catch {
     // The central account page can check the session if the status API fails.
-    if (revision === sessionRevision) control.setAttribute('state', 'unknown');
+    if (revision === sessionRevision) {
+      control.setAttribute('state', 'unknown');
+      setAdminAccess(false);
+    }
   } finally {
     pending = false;
     updateTarget();
@@ -44,6 +53,7 @@ if (control) {
   control.addEventListener('zoj-account-logged-out', () => {
     sessionRevision += 1;
     control.setAttribute('state', 'signed-out');
+    setAdminAccess(false);
     updateTarget();
   });
   window.addEventListener('pageshow', (event) => {
