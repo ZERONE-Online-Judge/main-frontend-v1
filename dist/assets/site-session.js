@@ -1,13 +1,14 @@
 import './zoj-shared/v5/zoj-header-account.js';
+import './zoj-shared/v7/zoj-admin-shortcut.js';
 
 const control = document.querySelector('zoj-header-account');
-const adminShortcuts = document.querySelectorAll('[data-admin-shortcut]');
+const adminShortcut = document.querySelector('zoj-admin-shortcut');
 const ssoOrigin = control && new URL(control.getAttribute('href'), location.origin).origin;
 let pending = false;
 let sessionRevision = 0;
 
 function setAdminAccess(allowed) {
-  for (const shortcut of adminShortcuts) shortcut.hidden = !allowed;
+  if (adminShortcut) adminShortcut.allowed = allowed;
 }
 
 function updateTarget() {

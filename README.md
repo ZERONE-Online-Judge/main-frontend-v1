@@ -20,6 +20,6 @@ python3 source/render_catalog.py --check
 
 기존 홈·ZOJ 소개·에디터 소개·공지사항·채점 안내·지원 안내 컴포넌트와 스타일의 출처는 Contest 프론트엔드 커밋 `5e3446d`입니다. Pretendard v1.3.9와 라이선스는 `dist/assets/fonts/`에 함께 둡니다. 서비스 헤더와 푸터를 수정할 때는 [공통 웹 디자인](source/shared-brand.md)을 참고합니다.
 
-문제집 소개에서 준비 중인 기능을 확인할 수 있습니다. `zoj.kr`의 기존 `/judge-status/` 주소는 `contest.zoj.kr/judge-status`로 연결됩니다. 홈의 관리자 대시보드 바로가기는 SSO 세션이 서비스 마스터 권한을 확인할 때만 표시합니다. 대시보드의 접근 권한은 Admin API에서 확인합니다.
+문제집 소개에서 준비 중인 기능을 확인할 수 있습니다. `zoj.kr`의 기존 `/judge-status/` 주소는 `contest.zoj.kr/judge-status`로 연결됩니다. 홈·대회·에디터의 공통 관리자 바로가기는 SSO 세션이 서비스 마스터 권한을 확인할 때 표시합니다. 대시보드의 접근 권한은 Admin API에서 확인합니다.
 
 Nginx는 `/notices/<id>/`에 공지 상세 페이지를 제공합니다. Python 정적 미리보기에서는 해당 레이아웃을 `/notices/detail.html?id=<id>`로 열 수 있습니다. API를 연결한 미리보기에서 공지 목록을 확인할 수 있습니다.

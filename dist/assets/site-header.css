@@ -1,9 +1,0 @@
-header.zoj-header [data-admin-shortcut][hidden] {
-  display: none;
-}
-
-@media (max-width: 1039px) {
-  header.zoj-header .home-admin-shortcut {
-    display: none;
-  }
-}

@@ -12,12 +12,11 @@
   <link rel="stylesheet" href="/assets/legacy-public.css">
   <link rel="stylesheet" href="/assets/zoj-shared/v6/zoj-site-header.css">
   <link rel="stylesheet" href="/assets/zoj-shared/v5/zoj-handle-enrollment.css">
-  <link rel="stylesheet" href="/assets/site-header.css">
   <link rel="stylesheet" href="/assets/spotlight.css">
   <script type="module" src="/assets/spotlight.js"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-service-links.js"></script>
   <script type="module" src="/assets/zoj-shared/v6/zoj-site-footer.js"></script>
-  <script type="module" src="/assets/site-session.js"></script>
+  <script type="module" src="/assets/site-session.js?v=7"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-handle-enrollment.js"></script>
   <script type="module" src="/assets/legacy-public.js"></script>
   <title>ZOJ Home | 자주 묻는 질문</title>
@@ -48,7 +47,6 @@
           <a href="/services/problems/" class="zoj-header__item">문제집 소개</a>
           <a href="/notices/" class="zoj-header__item">공지사항</a>
           <a href="/support/help/" class="zoj-header__item" aria-current="page">도움말</a>
-            <a class="zoj-header__item" href="https://admin.zoj.kr/" data-admin-shortcut hidden>관리자 대시보드</a>
           </nav>
         </details>
         <div class="zoj-header__brand">
@@ -71,14 +69,8 @@
           </ul>
         </nav>
         <div class="zoj-header__actions">
-          <a class="zoj-header__action home-admin-shortcut" href="https://admin.zoj.kr/" data-admin-shortcut hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <path d="M3 9h18M9 9v11m4-4 2-2 2 1 2-2" />
-            </svg>
-            관리자 대시보드
-          </a>
           <zoj-service-links product="home"></zoj-service-links>
+          <zoj-admin-shortcut hidden></zoj-admin-shortcut>
           <zoj-header-account state="checking" href="https://sso.zoj.kr/account?client=home">
             <a class="zoj-header__action" href="https://sso.zoj.kr/account?client=home">계정</a>
           </zoj-header-account>

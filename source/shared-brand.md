@@ -9,6 +9,8 @@ python3 source/sync_shared_brand.py --check /path/to/contest /path/to/editor /pa
 
 공통 헤더에 서비스 이동 메뉴를 둘 때는 `zoj-site-header.css`와 모듈 `zoj-service-links.js`를 로드하고 헤더의 버튼 영역에 `<zoj-service-links product="home">`을 삽입합니다. 대회는 `contest`, 에디터는 `editor`를 사용합니다.
 
+관리자 바로가기는 `v7/zoj-admin-shortcut.js`의 `<zoj-admin-shortcut hidden>`을 사용합니다. 홈의 세션 응답과 대회·에디터의 공통 SSO 세션은 `can_access_admin`으로 통합 관리자의 접근 권한을 확인합니다. 대회 내부 역할과 별개이며, 실제 접근 권한은 Admin API에서도 확인합니다. 바로가기는 서비스 메뉴와 계정 사이에 배치하고 공유 헤더의 모바일 크기 규칙을 따릅니다.
+
 로그인·내 정보는 `zoj-header-account.js`와 `<zoj-header-account>`로 표시합니다. `signed-in`이면 드롭다운을 열고 `href`는 그 안의 수정하기에 연결합니다. 로그아웃 상태인 `signed-out`에서는 `href`가 로그인 링크입니다.
 
 Main의 `/api/main/v1/session`은 SSO의 `/api/header-session`에서 로그인 여부와 로그인한 본인의 아이디·이메일·프로필 이모지를 읽습니다. 대회와 에디터는 `profile-url`로 같은 정보를 읽고 `zoj-account-logout` 이벤트에서 기존 서비스 로그아웃 흐름을 실행합니다. 이 SSO 경로를 지원하는 릴리스를 먼저 배포합니다.
