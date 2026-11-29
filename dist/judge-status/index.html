@@ -6,24 +6,24 @@
   <meta name="description" content="채점 서버 상태와 지원 언어, 채점과 순위 계산 방식을 확인하세요.">
   <meta name="theme-color" content="#f6f7f2">
   <link rel="icon" href="/assets/zoj-logo.png" type="image/png">
-  <link rel="stylesheet" href="/assets/zoj-shared/v2/zoj-brand-tokens.css">
+  <link rel="stylesheet" href="/assets/zoj-shared/v3/zoj-brand-tokens.css">
   <link rel="stylesheet" href="/assets/contest-design-tokens.css">
-  <link rel="stylesheet" href="/assets/styles.css">
-  <link rel="stylesheet" href="/assets/site-header.css">
+  <link rel="stylesheet" href="/assets/legacy-base.css">
+  <link rel="stylesheet" href="/assets/legacy-public.css">
+  <link rel="stylesheet" href="/assets/zoj-shared/v3/zoj-site-header.css">
   <link rel="stylesheet" href="/assets/spotlight.css">
   <script type="module" src="/assets/spotlight.js"></script>
-  <script type="module" src="/assets/zoj-shared/v2/zoj-site-footer.js"></script>
-  <link rel="stylesheet" href="/assets/public-pages.css">
-  <script type="module" src="/assets/public-pages.js"></script>
-  <script type="module" src="/assets/judge-benchmarks.js"></script>
+  <script type="module" src="/assets/zoj-shared/v3/zoj-service-links.js"></script>
+  <script type="module" src="/assets/zoj-shared/v3/zoj-site-footer.js"></script>
+  <script type="module" src="/assets/legacy-public.js"></script>
   <title>채점 안내 · ZOJ</title>
 </head>
-<body id="top">
+<body id="top" class="zoj-product legacy-public-page">
   <a class="skip-link" href="#main">본문 바로가기</a>
-  <header class="site-header">
-      <div class="site-header-inner">
-        <details class="site-mobile-menu">
-          <summary class="site-menu-toggle" aria-label="메뉴">
+  <header class="zoj-header">
+      <div class="zoj-header__inner">
+        <details class="zoj-header__mobile-menu">
+          <summary class="zoj-header__toggle" aria-label="메뉴">
             <svg
               aria-hidden="true"
               width="20"
@@ -37,232 +37,116 @@
               <path d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </summary>
-          <nav aria-label="주 메뉴">
-          <a href="/about/">ZOJ 소개</a>
-          <a href="/services/editor/">Editor 소개</a>
-          <a href="https://contest.zoj.kr/contests">대회 목록</a>
-          <a href="/notices/">공지사항</a>
-          <a href="/judge-status/" class="is-active" aria-current="page">채점 안내</a>
-          <a href="/support/">지원 안내</a>
-          <a href="https://editor.zoj.kr/" class="site-nav-shortcut">에디터 바로가기 <span aria-hidden="true">↗</span></a>
-        </nav>
+          <nav class="zoj-header__mobile-nav" aria-label="주 메뉴">
+          <a href="/about/" class="zoj-header__item">ZOJ 소개</a>
+          <a href="/services/contest/" class="zoj-header__item">대회 소개</a>
+          <a href="/services/editor/" class="zoj-header__item">에디터 소개</a>
+          <a href="/services/problems/" class="zoj-header__item">문제 소개</a>
+          <a href="https://contest.zoj.kr/contests" class="zoj-header__item">대회 목록</a>
+          <a href="/notices/" class="zoj-header__item">공지사항</a>
+          <a href="/judge-status/" class="zoj-header__item" aria-current="page">채점 안내</a>
+          <a href="/support/" class="zoj-header__item">지원 안내</a>
+          <a href="https://editor.zoj.kr/" class="zoj-header__item zoj-header__item--shortcut">에디터 바로가기 <span aria-hidden="true">↗</span></a>
+          </nav>
         </details>
-        <a
-          class="site-header-brand"
-          href="/"
-          aria-label="Zerone Online Judge 홈"
-        >
-          <img
-            class="site-brand-icon"
-            src="/assets/zoj-logo.png"
-            width="32"
-            height="32"
-            alt=""
-          />
-          <span class="site-brand-name">ZOJ</span>
-        </a>
-        <nav class="site-desktop-nav" aria-label="주 메뉴">
+        <div class="zoj-header__brand">
+          <a class="zoj-header__home" href="/" aria-label="ZOJ 홈">
+            <img class="zoj-header__mark" src="/assets/zoj-shared/v3/zoj-mark.png" width="32" height="32" alt="">
+            <span class="zoj-header__name">ZOJ</span>
+          </a>
+          <a class="zoj-header__product" href="/" aria-label="홈">Home</a>
+          <span class="zoj-header__description">프로그래밍 플랫폼</span>
+        </div>
+        <nav class="zoj-header__nav zoj-header__nav--home" aria-label="주 메뉴">
           <ul>
-          <li><a href="/about/">ZOJ 소개</a></li>
-          <li><a href="/services/editor/">Editor 소개</a></li>
-          <li><a href="https://contest.zoj.kr/contests">대회 목록</a></li>
-          <li><a href="/notices/">공지사항</a></li>
-          <li><a href="/judge-status/" class="is-active" aria-current="page">채점 안내</a></li>
-          <li><a href="/support/">지원 안내</a></li>
-          <li><a href="https://editor.zoj.kr/" class="site-nav-shortcut">에디터 바로가기 <span aria-hidden="true">↗</span></a></li>
-        </ul>
+          <li><a href="/about/" class="zoj-header__item">ZOJ 소개</a></li>
+          <li><a href="/services/contest/" class="zoj-header__item">대회 소개</a></li>
+          <li><a href="/services/editor/" class="zoj-header__item">에디터 소개</a></li>
+          <li><a href="/services/problems/" class="zoj-header__item">문제 소개</a></li>
+          <li><a href="https://contest.zoj.kr/contests" class="zoj-header__item">대회 목록</a></li>
+          <li><a href="/notices/" class="zoj-header__item">공지사항</a></li>
+          <li><a href="/judge-status/" class="zoj-header__item" aria-current="page">채점 안내</a></li>
+          <li><a href="/support/" class="zoj-header__item">지원 안내</a></li>
+          <li><a href="https://editor.zoj.kr/" class="zoj-header__item zoj-header__item--shortcut">에디터 바로가기 <span aria-hidden="true">↗</span></a></li>
+          </ul>
         </nav>
-        <a class="site-login-link" href="https://sso.zoj.kr/login" aria-label="로그인">
-          <svg
-            aria-hidden="true"
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-          >
-            <circle cx="12" cy="7" r="3" />
-            <path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2" />
-          </svg>
-          <span>로그인</span>
-        </a>
+        <div class="zoj-header__actions">
+          <zoj-service-links product="home"></zoj-service-links>
+          <a class="zoj-header__action" href="https://sso.zoj.kr/login" aria-label="로그인">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="12" cy="7" r="3" />
+              <path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2" />
+            </svg>
+            <span class="zoj-header__action-label">로그인</span>
+          </a>
+        </div>
       </div>
     </header>
 
   <main id="main">
-    <header class="public-heading wrap">
-      <h1>채점 안내</h1>
-      <p>채점 서버의 연결 상태, 판정 기준과 점수 계산 방식을 확인합니다.</p>
-      <nav class="public-page-links" aria-label="채점 안내 목차">
-        <a href="#judge-now">서버 상태</a><a href="#judge-languages">지원 언어</a><a href="#judge-verdicts">채점 판정</a><a href="#judge-scoreboard">순위 계산</a><a href="#judge-limits">실행 제한</a>
-      </nav>
-    </header>
-    <div class="wrap public-content public-stack">
-      <section class="public-card" id="judge-now" data-judge-status>
-        <div class="public-section-heading"><h2>채점 서버 연결 상태</h2><button class="public-button public-button--secondary" data-public-retry type="button">다시 확인</button></div>
-        <p data-public-message role="status">채점 서버 연결 확인 중입니다.</p>
-        <p class="judge-server-count"><strong data-judge-count>—</strong>대 연결</p>
-        <p class="public-meta">5초마다 갱신 · 마지막 확인 <time data-judge-checked>—</time></p>
-      </section>
-      <section class="public-card" id="judge-submission">
-        <h2>제출하면 어떻게 채점하나요?</h2>
-        <ol class="judge-steps">
-          <li><strong>채점 대기</strong><span>코드를 접수하고 사용할 채점 서버를 기다립니다.</span></li>
-          <li><strong>준비 중</strong><span>소스와 테스트 데이터를 준비하고 필요한 경우 컴파일합니다.</span></li>
-          <li><strong>채점 중</strong><span>코드를 테스트마다 실행해 출력과 제한 준수 여부를 확인합니다.</span></li>
-          <li><strong>결과 확인</strong><span>대회의 채점현황에서 판정, 시간과 메모리를 확인할 수 있습니다.</span></li>
-        </ol>
-      </section>
-      <section class="public-card" id="judge-languages">
-        <h2>지원 언어와 버전</h2>
-        <div class="public-table" tabindex="0" role="region" aria-label="지원 언어와 버전 표">
-          <table>
-            <thead><tr><th scope="col">언어</th><th scope="col">컴파일러·런타임 버전</th><th scope="col">컴파일 및 실행 방식</th></tr></thead>
-            <tbody><tr><th scope="row">C99</th><td>GCC 14.2.0</td><td>C99 표준 · -std=c99 · -O2 최적화</td></tr><tr><th scope="row">C++17</th><td>G++ 14.2.0</td><td>C++17 표준 · -std=c++17 · -O2 최적화</td></tr><tr><th scope="row">Python 3.11</th><td>CPython 3.11.17</td><td>문법 검사 후 CPython으로 실행</td></tr><tr><th scope="row">PyPy 3.11</th><td>PyPy 8.0.1 · Python 3.11.17 호환</td><td>문법 검사 후 PyPy로 실행</td></tr><tr><th scope="row">Java 8 호환</th><td>Temurin OpenJDK 21.0.12.1+1 LTS</td><td>javac --release 8로 컴파일 · JDK 21에서 실행</td></tr><tr><th scope="row">Kotlin</th><td>Kotlin/JVM 1.9.24</td><td>Temurin OpenJDK 21.0.12.1+1 LTS에서 실행</td></tr></tbody>
-          </table>
-        </div>
-        <p class="public-meta">문제마다 허용 언어가 다릅니다. Python 3.13은 기존 제출 기록과 재채점에 사용하며, 새 Python 제출은 3.11을 사용합니다.</p>
-      </section>
-      <section class="public-card" id="judge-verdicts">
-        <h2>채점 판정의 의미</h2>
-        <div class="public-accordion">
-          <details>
-            <summary><span class="verdict-short">AC</span> 등록된 테스트를 모두 통과했습니다.</summary>
-            <p>문제의 출력 조건과 자원 제한을 만족했습니다. 등록된 테스트에 대한 정답 판정이에요.</p>
-            <p>다른 문제를 선택해 제출할 수 있습니다.</p>
-            <pre>테스트 01
-테스트 02
-테스트 03</pre>
-          </details>
-          <details>
-            <summary><span class="verdict-short">WA</span> 출력이 정답 조건과 달라요.</summary>
-            <p>예제는 맞아도 다른 입력에서 실패할 수 있어요. 경계값, 중복, 정렬 조건과 자료형 범위를 살펴보세요.</p>
-            <p>작은 입력을 직접 만들어 기대한 답과 비교해 보세요.</p>
-            <pre>입력         2 3
-기대 출력    5
-내 출력      -1</pre>
-          </details>
-          <details>
-            <summary><span class="verdict-short">CE</span> 컴파일에 실패했습니다.</summary>
-            <p>컴파일 단계의 오류입니다. 선택한 언어와 문법, 라이브러리 사용을 확인해 주세요.</p>
-            <p>제출 상세의 컴파일 메시지에서 오류 위치를 확인하세요.</p>
-            <pre>int answer = 5
-              ^
-error: expected ;</pre>
-          </details>
-          <details>
-            <summary><span class="verdict-short">RE</span> 실행 도중 프로그램이 비정상 종료됐습니다.</summary>
-            <p>배열 범위 초과, 0으로 나누기, 처리하지 않은 예외 등을 확인해 보세요.</p>
-            <p>최소·최대 입력에서도 정상 종료하는지 살펴보세요.</p>
-            <pre>배열 크기     3
-유효 인덱스   0  1  2
-접근 위치     3</pre>
-          </details>
-          <details>
-            <summary><span class="verdict-short">TLE</span> 실행 시간 제한을 초과했습니다.</summary>
-            <p>입력이 커질 때 반복 횟수가 얼마나 늘어나는지 확인해요. 무한 반복이나 느린 입출력도 원인이 됩니다.</p>
-            <p>문제와 언어에 적용되는 시간 제한을 확인하세요.</p>
-            <pre>실행 시작
-시간 제한     ┃
-제한 도달 → 실행 중단</pre>
-          </details>
-          <details>
-            <summary><span class="verdict-short">MLE</span> 메모리 제한을 초과했습니다.</summary>
-            <p>큰 배열, 너무 많은 객체, 깊은 재귀처럼 메모리가 늘어나는 부분을 찾아보세요.</p>
-            <p>최대 입력 기준으로 자료구조 크기를 계산해 보세요.</p>
-            <pre>배열 + 객체 + 실행 환경
-
-메모리 제한 초과</pre>
-          </details>
-          <details>
-            <summary><span class="verdict-short">OLE</span> 출력한 데이터가 너무 많아요.</summary>
-            <p>출력량이 허용 범위를 넘었습니다. 디버그 출력이나 끝나지 않는 출력 반복문을 확인해 주세요.</p>
-            <p>문제에서 요구한 내용만 출력해 주세요.</p>
-            <pre>debug: 1
-debug: 2
-debug: … → 출력 제한</pre>
-          </details>
-          <details>
-            <summary><span class="verdict-short">FORMAT</span> 출력 형식을 확인해 주세요.</summary>
-            <p>채점 프로그램이 형식 오류로 구분한 결과입니다. 줄바꿈·공백·요구 형식을 확인해요. 문제에 따라 틀렸습니다로 표시될 수도 있습니다.</p>
-            <p>문제의 출력 설명과 채점 메시지를 함께 확인하세요.</p>
-            <pre>요구 형식     YES
-내 출력       Answer: YES
-불필요한 문구 확인</pre>
-          </details>
-          <details>
-            <summary><span class="verdict-short">SYSTEM</span> 채점 시스템 오류가 발생했습니다.</summary>
-            <p>풀이가 틀렸다는 뜻은 아닙니다. 채점 환경이나 문제 자료를 운영자가 확인해야 해요.</p>
-            <p>제출 번호와 오류 메시지를 대회 운영자에게 알려 주세요.</p>
-            <pre>코드 접수
-채점 처리
-운영자 확인 필요</pre>
-          </details></div>
-      </section>
-      <section class="public-card" id="judge-scoreboard">
-        <h2>스코어보드 순위 계산</h2>
-        <h3>해결 문제 수로 겨루는 대회</h3>
-        <p>맞힌 문제 수가 많은 팀이 앞섭니다. 해결 수가 같으면 총시간이 짧은 팀, 총시간까지 같으면 마지막 정답 제출이 빠른 팀이 앞섭니다. 모두 같으면 공동 순위입니다.</p>
-        <p>정답 제출까지의 대회 경과 시간에 정답 전 실패마다 20분을 더합니다. 컴파일 오류는 실패 횟수에 포함되지 않습니다. 시간은 제출 시각을 기준으로 초를 버리고 분 단위로 계산합니다.</p>
-        <form class="judge-calc" data-judge-calc>
-          <label>35분에 정답을 제출한 문제의 정답 전 실패 횟수
-            <select name="wrong"><option value="0">0회</option><option value="1">1회</option><option value="2" selected>2회</option><option value="3">3회</option><option value="4">4회</option></select>
-          </label>
-          <output name="penalty" aria-live="polite">35 + 2 × 20 = 75분</output>
-        </form>
-        <h3>점수제 대회</h3>
-        <p>문제별 최고 득점을 합산합니다. 서브태스크를 쓰는 문제는 해당 서브태스크의 테스트를 모두 통과하면 배점을 받을 수 있습니다. 자세한 점수 규칙은 대회에서 확인하세요.</p>
-        <a class="text-link" href="https://contest.zoj.kr/support/rules">대회 참가 규정 <span aria-hidden="true">↗</span></a>
-      </section>
-      <section class="public-card" id="judge-limits">
-        <h2>시간·메모리 제한</h2>
-        <p>실제 적용 제한은 문제의 제출 화면에 표시됩니다. 같은 시간복잡도라도 실행 시간은 입력, 연산 내용, 자료구조, 언어에 따라 달라집니다.</p>
-        <p>배열 원소 크기로 계산한 값은 배열 자체의 추정치입니다. 제출의 측정 메모리에는 프로그램, 실행 환경과 사용한 자료구조의 메모리가 함께 포함됩니다.</p>
-        <div class="public-stack judge-benchmark-grid">
-          <details id="judge-performance" data-time-benchmark>
-            <summary>실행 시간 측정과 시간 예산 계산기</summary>
-            <p>6가지 언어와 연산별로 기록한 CPU 시간입니다. 언어·작업별 반복 횟수는 다를 수 있습니다. 이 계산의 시간 예산은 실측값이 아니므로 실제 문제의 제한을 함께 확인하세요.</p>
-            <p><a class="text-link" href="/guides/judge-solo-benchmark-2026-10-22.json" download>실행 시간 측정 자료 다운로드</a></p>
-            <p data-benchmark-message role="status" hidden></p>
-            <form class="judge-calc judge-calc--bench" hidden>
-              <label>언어<select name="language"></select></label>
-              <label>작업 종류<select name="profile"></select></label>
-              <label><span data-benchmark-label>최대 입력 N</span><input name="size" type="number" min="1" max="1000000000" step="1" value="10000" required></label>
-              <label data-benchmark-complexity>반복 횟수 가정
-                <select name="complexity">
-                  <option value="linear">N · 한 번씩 순회</option><option value="nlogn">N × ⌈log₂N⌉ · 규모 추정</option>
-                  <option value="quadratic" selected>N² · 두 겹 전체 순회</option><option value="pairs">N(N−1)/2 · 서로 다른 쌍</option><option value="cubic">N³ · 세 겹 전체 순회</option>
-                </select>
-              </label>
-              <label>여유 계수<select name="factor"><option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option></select></label>
-              <output name="time" aria-live="polite"></output>
-            </form>
-            <p class="public-meta" data-time-measurement hidden></p>
-            <details class="public-accordion judge-benchmark-source" data-time-evidence hidden>
-              <summary>측정에 사용한 코드와 입력·출력</summary>
-              <pre data-time-code></pre>
-              <p>입력</p><pre data-time-input></pre>
-              <p>기대 출력</p><pre data-time-output></pre>
-            </details>
-          </details>
-          <details id="judge-memory" data-memory-benchmark>
-            <summary>원소 수에 따른 메모리 측정</summary>
-            <p>4바이트 정수 100만 개가 차지하는 메모리는 약 3.81MiB입니다. 실행 환경의 기본 메모리와 배열 관리 공간은 별도로 더해집니다.</p>
-            <p><a class="text-link" href="/guides/judge-memory-benchmark-2026-09-26.json" download>메모리 측정 자료 다운로드</a></p>
-            <p data-benchmark-message role="status" hidden></p>
-            <label class="judge-memory-select" hidden>메모리 실측 원소 수
-              <select name="elements"><option value="0">빈 배열</option><option value="1000000" selected>100만 개</option><option value="10000000">1000만 개</option></select>
-            </label>
-            <div class="public-table" tabindex="0" role="region" aria-label="메모리 측정 표" hidden>
-              <table><thead><tr><th scope="col">저장 방식</th><th scope="col">평균</th><th scope="col">최소~최대</th></tr></thead><tbody></tbody></table>
-            </div>
-            <p class="public-meta">과거 실행 환경에서 측정한 자료입니다. 제출 가능 언어는 <a class="text-link" href="#judge-languages">지원 언어 표</a>에서 확인하세요.</p>
-          </details>
-        </div>
-      </section>
-    </div>
+    <div id="legacy-public"><div class="public-experience judge-experience is-loading"><section class="experience-hero public-hero judge-hero"><div class="public-hero-orbit is-one" aria-hidden="true"></div><div class="public-hero-orbit is-two" aria-hidden="true"></div><div class="experience-container"><div class="experience-hero-grid"><div class="experience-hero-copy"><p class="experience-eyebrow">ZOJ</p><h1>채점 안내</h1><p class="experience-lead">채점 서버의 연결 상태, 판정 기준과 점수 계산 방식을 확인합니다.</p><a class="experience-button is-lime" href="#judge-now">지금 상태 살펴보기 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div><div class="judge-room" aria-hidden="true"><div class="judge-room-orbit"></div><div class="judge-room-label"><span class="experience-live"><i></i> JUDGE ROOM</span><span>ZOJ</span></div><div class="judge-racks"><div class="judge-rack" style="--rack:0"><div class="judge-rack-cap"><span></span> <span></span></div><div class="judge-server" style="--delay:0s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-server" style="--delay:0.19s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-server" style="--delay:0.38s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-server" style="--delay:0.5700000000000001s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-rack-foot"></div></div><div class="judge-rack" style="--rack:1"><div class="judge-rack-cap"><span></span> <span></span></div><div class="judge-server" style="--delay:0.76s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-server" style="--delay:0.95s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-server" style="--delay:1.1400000000000001s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-server" style="--delay:1.33s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-rack-foot"></div></div><div class="judge-rack" style="--rack:2"><div class="judge-rack-cap"><span></span> <span></span></div><div class="judge-server" style="--delay:1.52s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-server" style="--delay:1.71s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-server" style="--delay:1.9s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-server" style="--delay:2.09s"><span class="judge-vents"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="judge-lights"><i></i><i></i></span></div><div class="judge-rack-foot"></div></div></div><div class="judge-room-floor"></div><div class="judge-room-caption"><span>서버 연결을 확인하는 중</span><span class="judge-signal"><i style="--delay:0s"></i><i style="--delay:0.12s"></i><i style="--delay:0.24s"></i><i style="--delay:0.36s"></i><i style="--delay:0.48s"></i><i style="--delay:0.6s"></i><i style="--delay:0.72s"></i><i style="--delay:0.84s"></i><i style="--delay:0.96s"></i></span></div></div></div></div></section><section class="experience-section experience-container" id="judge-now"><div class=""><div class="experience-section-heading"><div><p class="experience-eyebrow">RIGHT NOW</p><h2>채점 서버 연결 상태</h2></div><p>상태는 5초마다 자동으로 확인합니다.</p></div><div class="judge-status-note is-loading" role="status"><span class="judge-status-symbol"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><circle cx="12" cy="12" r="8"></circle></svg></span><div><h3>채점 서버 연결 확인 중</h3><p>채점 서버의 연결 상태를 확인하고 있습니다.</p></div></div><div class="judge-metrics"><article class="judge-metric"><div><h3>연결된 채점 서버</h3><span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"></path></svg></span></div><p><strong>—</strong><span>대</span></p><p>현재 연결된 채점 서버 수입니다.</p></article></div><div class="judge-refresh"><span><i class="is-refreshing" aria-hidden="true"></i>상태를 갱신하는 중입니다</span><span>마지막 확인<!-- --> <time>아직 확인 전</time></span></div></div></section><nav class="experience-container judge-topic-links" aria-label="채점 알아보기"><a href="#judge-languages">지원 언어 <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></a><a href="#judge-journey">채점 흐름 <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></a><a href="#judge-performance">실행 시간 <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></a><a href="#judge-memory">메모리 사용 <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></a><a href="#judge-verdicts">결과 읽기 <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></a><a href="#judge-scoreboard">점수 계산 <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></a></nav><section class="experience-container experience-section" id="judge-languages"><div class=""><div class="experience-section-heading"><div><p class="experience-eyebrow">SUPPORTED LANGUAGES</p><h2>지원 언어와 버전</h2></div><p>제출할 코드의 컴파일·실행 환경을 확인하세요.</p></div><div class="zoj-horizontal-scroll" role="region" aria-label="지원 언어와 버전 표" tabindex="0"><table class="judge-language-table"><caption class="sr-only">새 제출에 지원하는 6가지 언어</caption><thead><tr><th scope="col">언어</th><th scope="col">컴파일러·런타임 버전</th><th scope="col">컴파일 및 실행 방식</th></tr></thead><tbody><tr><th scope="row">C99</th><td>GCC 14.2.0</td><td>C99 표준 · -std=c99 · -O2 최적화</td></tr><tr><th scope="row">C++17</th><td>G++ 14.2.0</td><td>C++17 표준 · -std=c++17 · -O2 최적화</td></tr><tr><th scope="row">Python 3.11</th><td>CPython 3.11.17</td><td>문법 검사 후 CPython으로 실행</td></tr><tr><th scope="row">PyPy 3.11</th><td>PyPy 8.0.1 · Python 3.11.17 호환</td><td>문법 검사 후 PyPy로 실행</td></tr><tr><th scope="row">Java 8 호환</th><td>Temurin OpenJDK 21.0.12.1+1 LTS</td><td>javac --release 8로 컴파일 · JDK 21에서 실행</td></tr><tr><th scope="row">Kotlin</th><td>Kotlin/JVM 1.9.24</td><td>Temurin OpenJDK 21.0.12.1+1 LTS에서 실행</td></tr></tbody></table></div><p class="judge-section-footnote">문제마다 허용 언어가 다를 수 있어요. 실제 제출 화면에서 선택 가능한 언어를 확인하세요. Python 3.13은 기존 제출의 기록·재채점용으로 유지하며, 새 Python 제출은 3.11을 사용합니다.</p></div></section><section class="experience-soft-section" id="judge-journey"><div class="experience-container experience-section"><div class=""><div class="experience-section-heading"><div><p class="experience-eyebrow">채점 과정</p><h2>제출 상태 변경 예시</h2></div><p>참가자의 채점현황이 자동으로 바뀌는 모습을 살펴보세요.<br/>언어를 누르면 제출 코드를 확인할 수 있습니다.</p></div><ol class="judge-flow-steps" aria-label="채점 과정 예시 단계"><li aria-current="step" class="is-reached"><span>0<!-- -->1</span>채점 대기 중</li><li class=""><span>0<!-- -->2</span>채점 준비 중</li><li class=""><span>0<!-- -->3</span>채점 중</li><li class=""><span>0<!-- -->4</span>결과 도착</li></ol><div class="judge-journey-screen zoj-participant" aria-label="참가자 채점현황 예시"><div class="judge-journey-screen-heading"><header class="zoj-page-heading grid min-w-0 gap-2"><h2 class="zoj-break-anywhere break-keep text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">채점현황</h2><p class="max-w-4xl text-sm leading-6 font-normal text-slate-500">대회 중에는 로그인한 참가팀의 제출만 확인합니다.</p></header><span class="judge-small-label">참가자 화면 · 예시</span></div><div class="zoj-submissions-surface"><table class="zoj-submissions-table w-full min-w-[980px] table-fixed border-collapse text-left text-sm"><caption class="sr-only">제출별 문제, 채점 결과와 실행 정보</caption><thead><tr class="border-b border-slate-200 bg-white text-xs font-black text-slate-950"><th class="px-4 py-3 font-medium w-28">제출번호</th><th class="px-4 py-3 font-medium w-40">이름</th><th class="px-4 py-3 font-medium w-24">문제</th><th class="px-4 py-3 font-medium w-44">결과</th><th class="px-4 py-3 font-medium w-28">메모리</th><th class="px-4 py-3 font-medium w-24">시간</th><th class="px-4 py-3 font-medium w-36">언어</th><th class="px-4 py-3 font-medium w-28">코드 길이</th><th class="px-4 py-3 font-medium w-36">제출한 시간</th></tr></thead><tbody><tr class="zoj-submission-row zoj-submission-recency border-b border-slate-200" data-recent-submission="true" style="--zoj-submission-recency:99.99666666666667%"><td data-label="제출번호" class="px-4 py-4 align-top font-normal text-slate-700 font-mono text-xs font-medium" title="a1b2c3d4-demo">a1b2c3d4</td><td class="px-4 py-4 align-top font-normal text-slate-700 font-bold" data-label="이름" title="예시 참가팀"><span class="zoj-truncate-safe max-w-full">예시 참가팀</span></td><td class="px-4 py-4 align-top font-normal text-slate-700 font-bold" data-label="문제" title="A. 두 수의 합"><span class="zoj-truncate-safe max-w-full">A</span></td><td data-label="결과" class="px-4 py-4 align-top font-normal text-slate-700"><div class="zoj-result-badge inline-flex max-w-full min-w-0 flex-col gap-2"><span class="zoj-result-enter font-black decoration-1 underline-offset-2 text-amber-600 no-underline">채점 대기 중<!-- --> <span><span aria-hidden="true" class="zoj-motion-number-visual" data-motion-value="0"></span><span class="sr-only">0</span></span>초</span></div></td><td data-label="메모리" class="px-4 py-4 align-top font-normal text-slate-700">-</td><td data-label="시간" class="px-4 py-4 align-top font-normal text-slate-700">-</td><td data-label="언어 · 코드" class="px-4 py-4 align-top font-normal text-slate-700"><span class="inline-flex max-w-full items-center gap-3"><button aria-expanded="false" class="zoj-truncate-safe hover:text-zoj-blue max-w-full font-bold text-slate-950 transition disabled:cursor-not-allowed disabled:text-slate-400" title="제출 코드 보기" type="button">C++17</button></span></td><td data-label="코드 길이" class="px-4 py-4 align-top font-normal text-slate-700">130 B</td><td data-label="제출한 시간" class="px-4 py-4 align-top font-normal text-slate-700"><time dateTime="2026-11-29T12:52:47.303Z" title="2026. 11. 29. 오후 9:52">0초 전</time></td></tr></tbody></table></div><p class="judge-journey-code-hint">C++17을 눌러 제출 코드를 확인해 보세요.</p></div><div class="judge-journey-explanation"><span aria-hidden="true">0<!-- -->1</span><div><h3>제출 접수</h3><p>빈 실행 자리가 생기면 채점기가 작업을 가져갑니다. 아직 실행 전이라 시간과 메모리는 -로 표시됩니다.</p></div></div><p class="judge-section-footnote">참가자 화면의 자동 반복 예시입니다. 코드와 수치는 설명용이며 실제 제출은 생성하지 않습니다. 대기·채점 시간은 제출마다 다릅니다.</p></div></div></section><section class="experience-container experience-section" id="judge-performance"><div class=""><div class="experience-section-heading"><div><p class="experience-eyebrow">A FEEL FOR SPEED</p><h2>하는 일에 따라 달라지는 실행 시간</h2></div><p>반복문 안에서 무엇을 하는지부터 살펴봐요.</p></div><div class="judge-time-language"><label for="time-language">내 풀이 언어</label><select id="time-language" class="zoj-select" data-open="false" aria-expanded="false"><option value="c99">C99</option><option value="cpp17" selected="">C++17</option><option value="python311">Python 3.11</option><option value="pypy3">PyPy 3.11</option><option value="java8">Java 8 호환</option><option value="kotlin">Kotlin</option></select><span>작업별 단독 8회 평균 CPU 시간이에요.</span></div><p class="judge-section-footnote">GCC 14.2.0 · -O2 · C++17<br/>언어·작업별로 약 1.2초를 목표로 반복 횟수를 보정한 뒤 고정했습니다. 작업 수가 서로 다르므로 CPU 시간만으로 언어 간 속도 순위를 비교하지 마세요.</p><div class="judge-time-profiles"><button type="button" aria-pressed="false" class="judge-time-profile"><span>단순 나머지 누적</span><small>589,635,316<!-- -->회 <!-- -->반복</small><span class="judge-time-comparison"><span><small>평균 CPU 시간</small><strong>1.198<small>초</small></strong></span></span><small>범위 <!-- -->1.198<!-- -->~<!-- -->1.198<!-- -->초<!-- --> · <!-- -->표준편차 <!-- -->0<!-- -->초</small><span class="judge-time-description">상수 97로 나머지를 구하고 더해요. 최적화가 잘 되는 반복이에요.</span></button><button type="button" aria-pressed="false" class="judge-time-profile"><span>의존 곱셈·나머지</span><small>171,428,571<!-- -->회 <!-- -->반복</small><span class="judge-time-comparison"><span><small>평균 CPU 시간</small><strong>1.185<small>초</small></strong></span></span><small>범위 <!-- -->1.185<!-- -->~<!-- -->1.186<!-- -->초<!-- --> · <!-- -->표준편차 <!-- -->&lt;0.001<!-- -->초</small><span class="judge-time-description">직전 계산값으로 다음 값을 구해요. 계산 사이에 의존성이 있어요.</span></button><button type="button" aria-pressed="false" class="judge-time-profile"><span>연속 메모리 접근</span><small>1,000,000,000<!-- -->회 <!-- -->반복</small><span class="judge-time-comparison"><span><small>평균 CPU 시간</small><strong>0.806<small>초</small></strong></span></span><small>범위 <!-- -->0.767<!-- -->~<!-- -->0.825<!-- -->초<!-- --> · <!-- -->표준편차 <!-- -->0.02<!-- -->초</small><span class="judge-time-description">4,194,304개 정수 배열을 연속으로 읽고 더해요.</span></button><button type="button" aria-pressed="true" class="judge-time-profile"><span>의존 무작위 메모리 접근</span><small>16,000,000<!-- -->회 <!-- -->반복</small><span class="judge-time-comparison"><span><small>평균 CPU 시간</small><strong>0.78<small>초</small></strong></span></span><small>범위 <!-- -->0.674<!-- -->~<!-- -->0.838<!-- -->초<!-- --> · <!-- -->표준편차 <!-- -->0.06<!-- -->초</small><span class="judge-time-description">4,194,304개 정수 배열에서 읽은 값으로 다음 위치를 찾아가요.</span></button><button type="button" aria-pressed="false" class="judge-time-profile"><span>배열 이진 탐색</span><small>2,560,000<!-- -->회 <!-- -->탐색</small><span class="judge-time-comparison"><span><small>평균 CPU 시간</small><strong>0.786<small>초</small></strong></span></span><small>범위 <!-- -->0.771<!-- -->~<!-- -->0.812<!-- -->초<!-- --> · <!-- -->표준편차 <!-- -->0.016<!-- -->초</small><span class="judge-time-description">1,048,576개 정렬 배열을 검색해요. 탐색 1회 전체가 작업 단위예요.</span></button><button type="button" aria-pressed="false" class="judge-time-profile"><span>분기·비트 연산</span><small>154,838,709<!-- -->회 <!-- -->반복</small><span class="judge-time-comparison"><span><small>평균 CPU 시간</small><strong>1.193<small>초</small></strong></span></span><small>범위 <!-- -->1.19<!-- -->~<!-- -->1.199<!-- -->초<!-- --> · <!-- -->표준편차 <!-- -->0.003<!-- -->초</small><span class="judge-time-description">입력값의 비트에 따라 분기하고 시프트·XOR 연산을 해요.</span></button></div><p class="judge-section-footnote">2026. 10. 22.<!-- --> · 연산 6종 × 언어 6종 · 단독 8회씩, 총 288건. 이진 탐색은 탐색 1회 전체를 작업 1회로 셉니다.</p><details class="judge-inline-details judge-time-source"><summary>선택한 작업의 코드·입력·반복 측정값 보기</summary><div><p>단독 8회:<!-- --> <!-- -->0.791초 · 0.674초 · 0.834초 · 0.733초 · 0.733초 · 0.803초 · 0.834초 · 0.838초</p><span class="judge-small-label">실제로 제출한 코드</span><pre><code>
+#define _POSIX_C_SOURCE 200809L
+#include &lt;time.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdint.h&gt;
+int main(void) {
+    int p; long long n, x, start=0;
+    if (scanf(&quot;%d %lld %lld %lld&quot;, &amp;p, &amp;n, &amp;x, &amp;start)&lt;3) return 2;
+    if(start&gt;0){
+        struct timespec t;clock_gettime(CLOCK_REALTIME,&amp;t);
+        long long delay=start-((long long)t.tv_sec*1000+t.tv_nsec/1000000);
+        if(delay&gt;0){struct timespec wait={delay/1000,(delay%1000)*1000000};while(nanosleep(&amp;wait,&amp;wait)!=0){}}
+        clock_gettime(CLOCK_REALTIME,&amp;t);
+        if((long long)t.tv_sec*1000+t.tv_nsec/1000000-start&gt;500){fprintf(stderr,&quot;BENCHMARK_BARRIER_MISSED&quot;);return 9;}
+    }
+    long long out=0;
+    const int size=4194304, mask=size-1;
+    if(p==0) {
+        for(long long i=0;i&lt;n;i++) out+=i%97;
+    } else if(p==1) {
+        for(long long i=0;i&lt;n;i++) x=(x*1664525+1013904223)%1000000007;
+        out=x;
+    } else if(p==2 || p==3) {
+        uint32_t *a=(uint32_t*)malloc((size_t)size*sizeof(uint32_t));
+        if(!a) return 3;
+        for(int i=0;i&lt;size;i++) a[i]=(uint32_t)(((long long)i*1664525+1013904223)&amp;mask);
+        if(p==2) {
+            for(long long i=0;i&lt;n;i++) out+=a[i&amp;mask];
+            out%=1000000007;
+        } else {
+            x&amp;=mask;
+            for(long long i=0;i&lt;n;i++) x=a[x];
+            out=x;
+        }
+        free(a);
+    } else if(p==4) {
+        const int m=1048576;
+        uint32_t *a=(uint32_t*)malloc((size_t)m*sizeof(uint32_t));
+        if(!a) return 3;
+        for(int i=0;i&lt;m;i++) a[i]=(uint32_t)(2*i+1);
+        for(long long i=0;i&lt;n;i++){
+            x=(x*1664525+1013904223)&amp;(2*m-1);
+            int lo=0, hi=m;
+            while(lo&lt;hi){int mid=(lo+hi)/2; if(a[mid]&lt;x)lo=mid+1;else hi=mid;}
+            out+=lo;
+        }
+        out%=1000000007; free(a);
+    } else if(p==5) {
+        for(long long i=0;i&lt;n;i++) {
+            x=(x*1103515245+12345)&amp;2147483647;
+            if(x&amp;1024) out+=x%97; else out^=x&amp;65535;
+            out&amp;=2147483647;
+        }
+    } else return 4;
+    printf(&quot;%lld\n&quot;,out);
+    return 0;
+}
+</code></pre><span class="judge-small-label">입력 · 작업 번호·반복 횟수·시드·시작 시각(0)</span><pre>3 16000000 123456789 0
+</pre><span class="judge-small-label">검증한 기대 출력</span><pre>2478357
+</pre></div></details><div class="judge-time-calculator"><div><span class="judge-small-label">최대 입력으로 시간 예산 잡기</span><h3>내 반복문에는 시간이 얼마나 필요할까요?</h3><p>선택한 작업: <strong>의존 무작위 메모리 접근</strong>. 실제 코드의 반복문 본문과 비슷한 작업을 골라 주세요. 아래 계산기는 평균 대신 8회 중 최댓값을 사용합니다.</p></div><div class="judge-time-fields"><label>최대 입력 N<input type="number" min="1" max="1000000000" step="1" value="10000"/></label><label>반복 횟수 가정<select class="zoj-select" data-open="false" aria-expanded="false"><option value="linear">N · 한 번씩 순회</option><option value="n_log_n">N × ⌈log₂N⌉ · 규모 추정</option><option value="quadratic" selected="">N² · 두 겹 전체 순회</option><option value="pairs">N(N−1)/2 · 서로 다른 쌍</option><option value="cubic">N³ · 세 겹 전체 순회</option></select></label><label>여유 계수<select class="zoj-select" data-open="false" aria-expanded="false"><option value="1">×1 · 여유 없음</option><option value="2" selected="">×2 · 기본 계획값</option><option value="3">×3 · 더 넉넉하게</option></select></label></div><div class="judge-time-result" role="status"><span>가정한 작업 수 <strong>100,000,000<!-- -->회</strong></span><p>100,000,000<!-- --> ÷ <!-- -->16,000,000<!-- --> ×<!-- --> <!-- -->0.838<!-- -->초 × <!-- -->2</p><strong class="judge-time-budget">10.475<!-- -->초 <span>보수적 시간 예산</span></strong><p>측정 횟수보다 큰 작업을 비례 환산한 값이에요. <!-- -->이 값은 실측 결과나 통과 보장이 아니에요. 실제 문제의 언어별 제한과 최대 입력 채점 결과를 함께 확인하세요.</p></div><p class="judge-section-footnote">여유 계수 2는 계획을 위한 선택이며 최악 실행시간의 상한이 아니에요. 문자열 비교·할당·입출력처럼 더 비싼 작업은 이 예산도 넘을 수 있어요. 이진 탐색은 1,048,576개 배열의 탐색 1회 전체를 재서, log N을 다시 곱하지 않아요.</p></div><details class="judge-inline-details judge-speed-evidence"><summary>어떤 조건에서 측정했나요? 최악의 입력은 어떻게 계산하나요?</summary><div><p>채점기는 Intel Xeon E5-2698 v4 @ 2.20GHz 서버의 VM 6대이며, 에이전트 0.3.0의 ZOJ 실행 정책 v1을 사용합니다. 각 실행에는 게스트 논리 CPU 하나를 배정합니다. C/C++은 GCC 14.2.0의 -O2, CPython은 3.11.17, PyPy는 8.0.1(Python 3.11.17)입니다. Java는 JDK 21에서 Java 8 호환 대상으로 빌드하며, Kotlin 1.9.24도 같은 Temurin 21.0.12.1 JVM을 사용합니다.</p><p>각 작업·언어를 단독으로 8번 실행했습니다. 총 288개 제출이 모두 정답이고 다른 채점 작업 유입은 없었습니다. 카드는 산술평균과 최솟값·최댓값·표본 표준편차를, 계산기는 8회 중 최댓값을 사용합니다. 언어·작업마다 반복 횟수가 다르며, 8회 동안에는 같은 코드와 입력을 유지했습니다.</p><p>표에 기록된 각 실행은 새 프로세스를 사용합니다. 입력으로 반복 횟수와 시작값을 받고, 계산 결과를 출력해 별도로 구한 기대값과 비교했습니다. 표시값은 isolate가 기록한 CPU 시간입니다. 배열 생성·프로그램 초기화·JVM/JIT의 CPU 사용을 포함하고, CPU 배정 대기·sleep·격리 준비·큐 대기·컴파일·checker는 제외합니다. 실험 제한은 모든 언어 120초·1024MiB이며 대회 문제의 제한과 별개입니다.</p><p><strong>최악의 입력에서는 실제 반복 횟수를 세세요.</strong> <!-- -->N=10,000일 때 전체 이중 순회는 1억 회, 서로 다른 쌍만 순회하면 49,995,000회입니다. 비교 한 번에 길이 L의 문자열을 읽으면 문자 처리량은 최대 L배가 됩니다. 한 실행에서 입력 묶음을 여러 개 처리하면 각 묶음의 작업량을 더하지만, 서로 독립된 채점 테스트들의 시간을 합쳐 TLE를 판단하지는 않습니다.</p><p>관측된 최댓값은 측정한 조건 안에서의 최대일 뿐이에요. 배열 크기가 캐시 범위를 넘거나 정렬·해시 충돌·메모리 할당·입력 구조가 달라지면 비용도 바뀝니다. CPU 코어나 VM 대수로 단일 스레드 풀이 시간을 나누지 마세요. 시간 제한에 가까우면 최악 입력을 실제 채점기로 여러 번 실행하세요.</p><a class="experience-text-link" href="/guides/judge-solo-benchmark-2026-10-22.json" download="">소스·입력·기대 출력·전체 실험 기록 다운로드<!-- --> <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M12 3v18m-6-6 6 6 6-6"></path></svg></a></div></details></div></section><section class="experience-container experience-section" id="judge-memory"><div class=""><div class="experience-section-heading"><div><p class="experience-eyebrow">A FEEL FOR MEMORY</p><h2>정수 100만 개, 얼마나 담을 수 있을까요?</h2></div><p>같은 개수도 언어와 저장 방식에 따라 달라요.</p></div><div class="judge-memory-options" role="group" aria-label="메모리 실측 원소 수"><button type="button" aria-pressed="false">빈 배열</button><button type="button" aria-pressed="true">100만 개</button><button type="button" aria-pressed="false">1000만 개</button></div><div class="judge-speed-reference" aria-live="polite"><article class="judge-speed-card is-cpp"><span>C99 · int32_t 배열</span><p><strong>4.08</strong><span>MiB</span></p><small>평균 · 최소 <!-- -->4.07<!-- --> ~ 최대<!-- --> <!-- -->4.08</small><div class="judge-memory-meter" aria-hidden="true"><i style="width:0.7965087890625%"></i></div></article><article class="judge-speed-card is-cpp"><span>C++17 · vector&lt;int32_t&gt;</span><p><strong>4.52</strong><span>MiB</span></p><small>평균 · 최소 <!-- -->4.31<!-- --> ~ 최대<!-- --> <!-- -->5.31</small><div class="judge-memory-meter" aria-hidden="true"><i style="width:0.882110595703125%"></i></div></article><article class="judge-speed-card is-python"><span>Python 3.13 · list(range(N))</span><p><strong>41.56</strong><span>MiB</span></p><small>평균 · 최소 <!-- -->41.56<!-- --> ~ 최대<!-- --> <!-- -->41.56</small><div class="judge-memory-meter" aria-hidden="true"><i style="width:8.11767578125%"></i></div></article><article class="judge-speed-card is-python"><span>Java 8 호환 · int[]</span><p><strong>23.32</strong><span>MiB</span></p><small>평균 · 최소 <!-- -->23.04<!-- --> ~ 최대<!-- --> <!-- -->23.57</small><div class="judge-memory-meter" aria-hidden="true"><i style="width:4.55535888671875%"></i></div></article></div><p class="judge-section-footnote">2026. 9. 26.<!-- --> 실측 · 조건별 5회 평균 · 막대는 측정용 제한 512MiB 대비 사용량이에요. 선택하면 저장된 측정값이 바뀌며 새 채점은 발생하지 않아요.</p><p class="judge-section-footnote">Python 3.13을 포함한 과거 환경의 측정 자료예요. 현재 지원 언어와 버전은 <a href="#judge-languages">지원 언어 표</a>에서 확인하세요.</p><div class="judge-speed-example"><span class="judge-small-label">크기를 가늠하는 첫 계산</span><p>4바이트 정수 100만 개의 데이터는 <strong>약 3.81MiB</strong>예요. 1000 × 1000 배열도 같은 원소 수예요. 여기에 배열 관리와 실행 환경의 메모리가 더해져요. Python 리스트는 정수 객체와 참조도 필요해서<!-- --> <strong>원소 수 × 4</strong>로 계산하면 안 돼요.</p></div><details class="judge-inline-details judge-speed-evidence"><summary>MLE 사례와 측정 조건 보기</summary><div><p>0부터 N−1까지 저장하고 모든 원소의 합을 출력했어요. 배열 공간을 실제로 사용했으며, 정상 측정 60회는 모두 정답입니다. 단순히 공간만 예약한 결과가 아니에요. 빈 배열 값도 같은 프로그램을 N=0으로 실행한 측정값이에요.</p><div class="zoj-horizontal-scroll"><table class="judge-memory-table"><caption>제한을 낮춰 각각 3회 확인한 실제 MLE 사례</caption><thead><tr><th>저장 방식</th><th>원소 수</th><th>적용 제한</th><th>결과</th></tr></thead><tbody><tr><th scope="row">C99 · int32_t 배열</th><td>1,000<!-- -->만</td><td>32<!-- -->MiB</td><td>3회 모두 MLE</td></tr><tr><th scope="row">C++17 · vector&lt;int32_t&gt;</th><td>1,000<!-- -->만</td><td>32<!-- -->MiB</td><td>3회 모두 MLE</td></tr><tr><th scope="row">Python 3.13 · list(range(N))</th><td>1,000<!-- -->만</td><td>128<!-- -->MiB</td><td>3회 모두 MLE</td></tr><tr><th scope="row">Java 8 호환 · int[]</th><td>2,000<!-- -->만</td><td>128<!-- -->MiB</td><td>3회 모두 MLE</td></tr></tbody></table></div><p>Java 2000만 개 사례는 전체 제한 128MiB 안에서 JVM 힙 상한 64MiB를 넘어 배열을 만들지 못했어요. 표시 메모리가 128MiB보다 작아도 MLE가 될 수 있어요.</p><p>일반 측정은 모든 언어 30초·512MiB, 한 번에 한 제출, 매번 새 프로세스입니다. 표시는 실제 채점기의 메모리 보고값이며 다른 작업은 관측되지 않았어요. 1MiB는 1,048,576바이트입니다. 실제 문제의 언어별·테스트별 제한을 먼저 확인하세요.</p><p>MLE라면 큰 배열·복사본·객체·누적되는 자료를 살펴보세요. 깊은 재귀의 스택 초과나 할당 실패는 런타임 에러로 나타날 수도 있어요. 최종 판정과 메시지를 함께 확인하세요.</p><a class="experience-text-link" href="/guides/judge-memory-benchmark-2026-09-26.json" download="">4개 언어 코드와 72회 측정 기록 다운로드<!-- --> <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M12 3v18m-6-6 6 6 6-6"></path></svg></a></div></details></div></section><section class="experience-soft-section" id="judge-verdicts"><div class="experience-container experience-section"><div class=""><div class="experience-section-heading"><div><p class="experience-eyebrow">판정 확인</p><h2>채점 판정의 의미</h2></div><p>판정을 고르면 의미와 다음에 확인할 것이 보여요.</p></div><div class="judge-verdict-layout"><div class="judge-verdict-options" role="group" aria-label="채점 결과 종류"><button type="button" aria-pressed="true"><span>AC</span>맞았습니다<i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></i></button><button type="button" aria-pressed="false"><span>WA</span>틀렸습니다<i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></i></button><button type="button" aria-pressed="false"><span>CE</span>컴파일 에러<i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></i></button><button type="button" aria-pressed="false"><span>RE</span>런타임 에러<i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></i></button><button type="button" aria-pressed="false"><span>TLE</span>시간 초과<i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></i></button><button type="button" aria-pressed="false"><span>MLE</span>메모리 초과<i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></i></button><button type="button" aria-pressed="false"><span>OLE</span>출력 초과<i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></i></button><button type="button" aria-pressed="false"><span>FORMAT</span>출력 형식 오류<i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></i></button><button type="button" aria-pressed="false"><span>SYSTEM</span>시스템 에러<i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M6 18 18 6M6 6h12v12"></path></svg></i></button></div><div class="judge-verdict-detail is-success" aria-live="polite"><span class="judge-demo-badge is-success">맞았습니다</span><div class="judge-animate-in"><h3>등록된 테스트를 모두 통과했습니다.</h3><p>문제의 출력 조건과 자원 제한을 만족했습니다. 등록된 테스트에 대한 정답 판정이에요.</p><pre class="judge-verdict-visual"><code><span>테스트 01  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em" preserveAspectRatio="none"><path d="m5 12 4 4L19 6"></path></svg>
+</span><span>테스트 02  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em" preserveAspectRatio="none"><path d="m5 12 4 4L19 6"></path></svg>
+</span><span>테스트 03  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em" preserveAspectRatio="none"><path d="m5 12 4 4L19 6"></path></svg></span></code></pre><span class="judge-small-label">확인 사항</span><p class="judge-verdict-next">다른 문제를 선택해 제출할 수 있습니다.</p></div><p class="judge-card-caption">입력·출력과 메시지는 이해를 돕는 예시입니다.</p></div></div></div></div></section><section class="experience-container experience-section" id="judge-scoreboard"><div class=""><div class="experience-section-heading"><div><p class="experience-eyebrow">EVERY SOLVE COUNTS</p><h2>한 문제의 정답이,<br/>순위를 바꾸는 순간.</h2></div><p>먼저 해결 수, 그다음 총시간을 비교해요.</p></div><div class="judge-score-layout"><div class="judge-score-explanation"><ol class="judge-rank-rules"><li><span>01</span><div><h3>더 많이 풀수록 앞에</h3><p>맞힌 문제 수가 많은 팀이 높은 순위입니다.</p></div></li><li><span>02</span><div><h3>같이 풀었다면, 더 적은 총시간</h3><p>정답 제출까지의 대회 경과 시간에, 그 문제의 정답 전 실패 1회당 20분을 더해요.</p></div></li><li><span>03</span><div><h3>총시간까지 같다면</h3><p>마지막 정답을 더 일찍 제출한 팀이 앞서요. 그 시각까지 같으면 공동 순위입니다.</p></div></li></ol><p class="judge-card-caption">시간은 채점 완료 시각이 아닌 <strong>제출 시각</strong>을 기준으로 분 단위(초 버림)로 계산해요. 채점 대기로 점수 시간이 늘어나지는 않아요.</p></div><div class="judge-demo-surface judge-score-demo"><p class="judge-small-label">우리 팀의 A번 문제 · 계산 예시</p><h3>35분에 정답을 제출한다면?</h3><div class="judge-burst-control"><span>그 전에 틀린 횟수</span><div class="judge-segmented" role="group" aria-label="정답 전 오답 횟수"><button type="button" aria-pressed="false">0<!-- -->회</button><button type="button" aria-pressed="false">1<!-- -->회</button><button type="button" aria-pressed="true">2<!-- -->회</button></div></div><div class="judge-mini-scoreboard" aria-live="polite"><div><span>팀</span><span>해결</span><span>A</span><span>총시간</span></div><div><strong>우리 팀</strong><b>0</b><span class="judge-animate-in"><span class="inline-flex size-7 items-center justify-center rounded-full text-xs font-black bg-red-100 text-slate-950">-2</span></span><b class="judge-animate-in">0<!-- -->분</b></div></div><div class="judge-score-equation" aria-live="polite"><p>아직 못 푼 문제는 총시간에 더하지 않아요.</p></div><button type="button" class="experience-button is-lime">35분에 정답 제출해 보기 <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M3 12h18m-6-6 6 6-6 6"></path></svg></button><p class="judge-card-caption">다른 문제도 풀었다면 각 문제의 시간을 합산해요. 정답 이후의 제출은 해당 문제 점수에 영향을 주지 않아요.</p></div></div><div class="judge-score-notes"><details class="judge-inline-details"><summary>어떤 판정이 20분에 포함되나요?</summary><div><p>현재 집계 대상은 틀렸습니다·런타임 에러·시간 초과·메모리 초과·출력 초과입니다. 해당 문제의 첫 정답 전에 나온 결과만 세며, 컴파일 에러·시스템 에러와 채점 진행 중인 제출은 제외합니다.</p><p>시스템 에러가 보이면 운영자에게 알려 주세요. 재채점으로 판정이 바뀌면 변경된 결과로 점수를 다시 계산합니다. 못 푼 문제의 실패는 총시간과 동점 순위에 영향을 주지 않습니다.</p></div></details><details class="judge-inline-details"><summary>제출했는데 스코어보드가 멈춰 있나요?</summary><div><p>대회에 프리즈가 설정되어 있으면 기준 시각 이후 제출의 결과는 공개 스코어보드에 바로 반영되지 않아요. 제출과 채점은 계속되며, 대회의 결과 공개 방식에 따라 나중에 반영됩니다.</p><p>총시간 표시 여부도 대회 화면의 공개 설정에 따릅니다. 위 표는 계산 방법을 보여주는 예시입니다.</p></div></details></div></div></section><section class="experience-container experience-section"><div class="experience-callout"><div><p class="experience-eyebrow">NEED A HAND?</p><h2>결과가 궁금하거나,<br/>도움이 필요하다면.</h2><p>개별 제출은 대회 채점현황에서, 이용 중 궁금한 점은 도움말에서 확인하세요.</p></div><div class="experience-actions"><a class="experience-button is-dark" href="https://contest.zoj.kr/contests">대회 목록 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a><a class="experience-text-link" href="/support/help" data-discover="true">채점 도움말 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div></div></section></div></div>
   </main>
 
   <zoj-site-footer></zoj-site-footer>

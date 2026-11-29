@@ -29,7 +29,9 @@ def intro_url(service_id):
 def navigation(current, *, mobile=False):
     paths = (
         ("/about/", "about", "ZOJ 소개"),
-        ("/services/editor/", "editor", "Editor 소개"),
+        ("/services/contest/", "contest", "대회 소개"),
+        ("/services/editor/", "editor", "에디터 소개"),
+        ("/services/problems/", "problems", "문제 소개"),
         ("https://contest.zoj.kr/contests", "contests", "대회 목록"),
         ("/notices/", "notices", "공지사항"),
         ("/judge-status/", "judge", "채점 안내"),
@@ -38,20 +40,24 @@ def navigation(current, *, mobile=False):
     )
     links = []
     for path, page, label in paths:
-        attrs = ' class="is-active" aria-current="page"' if page == current else ""
+        classes = "zoj-header__item"
+        active = ' aria-current="page"' if page == current else ""
         if page == "editor-shortcut":
-            attrs = ' class="site-nav-shortcut"'
+            classes += " zoj-header__item--shortcut"
             label += ' <span aria-hidden="true">↗</span>'
-        link = f'<a href="{path}"{attrs}>{label}</a>'
+        link = f'<a href="{path}" class="{classes}"{active}>{label}</a>'
         links.append(f"          {link}" if mobile else f"          <li>{link}</li>")
     return "\n".join(links)
 
 
-def layout(*, title, description, head, body, current=None):
+def layout(*, title, description, head, body, current=None, legacy=False):
+    page_styles = ['legacy-base.css', 'legacy-public.css'] if legacy else ['styles.css']
     return template("layout.html", {
         "title": escape(title),
         "description": escape(description),
         "head": f"  {head}" if head else "",
+        "pageStyles": "\n".join(f'  <link rel="stylesheet" href="/assets/{style}">' for style in page_styles),
+        "bodyClass": ' class="zoj-product legacy-public-page"' if legacy else "",
         "body": body.rstrip(),
         "navigation": navigation(current),
         "mobileNavigation": navigation(current, mobile=True),
@@ -113,6 +119,8 @@ def render(catalog):
     introductions = json.loads((SOURCE / "introductions.json").read_text(encoding="utf-8"))
     for service in services:
         service_id = service["id"]
+        if service_id == "editor":
+            continue
         introduction = introductions[service_id]
         is_contest = service_id == "contest"
         pages[f"services/{service_id}/index.html"] = layout(
@@ -122,7 +130,7 @@ def render(catalog):
             body=service_intro(service, introduction, contests if is_contest else ""),
             current=service_id,
         )
-    pages.update(render_public(template, layout))
+    pages.update(render_public(SOURCE, layout))
     pages["editor/index.html"] = pages["services/editor/index.html"]
     return pages
 

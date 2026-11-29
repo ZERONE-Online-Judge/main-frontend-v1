@@ -1,0 +1,32 @@
+.zoj-submission-recency {
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.zoj-participant .zoj-submissions-table tbody tr[data-recent-submission='true'],
+.zoj-submission-recency[data-recent-submission='true'] {
+  border-color: color-mix(
+    in srgb,
+    #c7d2fe var(--zoj-submission-recency),
+    #e2e8f0
+  );
+  background: color-mix(in srgb, #e0e7ff var(--zoj-submission-recency), white);
+  box-shadow: inset 3px 0 0
+    color-mix(in srgb, #818cf8 var(--zoj-submission-recency), transparent);
+}
+
+.zoj-participant
+  .zoj-submissions-table
+  tbody
+  tr[data-recent-submission='true']:hover,
+.zoj-submission-recency[data-recent-submission='true']:hover {
+  background: color-mix(in srgb, #dfe5ff var(--zoj-submission-recency), white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoj-submission-recency {
+    transition: none;
+  }
+}

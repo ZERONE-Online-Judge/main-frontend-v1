@@ -1,0 +1,547 @@
+@import 'tailwindcss' source(none);
+
+@theme {
+  --color-zoj-blue: var(--zoj-accent);
+  --color-indigo-600: var(--zoj-accent);
+  --color-indigo-700: var(--zoj-accent-hover);
+  --color-hero-copy: #e6e6e6;
+  --font-sans:
+    'Pretendard', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family:
+      'Pretendard',
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+@keyframes zoj-emergency-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-1 * var(--zoj-emergency-marquee-distance)));
+  }
+}
+
+@keyframes zoj-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes zoj-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoj-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes zoj-drawer-in {
+  from {
+    transform: translateX(1.5rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes zoj-hero-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes zoj-hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoj-typing-caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes zoj-hero-image-drift {
+  0% {
+    transform: scale(1.03) translate3d(-0.5%, -0.4%, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(0.7%, 0.5%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(-0.5%, -0.4%, 0);
+  }
+}
+
+@keyframes zoj-hero-image-light {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate3d(-1.5%, 0, 0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate3d(1.5%, 0, 0);
+  }
+}
+
+@keyframes zoj-hero-title-gap {
+  0%,
+  36%,
+  82%,
+  100% {
+    width: 0.5em;
+  }
+  56%,
+  68% {
+    width: 0.12em;
+  }
+}
+
+@keyframes zoj-hero-word-left {
+  0%,
+  36%,
+  82%,
+  100% {
+    transform: translateX(0);
+  }
+  56%,
+  68% {
+    transform: translateX(0.28em);
+  }
+}
+
+@keyframes zoj-hero-word-right {
+  0%,
+  36%,
+  82%,
+  100% {
+    transform: translateX(0);
+  }
+  56%,
+  68% {
+    transform: translateX(-0.28em);
+  }
+}
+
+@keyframes zoj-hero-extra-fold {
+  0%,
+  34%,
+  82%,
+  100% {
+    max-width: 8em;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  56%,
+  68% {
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(-0.2em);
+  }
+}
+
+@keyframes zoj-hero-letter-glow {
+  0%,
+  36%,
+  82%,
+  100% {
+    color: #ffffff;
+    text-shadow: 0 0 0 rgb(123 97 255 / 0);
+  }
+  56%,
+  68% {
+    color: #a991ff;
+    text-shadow:
+      0 0 18px rgb(123 97 255 / 0.55),
+      0 0 34px rgb(255 255 255 / 0.18);
+  }
+}
+
+@layer utilities {
+  .animate-emergency-marquee {
+    animation: zoj-emergency-marquee var(--zoj-emergency-marquee-duration, 14s)
+      linear infinite;
+  }
+
+  .animate-page-enter {
+    animation: zoj-fade-up 220ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .animate-panel-enter {
+    animation: zoj-pop-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .animate-notice-enter {
+    animation: zoj-fade-up 160ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .animate-drawer-enter {
+    animation: zoj-drawer-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .animate-backdrop-enter {
+    animation: zoj-fade-in 140ms ease-out both;
+  }
+
+  .animate-hero-title {
+    animation: zoj-hero-title-in 520ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .animate-hero-copy {
+    animation: zoj-hero-copy-in 360ms cubic-bezier(0.2, 0, 0, 1) 180ms both;
+  }
+
+  .animate-typing-caret {
+    animation: zoj-typing-caret 900ms steps(1, end) infinite;
+  }
+
+  .animate-hero-image {
+    animation: zoj-hero-image-drift 18s ease-in-out infinite;
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .animate-hero-image-light {
+    animation: zoj-hero-image-light 9s ease-in-out infinite;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+
+  .hero-zoj-title {
+    align-items: center;
+    line-height: 1;
+    max-width: 100%;
+    overflow: visible;
+    white-space: nowrap;
+  }
+
+  .hero-zoj-word {
+    align-items: center;
+    animation-duration: 12s;
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    line-height: 1;
+    will-change: transform;
+  }
+
+  .hero-zoj-word-left {
+    animation-name: zoj-hero-word-left;
+  }
+
+  .hero-zoj-word-right {
+    animation-name: zoj-hero-word-right;
+  }
+
+  .hero-zoj-extra {
+    animation: zoj-hero-extra-fold 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    will-change: max-width, opacity, transform;
+  }
+
+  .hero-zoj-gap {
+    animation: zoj-hero-title-gap 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    display: inline-block;
+    line-height: 1;
+    overflow: hidden;
+    white-space: pre;
+    will-change: width;
+  }
+
+  .hero-zoj-letter {
+    animation: zoj-hero-letter-glow 12s ease-in-out infinite;
+    display: inline-block;
+    line-height: 1;
+    will-change: color, text-shadow;
+  }
+
+  .zoj-surface {
+    transition:
+      transform 180ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 180ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 180ms ease,
+      background-color 180ms ease;
+    will-change: transform;
+  }
+
+  .zoj-pressable {
+    transition:
+      transform 120ms ease,
+      box-shadow 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .zoj-list-stagger > * {
+    animation: zoj-fade-up 180ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .zoj-list-stagger > *:nth-child(1) {
+    animation-delay: 0ms;
+  }
+
+  .zoj-list-stagger > *:nth-child(2) {
+    animation-delay: 28ms;
+  }
+
+  .zoj-list-stagger > *:nth-child(3) {
+    animation-delay: 56ms;
+  }
+
+  .zoj-list-stagger > *:nth-child(4) {
+    animation-delay: 84ms;
+  }
+
+  .zoj-list-stagger > *:nth-child(n + 5) {
+    animation-delay: 112ms;
+  }
+
+  .zoj-row-motion > * {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      transform 160ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .zoj-break-anywhere {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .zoj-truncate-safe {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.zoj-horizontal-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+@media (hover: hover) {
+  .zoj-surface-hover:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 24px rgb(15 23 42 / 0.08),
+      0 2px 8px rgb(15 23 42 / 0.05);
+  }
+
+  .zoj-pressable:hover {
+    transform: translateY(-1px);
+  }
+
+  .zoj-row-motion > *:hover {
+    transform: translateX(2px);
+  }
+
+  .zoj-horizontal-scroll {
+    overflow-x: scroll;
+    scrollbar-color: #94a3b8 #f1f5f9;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+  }
+
+  .zoj-horizontal-scroll::-webkit-scrollbar {
+    height: 12px;
+  }
+
+  .zoj-horizontal-scroll::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 999px;
+  }
+
+  .zoj-horizontal-scroll::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border: 3px solid #f1f5f9;
+    border-radius: 999px;
+  }
+
+  .zoj-horizontal-scroll::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+  }
+}
+
+.zoj-pressable:active {
+  transform: translateY(0) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .zoj-surface,
+  .zoj-pressable,
+  .zoj-surface-hover:hover,
+  .zoj-pressable:hover,
+  .zoj-pressable:active {
+    transform: none !important;
+  }
+}
+
+/* Management pages and dialogs share the compact verification UI language. */
+@layer utilities {
+  .zoj-management,
+  .zoj-dialog {
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .zoj-management :where(section, article, form, fieldset, label),
+  .zoj-dialog :where(section, article, form, fieldset, label) {
+    min-width: 0;
+  }
+
+  :is(.zoj-management, .zoj-dialog)
+    :is(input[class*='border'], select, textarea[class*='border']) {
+    min-width: 0;
+    max-width: 100%;
+    border-radius: var(--zoj-radius-control);
+    font-weight: 400;
+  }
+
+  :is(.zoj-management, .zoj-dialog)
+    :is(input, select, textarea, button, a, summary):focus-visible {
+    outline: 2px solid var(--color-indigo-400);
+    outline-offset: 3px;
+  }
+
+  :is(.zoj-management, .zoj-dialog) :is(button, a)[class*='rounded'] {
+    transition:
+      color 140ms,
+      background-color 140ms,
+      border-color 140ms;
+  }
+
+  :is(.zoj-management, .zoj-dialog) button:disabled {
+    cursor: not-allowed;
+  }
+
+  :is(.zoj-management, .zoj-dialog)
+    :is(.overflow-auto, .overflow-x-auto, .overflow-y-auto) {
+    scrollbar-width: thin;
+  }
+
+  .zoj-management :is(.zoj-surface, .zoj-pressable, .zoj-row-motion > *):hover {
+    transform: none;
+  }
+
+  .zoj-management-panel > header p {
+    max-width: 65rem;
+  }
+
+  .zoj-management-tabs {
+    scrollbar-width: thin;
+    scroll-padding-inline: 0.5rem;
+  }
+
+  :is(.zoj-management, .zoj-dialog) table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is(.zoj-management, .zoj-dialog) th {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .zoj-management td {
+    line-height: 1.5;
+  }
+
+  :is(.zoj-management, .zoj-dialog) .font-black {
+    font-weight: 600;
+  }
+
+  :is(.zoj-management, .zoj-dialog) .font-bold {
+    font-weight: 500;
+  }
+
+  :is(.zoj-management, .zoj-dialog) .rounded {
+    border-radius: 0.5rem;
+  }
+
+  .zoj-dialog :is(h2, h3) {
+    font-weight: 600;
+  }
+
+  @media (max-width: 639px) {
+    .zoj-management-panel > header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}

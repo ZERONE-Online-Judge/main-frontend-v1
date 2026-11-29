@@ -3,13 +3,32 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:home": "node source/build_home.mjs"
+    "build:home": "node source/build_home.mjs",
+    "build:public": "node source/build_public.mjs"
   },
   "dependencies": {
+    "@tanstack/react-query": "5.100.8",
+    "hast-util-from-html": "2.0.3",
+    "katex": "0.19.0",
     "react": "19.2.5",
-    "react-dom": "19.2.5"
+    "react-dom": "19.2.5",
+    "react-markdown": "10.1.0",
+    "react-router-dom": "7.18.7",
+    "rehype-katex": "7.0.1",
+    "rehype-raw": "7.0.0",
+    "rehype-sanitize": "6.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-math": "6.0.0",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5"
   },
   "devDependencies": {
-    "esbuild": "0.25.12"
+    "@tailwindcss/node": "4.2.4",
+    "@tailwindcss/oxide": "4.2.4",
+    "esbuild": "0.25.12",
+    "tailwindcss": "4.2.4"
+  },
+  "overrides": {
+    "katex": "$katex"
   }
 }
