@@ -90,7 +90,7 @@ def render(catalog):
     pages = {"index.html": layout(
         title="ZOJ · Zerone Online Judge",
         description="대회, 에디터와 문제집을 둘러보고 공통 공지사항을 확인하세요.",
-        head='<link rel="stylesheet" href="/assets/original-home.css">\n  <script type="module" src="/assets/original-home.js"></script>\n  <script type="module" src="/assets/zoj-shared/v4/zoj-public-notices.js"></script>',
+        head='<link rel="stylesheet" href="/assets/original-home.css">\n  <script type="module" src="/assets/original-home.js"></script>\n  <script type="module" src="/assets/zoj-shared/v5/zoj-public-notices.js"></script>',
         body=home,
     )}
     introductions = json.loads((SOURCE / "introductions.json").read_text(encoding="utf-8"))

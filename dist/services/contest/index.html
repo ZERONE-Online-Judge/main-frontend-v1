@@ -6,15 +6,16 @@
   <meta name="description" content="문제 등록, 코드 제출, 자동 채점과 스코어보드를 제공하는 프로그래밍 대회 플랫폼입니다.">
   <meta name="theme-color" content="#f6f7f2">
   <link rel="icon" href="/assets/zoj-logo.png" type="image/png">
-  <link rel="stylesheet" href="/assets/zoj-shared/v4/zoj-brand-tokens.css">
+  <link rel="stylesheet" href="/assets/zoj-shared/v5/zoj-brand-tokens.css">
   <link rel="stylesheet" href="/assets/contest-design-tokens.css">
   <link rel="stylesheet" href="/assets/legacy-base.css">
   <link rel="stylesheet" href="/assets/legacy-public.css">
-  <link rel="stylesheet" href="/assets/zoj-shared/v4/zoj-site-header.css">
+  <link rel="stylesheet" href="/assets/zoj-shared/v5/zoj-site-header.css">
   <link rel="stylesheet" href="/assets/spotlight.css">
   <script type="module" src="/assets/spotlight.js"></script>
-  <script type="module" src="/assets/zoj-shared/v4/zoj-service-links.js"></script>
-  <script type="module" src="/assets/zoj-shared/v4/zoj-site-footer.js"></script>
+  <script type="module" src="/assets/zoj-shared/v5/zoj-service-links.js"></script>
+  <script type="module" src="/assets/zoj-shared/v5/zoj-site-footer.js"></script>
+  <script type="module" src="/assets/site-session.js"></script>
   <link rel="stylesheet" href="/assets/service-introduction.css">
   <title>대회 소개 · ZOJ</title>
 </head>
@@ -49,7 +50,7 @@
         </details>
         <div class="zoj-header__brand">
           <a class="zoj-header__home" href="/" aria-label="ZOJ 홈">
-            <img class="zoj-header__mark" src="/assets/zoj-shared/v4/zoj-mark.png" width="32" height="32" alt="">
+            <img class="zoj-header__mark" src="/assets/zoj-shared/v5/zoj-mark.png" width="32" height="32" alt="">
             <span class="zoj-header__name">ZOJ</span>
           </a>
           <a class="zoj-header__product" href="/" aria-label="홈">Home</a>
@@ -68,13 +69,9 @@
         </nav>
         <div class="zoj-header__actions">
           <zoj-service-links product="home"></zoj-service-links>
-          <a class="zoj-header__action" href="https://sso.zoj.kr/login" aria-label="로그인">
-            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-              <circle cx="12" cy="7" r="3" />
-              <path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2" />
-            </svg>
-            <span class="zoj-header__action-label">로그인</span>
-          </a>
+          <zoj-header-account state="checking" href="https://sso.zoj.kr/account?client=home">
+            <a class="zoj-header__action" href="https://sso.zoj.kr/account?client=home">계정</a>
+          </zoj-header-account>
         </div>
       </div>
     </header>

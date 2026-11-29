@@ -1,6 +1,6 @@
 # ZOJ 공통 웹 디자인
 
-공통 헤더, 서비스 링크, 푸터와 디자인 토큰의 원본은 `dist/assets/zoj-shared/v4/`에 있습니다. Main에서는 원본을 바로 제공하며, 각 서비스는 `public/assets/zoj-shared/v4/`의 사본을 빌드에 포함합니다. 사용자 브라우저는 현재 접속한 서비스에서 파일을 내려받습니다.
+공통 헤더, 서비스 링크, 푸터와 디자인 토큰의 원본은 `dist/assets/zoj-shared/v5/`에 있습니다. Main에서는 원본을 바로 제공하며, 각 서비스는 `public/assets/zoj-shared/v5/`의 사본을 빌드에 포함합니다. 사용자 브라우저는 현재 접속한 서비스에서 파일을 내려받습니다.
 
 ```sh
 python3 source/sync_shared_brand.py /path/to/contest /path/to/editor /path/to/problems
@@ -9,7 +9,9 @@ python3 source/sync_shared_brand.py --check /path/to/contest /path/to/editor /pa
 
 공통 헤더에 서비스 이동 메뉴를 둘 때는 `zoj-site-header.css`와 모듈 `zoj-service-links.js`를 로드하고 헤더의 버튼 영역에 `<zoj-service-links product="home">`을 삽입합니다. 대회는 `contest`, 에디터는 `editor`를 사용합니다.
 
-공통 푸터는 모듈 `/assets/zoj-shared/v4/zoj-site-footer.js`와 `<zoj-site-footer product="home">`으로 표시합니다. 대회와 에디터는 각각 `contest`, `editor`를 사용하며, 서비스별 도움말·문의 주소는 해당 속성에 따라 결정됩니다. 서비스 이름과 주소는 `zoj-service-destinations.js`에서 관리합니다.
+로그인·내 정보 링크는 `zoj-header-account.js`와 `<zoj-header-account state="signed-in" href="…">`으로 표시합니다. 로그아웃 상태는 `signed-out`을 사용합니다. Main의 `/api/main/v1/session`은 SSO의 `/api/header-session`에서 로그인 여부만 전달받습니다. 운영 적용 시 이 SSO 경로를 지원하는 릴리스를 먼저 배포합니다.
+
+공통 푸터는 모듈 `/assets/zoj-shared/v5/zoj-site-footer.js`와 `<zoj-site-footer product="home">`으로 표시합니다. 대회와 에디터는 각각 `contest`, `editor`를 사용하며, 서비스별 도움말·문의 주소는 해당 속성에 따라 결정됩니다. 서비스 이름과 주소는 `zoj-service-destinations.js`에서 관리합니다.
 
 각 홈에서 `zoj-public-notices.js`를 로드하고 `<zoj-public-notices>`를 삽입합니다. 같은 출처의 `GET /api/public/service-notices`로 공개 목록을 읽으며, 목록과 본문 링크는 Main으로 연결합니다. 에디터와 문제집은 이 읽기 경로만 Main의 공통 피드에 프록시합니다.
 
