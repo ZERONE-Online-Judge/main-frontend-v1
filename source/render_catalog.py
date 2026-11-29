@@ -83,6 +83,15 @@ def service_intro(service, introduction, extra):
             f'<a class="button button-solid" href="{escape(service["url"])}">'
             f'{escape(service["action"])} <span aria-hidden="true">↗</span></a>'
         )
+        if detail_url := introduction.get("detailUrl"):
+            detail = urlsplit(detail_url)
+            if detail.scheme != "https" or not detail.hostname or detail.username or detail.password:
+                raise ValueError(f"Invalid introduction URL for {service_id}")
+            action = (
+                f'<div class="intro-actions">{action}'
+                f'<a class="button intro-detail" href="{escape(detail_url)}">'
+                '자세한 소개 <span aria-hidden="true">↗</span></a></div>'
+            )
     preview = "".join(f"<li>{escape(step)}</li>" for step in introduction["preview"])
     return template("service.html", {
         "id": service_id,
