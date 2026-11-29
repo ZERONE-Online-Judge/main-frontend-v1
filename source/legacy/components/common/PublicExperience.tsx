@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import './ExperienceEntry.css';
 
 export function ExperienceArrow() {
   return (
@@ -13,6 +14,24 @@ export function ExperienceArrow() {
     >
       <path d="M4 12h15m-6-6 6 6-6 6" />
     </svg>
+  );
+}
+
+export function ExperienceEntry({ href, title, description, icon }: {
+  href: string;
+  title: string;
+  description: string;
+  icon: ReactNode;
+}) {
+  return (
+    <a className="experience-entry" href={href}>
+      <span className="experience-entry-icon" aria-hidden="true">{icon}</span>
+      <span className="experience-entry-copy">
+        <strong>{title}</strong>
+        <span>{description}</span>
+      </span>
+      <ExperienceArrow />
+    </a>
   );
 }
 

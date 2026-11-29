@@ -11,17 +11,13 @@
               <div class="experience-actions">{{action}}</div>
             </div>
             <div class="hub-intro-preview">
-              {{featurePreview}}
+              <p class="hub-intro-preview-title">문제집 이용 흐름</p>
+              <ol class="hub-intro-flow" aria-label="문제집 이용 흐름">
+{{featurePreview}}
+              </ol>
             </div>
           </div>
         </div>
       </section>
-      <section class="experience-container experience-section" aria-labelledby="detail-heading">
-        <div class="experience-section-heading">
-          <h2 id="detail-heading">{{detailsTitle}}</h2>
-        </div>
-        <div class="hub-intro-features">
-{{features}}
-        </div>
-      </section>
+{{sections}}
     </div>

@@ -4,6 +4,12 @@
   border-radius: 16px;
   background: linear-gradient(135deg, #ffffff17, #ffffff08);
 }
+.hub-intro-preview .hub-intro-preview-title {
+  margin-bottom: 14px;
+  color: #d6ccf2;
+  font-size: 13px;
+  font-weight: 650;
+}
 .hub-intro-flow {
   display: grid;
   margin: 0;
@@ -12,9 +18,10 @@
   gap: 10px;
 }
 .hub-intro-flow li {
-  display: flex;
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
   align-items: center;
-  gap: 14px;
+  gap: 4px 14px;
   border: 1px solid #ffffff24;
   border-radius: 9px;
   padding: 14px 16px;
@@ -29,6 +36,14 @@
   flex: none;
   border-radius: 50%;
   background: #bfb1ee;
+}
+.hub-intro-flow li p {
+  grid-column: 2;
+  color: #d2d5e5;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+  word-break: keep-all;
 }
 .hub-intro-flow li:last-child::before { background: #b8f28b; }
 .hub-intro-status {
@@ -45,17 +60,34 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
+.hub-intro-section + .hub-intro-section {
+  padding-top: clamp(36px, 6vw, 72px);
+  border-top: 1px solid var(--zoj-border);
+}
+.hub-intro-section .experience-section-heading > p {
+  max-width: 68ch;
+  color: var(--zoj-muted);
+  line-height: 1.85;
+  word-break: keep-all;
+}
 .hub-intro-features article {
   padding: clamp(18px, 2.4vw, 28px);
   border: 1px solid var(--zoj-border);
   border-radius: 12px;
   background: var(--zoj-surface);
 }
+.hub-intro-features h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
 .hub-intro-features article p {
   margin-top: 10px;
   color: var(--zoj-muted);
-  line-height: 1.7;
+  line-height: 1.8;
   font-size: 14px;
+  word-break: keep-all;
 }
 @media (max-width: 680px) {
   .hub-intro-features { grid-template-columns: minmax(0, 1fr); }

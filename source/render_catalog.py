@@ -64,18 +64,34 @@ def service_intro(service, introduction):
             f'<a class="experience-button is-lime" href="{escape(service["url"])}">'
             f'{escape(service["action"])} <span aria-hidden="true">↗</span></a>'
         )
-    preview = "".join(f"<li>{escape(step)}</li>" for step in introduction["preview"])
+    preview = "\n".join(
+        f'                <li><strong>{escape(title)}</strong><p>{escape(detail)}</p></li>'
+        for title, detail in introduction["preview"]
+    )
+    sections = []
+    for section in introduction["sections"]:
+        heading = escape(section["id"] + "-heading")
+        cards = "\n".join(
+            f'          <article><h3>{escape(title)}</h3><p>{escape(detail)}</p></article>'
+            for title, detail in section["features"]
+        )
+        sections.append(
+            f'      <section class="experience-container experience-section hub-intro-section" '
+            f'id="{escape(section["id"])}" aria-labelledby="{heading}">\n'
+            f'        <div class="experience-section-heading">\n'
+            f'          <h2 id="{heading}">{escape(section["title"])}</h2>\n'
+            f'          <p>{escape(section["description"])}</p>\n'
+            f'        </div>\n'
+            f'        <div class="hub-intro-features">\n{cards}\n        </div>\n'
+            f'      </section>'
+        )
     return template("service.html", {
         "brand": escape(service["name"].upper()),
         "title": escape(introduction["title"]),
         "introduction": escape(introduction["introduction"]),
         "action": action,
-        "featurePreview": f'<ol class="hub-intro-flow" aria-label="서비스 이용 흐름">{preview}</ol>',
-        "detailsTitle": escape(introduction["detailsTitle"]),
-        "features": "\n".join(
-            f'        <article><h3>{escape(title)}</h3><p>{escape(detail)}</p></article>'
-            for title, detail in introduction["features"]
-        ),
+        "featurePreview": preview,
+        "sections": "\n".join(sections),
     })
 
 

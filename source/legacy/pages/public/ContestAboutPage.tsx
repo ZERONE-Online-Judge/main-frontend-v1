@@ -1,5 +1,7 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import PublicHero from '@/components/common/PublicHero';
+import { ExperienceEntry } from '@/components/common/PublicExperience';
+import ExperienceStory, { type Story } from '@/components/public/ExperienceStory';
 import OperatingHistoryTimeline from '@/components/public/OperatingHistoryTimeline';
 import { useState, type CSSProperties } from 'react';
 import { useAboutReveal } from './useAboutReveal';
@@ -25,6 +27,18 @@ const stages = [
       '제출 현황, 스코어보드 프리즈, 순위 공개 시점과 방식을 설정합니다.',
   },
 ];
+
+const contestDirection: Story = {
+  title: '문제에 집중하고, 대회가 끝나도 배울 수 있도록',
+  description:
+    '처음 참가하는 사람도 규칙과 제출 방법을 쉽게 이해하고, 각자의 방식으로 문제에 도전하는 대회를 만들고 싶습니다. 출제진과 운영진은 충분히 검증한 문제와 일관된 기준으로 결과를 안내하고, 참가자에게는 대회 뒤에도 풀이를 돌아볼 기회가 있기를 바랍니다.',
+  previewTitle: '우리가 지향하는 대회 경험',
+  steps: [
+    { title: '쉬운 첫 도전', detail: '참가 절차와 규칙을 미리 이해하고 시간 안에 풀이에 집중합니다.', icon: 'people' },
+    { title: '공정한 채점', detail: '지문과 테스트를 사전에 검증하고 같은 기준으로 모든 제출을 채점합니다.', icon: 'check' },
+    { title: '대회 이후의 배움', detail: '공개된 문제와 결과를 돌아보며 다음 도전을 준비합니다.', icon: 'list' },
+  ],
+};
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
@@ -236,17 +250,16 @@ export default function ContestAboutPage() {
               프로그래밍 대회의 문제와 참가팀을 준비하고, 코드 제출·자동 채점부터 순위 발표까지 운영할 수 있습니다.
               참가자는 문제를 풀고 제출 기록과 결과를 확인합니다.
             </p>
-            <div className="experience-actions">
-              <a className="experience-button is-lime" href="https://contest.zoj.kr/contests">
-                대회 목록 보기 <Arrow />
-              </a>
-              <a className="experience-text-link" href="#about-experience">
-                운영 이력 보기{' '}
-                <span aria-hidden="true">
-                  <InterfaceIcon name="arrowDown" />
-                </span>
-              </a>
-            </div>
+            <ExperienceEntry
+              href="https://contest.zoj.kr/"
+              title="대회 열기"
+              description="대회 참가·코드 제출·순위표"
+              icon={<InterfaceIcon name="people" />}
+            />
+            <a className="experience-text-link" href="#about-experience">
+              운영 이력 보기{' '}
+              <span aria-hidden="true"><InterfaceIcon name="arrowDown" /></span>
+            </a>
           </div>
           <div
             className="about-hero-media"
@@ -292,6 +305,15 @@ export default function ContestAboutPage() {
           </div>
         </div>
       </PublicHero>
+
+      <section className="about-section contest-direction" aria-labelledby="contest-direction-heading">
+        <div className="about-container">
+          <div className="about-section-heading" data-reveal>
+            <div><h2 id="contest-direction-heading">우리가 추구하는 대회</h2></div>
+          </div>
+          <ExperienceStory story={contestDirection} />
+        </div>
+      </section>
 
       <section
         className="about-experience about-section"

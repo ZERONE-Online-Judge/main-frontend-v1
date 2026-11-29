@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import PublicHero from '@/components/common/PublicHero';
 import {
   ExperienceArrow,
+  ExperienceEntry,
   ExperienceReveal,
 } from '@/components/common/PublicExperience';
 import MarkdownPreview from '@/shared/ui/MarkdownPreview';
@@ -227,16 +228,12 @@ export default function EditorAboutPage() {
               도구입니다. 검증된 문제는 권한이 있는 ZOJ 대회에 등록할 수
               있습니다.
             </p>
-            <a className="editor-about-entry-card" href="https://editor.zoj.kr">
-              <span className="editor-about-entry-icon" aria-hidden="true">
-                {'</>'}
-              </span>
-              <span className="editor-about-entry-copy">
-                <strong>에디터 열기</strong>
-                <span>문제·테스트·풀이 관리</span>
-              </span>
-              <ExperienceArrow />
-            </a>
+            <ExperienceEntry
+              href="https://editor.zoj.kr"
+              title="에디터 열기"
+              description="문제·테스트·풀이 관리"
+              icon="</>"
+            />
             <a className="experience-text-link" href="#editor-purpose">
               Editor가 하는 일{' '}
               <span aria-hidden="true">
