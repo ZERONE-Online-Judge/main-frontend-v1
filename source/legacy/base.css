@@ -19,6 +19,53 @@ body.legacy-public-page {
   flex: 1;
 }
 
+@property --legacy-hero-copy-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --legacy-hero-art-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+/* The container survives when React replaces the prerendered children. */
+#legacy-public:has(> .public-experience > .public-hero) {
+  animation:
+    legacy-hero-copy-enter 0.8s cubic-bezier(0.2, 0.65, 0.25, 1) both,
+    legacy-hero-art-enter 1s 0.12s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+
+#legacy-public .public-hero .experience-hero-copy {
+  animation: none;
+  opacity: var(--legacy-hero-copy-progress, 1);
+  translate: 0 calc(18px * (1 - var(--legacy-hero-copy-progress, 1)));
+}
+
+#legacy-public .public-hero .experience-hero-grid > :last-child:not(.experience-hero-copy) {
+  animation: none;
+  opacity: var(--legacy-hero-art-progress, 1);
+  translate: 0 calc(18px * (1 - var(--legacy-hero-art-progress, 1)));
+}
+
+@keyframes legacy-hero-copy-enter {
+  from { --legacy-hero-copy-progress: 0; }
+  to { --legacy-hero-copy-progress: 1; }
+}
+
+@keyframes legacy-hero-art-enter {
+  from { --legacy-hero-art-progress: 0; }
+  to { --legacy-hero-art-progress: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #legacy-public:has(> .public-experience > .public-hero) {
+    animation: none;
+  }
+}
+
 .legacy-public-page .skip-link {
   position: fixed;
   z-index: 60;
