@@ -3,6 +3,7 @@ import './zoj-shared/v5/zoj-header-account.js';
 const control = document.querySelector('zoj-header-account');
 const ssoOrigin = control && new URL(control.getAttribute('href'), location.origin).origin;
 let pending = false;
+let sessionRevision = 0;
 
 function updateTarget() {
   const page = control.getAttribute('state') === 'signed-out' ? 'login' : 'account';
@@ -15,6 +16,7 @@ function updateTarget() {
 async function refreshSession() {
   if (pending || document.hidden) return;
   pending = true;
+  const revision = sessionRevision;
   try {
     const response = await fetch('/api/main/v1/session', {
       cache: 'no-store', credentials: 'same-origin',
@@ -22,10 +24,12 @@ async function refreshSession() {
     if (!response.ok) throw new Error('Session status unavailable');
     const { data } = await response.json();
     if (typeof data?.signed_in !== 'boolean') throw new Error('Invalid session status');
+    if (revision !== sessionRevision) return;
     control.setAttribute('state', data.signed_in ? 'signed-in' : 'signed-out');
+    control.profile = data.account;
   } catch {
     // The central account page can check the session if the status API fails.
-    control.setAttribute('state', 'unknown');
+    if (revision === sessionRevision) control.setAttribute('state', 'unknown');
   } finally {
     pending = false;
     updateTarget();
@@ -34,8 +38,14 @@ async function refreshSession() {
 
 if (control) {
   updateTarget();
+  control.setAttribute('logout-url', new URL('/api/header-session/logout', ssoOrigin).href);
   control.addEventListener('click', updateTarget);
   control.addEventListener('focusin', updateTarget);
+  control.addEventListener('zoj-account-logged-out', () => {
+    sessionRevision += 1;
+    control.setAttribute('state', 'signed-out');
+    updateTarget();
+  });
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) void refreshSession();
   });
