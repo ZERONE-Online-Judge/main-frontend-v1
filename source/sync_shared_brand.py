@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 
 
-ASSET_DIR = Path("assets/zoj-shared/v1")
+ASSET_DIR = Path("assets/zoj-shared/v2")
 SOURCE = Path(__file__).resolve().parents[1] / "dist" / ASSET_DIR
 
 
