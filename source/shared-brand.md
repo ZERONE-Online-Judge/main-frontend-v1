@@ -21,4 +21,6 @@ Main의 `/api/main/v1/session`은 SSO의 `/api/header-session`에서 로그인 �
 
 각 홈에서 `zoj-public-notices.js`를 로드하고 `<zoj-public-notices>`를 삽입합니다. 같은 출처의 `GET /api/public/service-notices`로 공개 목록을 읽으며, 목록과 본문 링크는 Main으로 연결합니다. 에디터와 문제집은 이 읽기 경로만 Main의 공통 피드에 프록시합니다.
 
+서비스별 문의 화면은 `v8/zoj-contact-form.js`를 로드한 뒤 `<zoj-contact-form>`으로 표시합니다. 문의할 서비스는 필수이며 기존 `?service=` 링크에서 지정한 값만 미리 선택합니다. 접수는 공통 SSO의 `/api/public/contact-inquiries`에서 처리합니다. 프런트엔드 자동 갱신을 사용하는 화면은 `zoj:contact-state`의 작성 및 전송 상태를 활용합니다.
+
 배경색과 강조색 등 공통 토큰은 `zoj-brand-tokens.css`에서 제공합니다. 공유 자산을 수정하는 릴리스에서는 브라우저 캐시를 위해 버전 디렉터리와 호출 경로를 함께 올립니다.

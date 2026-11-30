@@ -1,4 +1,4 @@
-import './zoj-shared/v5/zoj-header-account.js';
+import './zoj-shared/v8/zoj-header-account.js';
 import './zoj-shared/v7/zoj-admin-shortcut.js';
 
 const control = document.querySelector('zoj-header-account');
@@ -9,6 +9,7 @@ let sessionRevision = 0;
 
 function setAdminAccess(allowed) {
   if (adminShortcut) adminShortcut.allowed = allowed;
+  control.toggleAttribute('service-master', allowed);
 }
 
 function updateTarget() {
