@@ -24,9 +24,9 @@ def template(filename, values):
 def navigation(current, *, mobile=False):
     paths = (
         ("/about/", "about", "ZOJ 소개"),
-        ("/services/contest/", "contest", "대회 소개"),
-        ("/services/editor/", "editor", "에디터 소개"),
-        ("/services/problems/", "problems", "문제집 소개"),
+        ("/services/contest/", "contest", "ZOJ Contest 소개"),
+        ("/services/editor/", "editor", "ZOJ Editor 소개"),
+        ("/services/problems/", "problems", "ZOJ Problems 소개"),
         ("/notices/", "notices", "공지사항"),
         ("/support/help/", "support", "도움말"),
     )
