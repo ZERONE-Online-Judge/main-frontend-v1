@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from render_public import render_public
+from render_public import public_asset_url, render_public
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,11 +42,15 @@ def navigation(current, *, mobile=False):
 
 def layout(*, title, description, head, body, current=None, legacy=False):
     page_styles = ['legacy-base.css', 'legacy-public.css'] if legacy else ['styles.css']
+    stylesheet_urls = [
+        public_asset_url(SOURCE, style) if style == 'legacy-public.css' else f'/assets/{style}'
+        for style in page_styles
+    ]
     return template("layout.html", {
         "title": escape(f"ZOJ Home | {title}" if title else "ZOJ Home"),
         "description": escape(description),
         "head": f"  {head}" if head else "",
-        "pageStyles": "\n".join(f'  <link rel="stylesheet" href="/assets/{style}">' for style in page_styles),
+        "pageStyles": "\n".join(f'  <link rel="stylesheet" href="{url}">' for url in stylesheet_urls),
         "bodyClass": ' class="zoj-product legacy-public-page"' if legacy else "",
         "body": body.rstrip(),
         "navigation": navigation(current),

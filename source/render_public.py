@@ -1,6 +1,7 @@
 """Attach the original public pages to the Main document shell."""
 
 import json
+from hashlib import sha256
 
 
 PAGES = {
@@ -16,6 +17,11 @@ PAGES = {
 }
 
 
+def public_asset_url(source, filename):
+    content = (source.parent / "dist/assets" / filename).read_bytes()
+    return f"/assets/{filename}?v={sha256(content).hexdigest()[:12]}"
+
+
 def render_public(source, layout):
     rendered = json.loads((source / "legacy/prerendered.json").read_text(encoding="utf-8"))
     pages = {}
@@ -23,7 +29,7 @@ def render_public(source, layout):
         pages[path.lstrip("/") + "index.html"] = layout(
             title=title,
             description=description,
-            head='<script type="module" src="/assets/legacy-public.js"></script>',
+            head=f'<script type="module" src="{public_asset_url(source, "legacy-public.js")}"></script>',
             body=f'    <div id="legacy-public">{rendered[path]}</div>',
             current=current,
             legacy=True,
