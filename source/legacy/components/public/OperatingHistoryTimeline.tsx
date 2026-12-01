@@ -42,7 +42,7 @@ export default function OperatingHistoryTimeline() {
                 <span>{event.date.slice(0, 4)}</span>
                 <strong>{event.date.slice(5).replace('-', '.')}</strong>
               </time>
-              <span>{event.hours}시간</span>
+              <span>{event.duration}</span>
             </div>
             <article
               className="about-event-history"
@@ -52,9 +52,11 @@ export default function OperatingHistoryTimeline() {
               <header className="about-history-heading">
                 <div className="about-history-identity">
                   <h3>{event.title}</h3>
-                  <p className="about-history-name" lang="en">
-                    {event.name}
-                  </p>
+                  {event.name && (
+                    <p className="about-history-name" lang="en">
+                      {event.name}
+                    </p>
+                  )}
                   <p className="about-history-organization">
                     {event.organization}
                   </p>
