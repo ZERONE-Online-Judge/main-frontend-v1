@@ -23,4 +23,6 @@ Main의 `/api/main/v1/session`은 SSO의 `/api/header-session`에서 로그인 �
 
 서비스별 문의 화면은 `v8/zoj-contact-form.js`를 로드한 뒤 `<zoj-contact-form>`으로 표시합니다. 문의할 서비스는 필수이며 기존 `?service=` 링크에서 지정한 값만 미리 선택합니다. 접수는 공통 SSO의 `/api/public/contact-inquiries`에서 처리합니다. 프런트엔드 자동 갱신을 사용하는 화면은 `zoj:contact-state`의 작성 및 전송 상태를 활용합니다.
 
+참가 대회 알림은 `v9/zoj-contest-reminder.js`와 스타일시트를 홈·대회·에디터·문제집·관리자에 배포하고, 실제 헤더의 마지막 자식으로 `<zoj-contest-reminder hidden>`을 넣어 표시합니다. 동일한 버전만 복사하려면 동기화 명령에 `--version v9`를 붙입니다. Contest API의 `/api/public/contest-reminders`가 SSO 세션으로 참가 여부를 확인합니다. Contest 헤더는 `product="contest"`로 자체 API를 사용하고 `current-contest-id`로 현재 열고 있는 대회만 숨깁니다. 공통 계정 표시가 없는 화면은 `viewer-state`로 로그인 변경을 전달합니다.
+
 배경색과 강조색 등 공통 토큰은 `zoj-brand-tokens.css`에서 제공합니다. 공유 자산을 수정하는 릴리스에서는 브라우저 캐시를 위해 버전 디렉터리와 호출 경로를 함께 올립니다.

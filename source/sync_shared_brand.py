@@ -7,13 +7,14 @@ import shutil
 
 ASSET_DIR = Path("assets/zoj-shared")
 SOURCE = Path(__file__).resolve().parents[1] / "dist" / ASSET_DIR
-ACTIVE_VERSIONS = ("v5", "v6", "v7", "v8")
+ACTIVE_VERSIONS = ("v5", "v6", "v7", "v8", "v9")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repos", nargs="+", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--version", choices=ACTIVE_VERSIONS, action="append")
     options = parser.parse_args()
 
     for repo in options.repos:
@@ -22,7 +23,7 @@ def main():
 
     mismatches = []
     for repo in options.repos:
-        for version in ACTIVE_VERSIONS:
+        for version in options.version or ACTIVE_VERSIONS:
             target = repo / "public" / ASSET_DIR / version
             if not options.check:
                 target.mkdir(parents=True, exist_ok=True)
