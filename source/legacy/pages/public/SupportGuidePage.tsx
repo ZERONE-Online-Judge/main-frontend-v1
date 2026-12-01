@@ -4,7 +4,6 @@ import { createElement, useState } from 'react';
 import {
   Link,
   useLocation,
-  useNavigate,
   useSearchParams,
 } from 'react-router-dom';
 import {
@@ -18,13 +17,8 @@ import {
 } from '@/data/supportGuideContent';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
 
-function supportPath(tabId: SupportTabId) {
-  return `/support/${tabId}/`;
-}
-
 export default function SupportGuidePage() {
   const location = useLocation();
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const requestedTab =
     location.pathname.split('/')[2] || searchParams.get('tab');
@@ -38,50 +32,43 @@ export default function SupportGuidePage() {
   const activeSection =
     supportSections.find((section) => section.id === activeTab) ??
     supportSections[0];
+  const privacy = activeTab === 'privacy';
+  const contact = activeTab === 'contact';
+  const heroTags = privacy ? ['수집 항목', '이용 목적', '보관 기준']
+    : contact ? ['서비스 선택', '문의 작성', '이메일 답변'] : ['로그인', '서비스 이동', '문의'];
   useFrontendUpdateBlocker(activeTab === 'contact' && contactState.dirty);
   useFrontendUpdateBlocker(activeTab === 'contact' && contactState.pending, 'operation');
-
-  function changeTab(tabId: SupportTabId) {
-    navigate(supportPath(tabId));
-  }
-
-  if (activeTab === 'contact') {
-    return createElement('zoj-contact-form', {
-      'onzoj:contact-state': (event: CustomEvent<{ dirty: boolean; pending: boolean }>) =>
-        setContactState(event.detail),
-    });
-  }
 
   return (
     <div className="public-experience support-experience">
       <PublicHero className="support-hero">
         <div className="experience-hero-grid">
           <div className="experience-hero-copy">
-            <p className="experience-eyebrow">ZOJ</p>
-            <h1>ZOJ 도움말</h1>
+            <p className="experience-eyebrow">{privacy ? 'PRIVACY' : contact ? 'CONTACT' : 'ZOJ'}</p>
+            <h1>{privacy || contact ? activeSection.title : 'ZOJ 도움말'}</h1>
             <p className="experience-lead">
-              공통 계정과 서비스 이용 방법을 확인하고, 도움이 필요하면 문의를 남겨 주세요.
+              {privacy || contact ? activeSection.description : '공통 계정과 서비스 이용 방법을 확인하고, 도움이 필요하면 문의를 남겨 주세요.'}
             </p>
-            <a className="experience-text-link" href="#support-content">
-              필요한 안내 찾아보기 <ExperienceArrow />
+            <a className="experience-button is-lime" href="#support-content">
+              {privacy ? '개인정보 처리 기준 살펴보기' : contact ? '문의 작성하기' : '필요한 안내 찾아보기'} <ExperienceArrow />
             </a>
           </div>
           <div className="support-art" aria-hidden="true">
             <div className="support-art-orbit" />
             <div className="support-art-card back">
-              <span>ZOJ HELP</span>
+              <span>{privacy ? 'ZOJ PRIVACY' : contact ? 'ZOJ CONTACT' : 'ZOJ HELP'}</span>
               <i />
               <i />
               <i />
             </div>
             <div className="support-art-card front">
-              <span className="support-art-mark">?</span>
-              <strong>ZOJ 도움말</strong>
-              <p>서비스 이동 · 공통 계정 · 문의</p>
+              <span className="support-art-mark">{privacy ? <InterfaceIcon name="diamond" /> : contact ? <InterfaceIcon name="mail" /> : '?'}</span>
+              <strong>{privacy || contact ? activeSection.title : 'ZOJ 도움말'}</strong>
+              <p>{heroTags.join(' · ')}</p>
               <div>
-                <span>로그인</span>
-                <span>서비스 이동</span>
-                <span>문의</span>
+                {heroTags.map((label) => (
+                  <span key={label}>{label}</span>
+                ))}
               </div>
             </div>
             <div className="support-art-ticket">
@@ -89,7 +76,7 @@ export default function SupportGuidePage() {
                 <InterfaceIcon name="check" />
               </span>
               <div>
-                어떤 도움이 필요하신가요?
+                {privacy ? '개인정보 처리 기준을 확인하세요.' : contact ? '서비스를 선택하고 문의를 남겨 주세요.' : '어떤 도움이 필요하신가요?'}
               </div>
               <span>
                 <InterfaceIcon name="arrowUpRight" />
@@ -102,86 +89,27 @@ export default function SupportGuidePage() {
         </div>
       </PublicHero>
 
-      <div className="support-navigation">
-        <div className="experience-container">
-          <div
-            role="tablist"
-            aria-label="ZOJ 도움말 메뉴"
-            onKeyDown={(event) => {
-              if (
-                !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
-              )
-                return;
-              const tabs = Array.from(
-                event.currentTarget.querySelectorAll<HTMLAnchorElement>(
-                  '[role="tab"]',
-                ),
-              );
-              const current = tabs.indexOf(
-                document.activeElement as HTMLAnchorElement,
-              );
-              const next =
-                event.key === 'Home'
-                  ? 0
-                  : event.key === 'End'
-                    ? tabs.length - 1
-                    : (current +
-                        (event.key === 'ArrowRight' ? 1 : -1) +
-                        tabs.length) %
-                      tabs.length;
-              event.preventDefault();
-              tabs[next]?.focus();
-              tabs[next]?.click();
-            }}
-          >
-            {supportSections.map((section) => (
-              <Link
-                aria-controls={`support-panel-${section.id}`}
-                aria-selected={section.id === activeTab}
-                className={section.id === activeTab ? 'is-active' : ''}
-                id={`support-tab-${section.id}`}
-                key={section.id}
-                onClick={(event) => {
-                  if (
-                    event.button !== 0 ||
-                    event.metaKey ||
-                    event.ctrlKey ||
-                    event.shiftKey ||
-                    event.altKey
-                  )
-                    return;
-                  event.preventDefault();
-                  changeTab(section.id);
-                }}
-                role="tab"
-                tabIndex={section.id === activeTab ? 0 : -1}
-                to={supportPath(section.id)}
-              >
-                {section.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-
       <article
-        className="experience-container experience-section support-content"
+        className={`experience-container experience-section support-content${contact ? ' support-contact-content' : ''}`}
         id="support-content"
       >
-        <div
-          aria-labelledby={`support-tab-${activeTab}`}
+        <section
+          aria-labelledby="support-section-title"
           id={`support-panel-${activeTab}`}
-          role="tabpanel"
-          tabIndex={0}
         >
           <ExperienceReveal key={activeTab}>
             <div className="support-section-intro">
               <p className="experience-eyebrow">{activeSection.eyebrow}</p>
-              <h2>{activeSection.title}</h2>
+              <h2 id="support-section-title">{contact ? '문의 내용' : activeSection.title}</h2>
               <p>{activeSection.description}</p>
             </div>
 
-            {activeTab === 'help' ? (
+            {contact ? createElement('zoj-contact-form', {
+              'heading-hidden': '',
+              style: { '--zoj-contact-padding': '0' },
+              'onzoj:contact-state': (event: CustomEvent<{ dirty: boolean; pending: boolean }>) =>
+                setContactState(event.detail),
+            }) : activeTab === 'help' ? (
               <div className="support-faq-layout">
                 <aside className="home-service-help">
                   <span className="support-large-mark" aria-hidden="true">
@@ -264,9 +192,9 @@ export default function SupportGuidePage() {
               </div>
             )}
           </ExperienceReveal>
-        </div>
+        </section>
       </article>
-      <section className="experience-soft-section">
+      {!contact && <section className="experience-soft-section">
         <div className="experience-container support-bottom">
           <div>
             <p className="experience-eyebrow">LET’S FIGURE IT OUT</p>
@@ -285,7 +213,7 @@ export default function SupportGuidePage() {
             문의 남기기 <ExperienceArrow />
           </Link>
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

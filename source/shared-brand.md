@@ -21,7 +21,9 @@ Main의 `/api/main/v1/session`은 SSO의 `/api/header-session`에서 로그인 �
 
 각 홈에서 `zoj-public-notices.js`를 로드하고 `<zoj-public-notices>`를 삽입합니다. 같은 출처의 `GET /api/public/service-notices`로 공개 목록을 읽으며, 목록과 본문 링크는 Main으로 연결합니다. 에디터와 문제집은 이 읽기 경로만 Main의 공통 피드에 프록시합니다.
 
-서비스별 문의 화면은 `v8/zoj-contact-form.js`를 로드한 뒤 `<zoj-contact-form>`으로 표시합니다. 문의할 서비스는 필수이며 기존 `?service=` 링크에서 지정한 값만 미리 선택합니다. 접수는 공통 SSO의 `/api/public/contact-inquiries`에서 처리합니다. 프런트엔드 자동 갱신을 사용하는 화면은 `zoj:contact-state`의 작성 및 전송 상태를 활용합니다.
+서비스별 문의 화면은 `v10/zoj-contact-form.js`를 로드한 뒤 `<zoj-contact-form>`으로 표시합니다. 문의할 서비스는 필수이며 기존 `?service=` 링크에서 지정한 값만 미리 선택합니다. 접수는 공통 SSO의 `/api/public/contact-inquiries`에서 처리합니다. 프런트엔드 자동 갱신을 사용하는 화면은 `zoj:contact-state`의 작성 및 전송 상태를 활용합니다.
+
+페이지 바깥에 공통 Hero와 제목을 둘 때는 문의 요소에 `heading-hidden`을 지정해 중복 제목을 숨깁니다. 폼에는 접근 가능한 이름이 유지됩니다. 외부 콘텐츠 영역에 맞추려면 `--zoj-contact-padding: 0`을 사용하고 `--zoj-contact-max-width`로 폼의 최대 너비를 조정합니다. 기본 최대 너비는 `48rem`입니다. v8 자산은 기존 화면의 호환성을 위해 보존합니다.
 
 참가 대회 알림은 `v9/zoj-contest-reminder.js`와 스타일시트를 홈·대회·에디터·문제집·관리자에 배포하고, 실제 헤더의 마지막 자식으로 `<zoj-contest-reminder hidden>`을 넣어 표시합니다. 동일한 버전만 복사하려면 동기화 명령에 `--version v9`를 붙입니다. Contest API의 `/api/public/contest-reminders`가 SSO 세션으로 참가 여부를 확인합니다. Contest 헤더는 `product="contest"`로 자체 API를 사용하고 `current-contest-id`로 현재 열고 있는 대회만 숨깁니다. 공통 계정 표시가 없는 화면은 `viewer-state`로 로그인 변경을 전달합니다.
 

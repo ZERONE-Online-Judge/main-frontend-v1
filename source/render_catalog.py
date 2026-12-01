@@ -28,7 +28,9 @@ def navigation(current, *, mobile=False):
         ("/services/editor/", "editor", "에디터 소개"),
         ("/services/problems/", "problems", "문제 소개"),
         ("/notices/", "notices", "공지사항"),
-        ("/support/help/", "support", "도움말"),
+        ("/support/help/", "help", "도움말"),
+        ("/support/contact/", "contact", "문의"),
+        ("/support/privacy/", "privacy", "개인정보처리방침"),
     )
     links = []
     for path, page, label in paths:
