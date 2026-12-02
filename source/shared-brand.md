@@ -11,9 +11,9 @@ python3 source/sync_shared_brand.py --check /path/to/contest /path/to/editor /pa
 
 관리자 바로가기는 `v7/zoj-admin-shortcut.js`의 `<zoj-admin-shortcut hidden>`을 사용합니다. 홈의 세션 응답과 대회·에디터의 공통 SSO 세션은 `can_access_admin`으로 통합 관리자의 접근 권한을 확인합니다. 대회 내부 역할과 별개이며, 실제 접근 권한은 Admin API에서도 확인합니다. 바로가기는 서비스 메뉴와 계정 사이에 배치하고 공유 헤더의 모바일 크기 규칙을 따릅니다.
 
-로그인·내 정보는 `zoj-header-account.js`와 `<zoj-header-account>`로 표시합니다. `signed-in`이면 드롭다운을 열고 `href`는 그 안의 수정하기에 연결합니다. 로그아웃 상태인 `signed-out`에서는 `href`가 로그인 링크입니다.
+로그인·내 정보는 `v11/zoj-header-account.js`와 `<zoj-header-account>`로 표시합니다. `signed-in`이면 드롭다운을 열고 `href`는 그 안의 수정하기에 연결합니다. 로그아웃 상태인 `signed-out`에서는 `href`가 로그인 링크입니다. 프로필은 `v11/zoj-avatar.js`의 공통 렌더러를 사용하며 SSO가 전처리한 `avatar_url` 사진, 이모지, 아이디 첫 글자 순으로 표시합니다. 이미지를 불러오지 못하면 이모지나 첫 글자로 돌아갑니다. `zoj-avatar` 요소는 `avatar-url`, `emoji`, `handle`, `email` 속성을 지원합니다. 이 두 모듈은 SSO의 `zoj_sso/static/zoj-shared/v11/`과 같은 내용을 사용합니다.
 
-Main의 `/api/main/v1/session`은 SSO의 `/api/header-session`에서 로그인 여부와 로그인한 본인의 아이디·이메일·프로필 이모지를 읽습니다. 대회와 에디터는 `profile-url`로 같은 정보를 읽고 `zoj-account-logout` 이벤트에서 기존 서비스 로그아웃 흐름을 실행합니다. 이 SSO 경로를 지원하는 릴리스를 먼저 배포합니다.
+Main의 `/api/main/v1/session`은 SSO의 `/api/header-session`에서 로그인 여부와 로그인한 본인의 아이디·이메일·프로필 이모지·사진 주소를 읽습니다. 대회와 에디터는 `profile-url`로 같은 정보를 읽고 `zoj-account-logout` 이벤트에서 기존 서비스 로그아웃 흐름을 실행합니다. 이 SSO 경로를 지원하는 릴리스를 먼저 배포합니다.
 
 `zoj-handle-enrollment.js`와 `zoj-handle-enrollment.css`는 아이디 등록이 필요한 기존 세션을 위한 공통 모달입니다. 서비스별 `client`와 설정된 `sso-origin`을 전달합니다. SSO의 등록 화면에서 중복 검사와 최종 확인을 진행하고, 완료 이벤트 `zoj:handle-enrolled`를 받으면 현재 페이지에서 세션을 다시 읽습니다. 공통 파일 두 개를 같은 버전으로 홈·대회·에디터·문제집·관리자에 적용합니다.
 

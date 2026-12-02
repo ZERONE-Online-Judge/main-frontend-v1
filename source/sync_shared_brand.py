@@ -7,7 +7,7 @@ import shutil
 
 ASSET_DIR = Path("assets/zoj-shared")
 SOURCE = Path(__file__).resolve().parents[1] / "dist" / ASSET_DIR
-ACTIVE_VERSIONS = ("v5", "v6", "v7", "v8", "v9")
+ACTIVE_VERSIONS = ("v5", "v6", "v7", "v8", "v9", "v10", "v11")
 
 
 def main():
