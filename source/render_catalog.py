@@ -26,7 +26,7 @@ def navigation(current, *, mobile=False):
         ("/about/", "about", "ZOJ 소개"),
         ("/services/contest/", "contest", "대회 소개"),
         ("/services/editor/", "editor", "에디터 소개"),
-        ("/services/problems/", "problems", "문제 소개"),
+        ("/services/problems/", "problems", "문제집 소개"),
         ("/notices/", "notices", "공지사항"),
         ("/support/help/", "help", "도움말"),
         ("/support/contact/", "contact", "문의"),
