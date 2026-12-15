@@ -1,3 +1,4 @@
+import ServiceHelp from '@/ServiceHelp';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import PublicHero from '@/components/common/PublicHero';
 import { createElement, useState } from 'react';
@@ -38,6 +39,20 @@ export default function SupportGuidePage() {
     : contact ? ['서비스 선택', '문의 작성', '이메일 답변'] : ['로그인', '서비스 이동', '문의'];
   useFrontendUpdateBlocker(activeTab === 'contact' && contactState.dirty);
   useFrontendUpdateBlocker(activeTab === 'contact' && contactState.pending, 'operation');
+
+  if (activeTab === 'help') {
+    return (
+      <ServiceHelp
+        title="ZOJ 도움말"
+        questions={activeSection.groups}
+        contact={<Link to="/support/contact/">서비스 문의</Link>}
+      >
+        <a href="https://problems.zoj.kr/help">문제집 도움말</a>
+        <a href="https://contest.zoj.kr/support/help">대회 도움말</a>
+        <a href="https://editor.zoj.kr/help/faq">에디터 도움말</a>
+      </ServiceHelp>
+    );
+  }
 
   return (
     <div className="public-experience support-experience">
@@ -109,45 +124,7 @@ export default function SupportGuidePage() {
               style: { '--zoj-contact-padding': '0' },
               'onzoj:contact-state': (event: CustomEvent<{ dirty: boolean; pending: boolean }>) =>
                 setContactState(event.detail),
-            }) : activeTab === 'help' ? (
-              <div className="support-faq-layout">
-                <aside className="home-service-help">
-                  <span className="support-large-mark" aria-hidden="true">
-                    ?
-                  </span>
-                  <h3>
-                    궁금한 점을
-                    <br />
-                    하나씩 풀어볼까요?
-                  </h3>
-                  <p>대회 참가나 문제 제작에 관한 질문은 각 서비스 도움말에서 확인할 수 있습니다.</p>
-                  <div className="home-service-help-links">
-                    <a className="experience-text-link" href="https://contest.zoj.kr/support/help">
-                      대회 도움말 <ExperienceArrow />
-                    </a>
-                    <a className="experience-text-link" href="https://editor.zoj.kr/help">
-                      에디터 도움말 <ExperienceArrow />
-                    </a>
-                  </div>
-                </aside>
-                <div className="support-faq">
-                  {activeSection.groups.map((group, i) => (
-                    <details key={group.title}>
-                      <summary>
-                        <span>{String(i + 1).padStart(2, '0')}</span>
-                        <h3>{group.title}</h3>
-                        <i aria-hidden="true">+</i>
-                      </summary>
-                      <div>
-                        {group.items.map((item) => (
-                          <p key={item}>{item}</p>
-                        ))}
-                      </div>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            ) : (
+            }) : (
               <div className="support-privacy">
                 <aside>
                   <span className="support-large-mark" aria-hidden="true">
