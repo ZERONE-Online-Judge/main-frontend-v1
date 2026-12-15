@@ -1,0 +1,32 @@
+import {useRef,useEffect} from 'react';
+const destinations = {
+ editor:'https://editor.zoj.kr/problems','editor/about':'https://editor.zoj.kr/',
+ contests:'https://contest.zoj.kr/contests',guide:'https://contest.zoj.kr/judge-status',
+ 'contests/host':'https://contest.zoj.kr/support/host',
+ problems:'https://problems.zoj.kr/problems',help:'/support/help/'
+};
+export function Link({to,...props}) {return <a href={destinations[to] || to} {...props} />}
+export function Reveal({ children, cls = "" }) {
+  const el = useRef(null);
+  useEffect(() => {
+    const e = el.current;
+    if (e.getBoundingClientRect().top < window.innerHeight - 10) return;
+    const obs = new IntersectionObserver(
+      ([x]) => {
+        if (x.isIntersecting) {
+          e.classList.remove("out");
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -3% 0px" },
+    );
+    e.classList.add("out");
+    obs.observe(e);
+    return () => obs.disconnect();
+  }, []);
+  return (
+    <div ref={el} className={"reveal " + cls}>
+      {children}
+    </div>
+  );
+}

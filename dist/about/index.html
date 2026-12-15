@@ -17,14 +17,16 @@
   <link rel="stylesheet" href="/assets/spotlight.css">
   <script type="module" src="/assets/spotlight.js"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-service-links.js"></script>
-  <script type="module" src="/assets/zoj-shared/v6/zoj-site-footer.js"></script>
-  <script type="module" src="/assets/site-session.js?v=11"></script>
+  <script type="module" src="/assets/zoj-shared/v13/zoj-site-footer.js"></script>
+  <script type="module" src="/assets/site-session.js?v=13"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-handle-enrollment.js"></script>
   <script type="module" src="/assets/legacy-public.js?v=006ff5fec6c3"></script>
   <script type="module" src="/assets/zoj-shared/v10/zoj-contact-form.js"></script>
   <script type="module" src="/assets/zoj-shared/v9/zoj-contest-reminder.js"></script>
   <title>ZOJ Home | ZOJ 소개</title>
   <script type="module" src="https://sso.zoj.kr/static/zoj-shared/v9/zoj-account-suspension.js"></script>
+<link rel="stylesheet" href="/assets/zoj-shared/v13/zoj-navigation.css">
+    <script type="module" src="/assets/zoj-shared/v13/zoj-navigation.js"></script>
 </head>
 <body id="top" class="zoj-product legacy-public-page">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -77,6 +79,7 @@
           <li><a href="/support/privacy/" class="zoj-header__item">개인정보처리방침</a></li>
           </ul>
         </nav>
+        <zoj-site-nav product="home"></zoj-site-nav>
         <div class="zoj-header__actions">
           <zoj-service-links product="home"></zoj-service-links>
           <zoj-admin-shortcut hidden></zoj-admin-shortcut>

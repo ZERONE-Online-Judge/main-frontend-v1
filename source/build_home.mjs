@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { copyFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { copyFile, readFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -36,6 +36,9 @@ try {
       loader: { '.css': 'empty' },
     }),
   ]);
+  // Normalize the line ends of Three.js GLSL sources in the checked-in bundle.
+  const client = join(root, 'dist/assets/original-home.js');
+  await writeFile(client, (await readFile(client, 'utf8')).replace(/[ \t]+$/gm, ''));
   const { default: { default: html } } = await import(pathToFileURL(server));
   await writeFile(join(root, 'source', 'index.html'), `    <div id="home-app">${html}</div>\n`);
 } finally {
