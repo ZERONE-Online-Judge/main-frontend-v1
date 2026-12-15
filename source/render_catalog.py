@@ -1,6 +1,7 @@
 """Render the static Main pages from the shared public catalog."""
 
 import argparse
+from functools import cache
 from html import escape
 import json
 from pathlib import Path
@@ -21,26 +22,17 @@ def template(filename, values):
     return re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], text)
 
 
-def navigation(current, *, mobile=False):
-    paths = (
-        ("/about/", "about", "ZOJ 소개"),
-        ("/services/contest/", "contest", "대회 소개"),
-        ("/services/editor/", "editor", "에디터 소개"),
-        ("/services/problems/", "problems", "문제집 소개"),
-        ("/notices/", "notices", "공지사항"),
-        ("/support/help/", "help", "도움말"),
-        ("/support/contact/", "contact", "문의"),
-        ("/support/privacy/", "privacy", "개인정보처리방침"),
-    )
-    links = []
-    for path, page, label in paths:
-        active = ' aria-current="page"' if page == current else ""
-        link = f'<a href="{path}" class="zoj-header__item"{active}>{label}</a>'
-        links.append(f"          {link}" if mobile else f"          <li>{link}</li>")
-    return "\n".join(links)
+@cache
+def navigation_bootstrap():
+    # Register the shared element before the parser reaches the static header.
+    asset = ROOT / "dist/assets/zoj-shared/v13/zoj-navigation.js"
+    script = asset.read_text(encoding="utf-8").strip()
+    if "</script" in script.lower():
+        raise ValueError("Navigation asset contains a script closing tag")
+    return f'<script data-source="/assets/zoj-shared/v13/zoj-navigation.js">\n(() => {{\n"use strict";\n{script}\n}})();\n</script>'
 
 
-def layout(*, title, description, head, body, current=None, legacy=False):
+def layout(*, title, description, head, body, legacy=False):
     page_styles = ['legacy-base.css', 'legacy-public.css'] if legacy else ['styles.css']
     stylesheet_urls = [
         public_asset_url(SOURCE, style) if style == 'legacy-public.css' else f'/assets/{style}'
@@ -53,8 +45,8 @@ def layout(*, title, description, head, body, current=None, legacy=False):
         "pageStyles": "\n".join(f'  <link rel="stylesheet" href="{url}">' for url in stylesheet_urls),
         "bodyClass": ' class="zoj-product legacy-public-page"' if legacy else "",
         "body": body.rstrip(),
-        "navigation": navigation(current),
-        "mobileNavigation": navigation(current, mobile=True),
+        "navigationBootstrap": navigation_bootstrap(),
+        "navigationStyles": public_asset_url(SOURCE, "zoj-shared/v13/zoj-navigation.css"),
         "footer": '  <zoj-site-footer product="home"></zoj-site-footer>',
     })
 
@@ -129,7 +121,6 @@ def render(catalog):
             description=introduction["introduction"],
             head='<link rel="stylesheet" href="/assets/service-introduction.css">',
             body=service_intro(service, introduction),
-            current=service_id,
             legacy=True,
         )
     pages.update(render_public(SOURCE, layout))

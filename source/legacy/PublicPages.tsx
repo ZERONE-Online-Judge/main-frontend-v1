@@ -11,7 +11,7 @@ import Confetti from '@/components/public/easterEggs/Confetti';
 import './styles/ProductExperience.css';
 import './base.css';
 
-function HeaderCurrentPage() {
+function SupportPageTitle() {
   const { pathname, search } = useLocation();
   useEffect(() => {
     const path = pathname.replace(/\/+$/, '') || '/';
@@ -19,22 +19,12 @@ function HeaderCurrentPage() {
     const supportPage = path.startsWith('/support')
       ? (['help', 'contact', 'privacy'].includes(requested ?? '') ? requested : 'help')
       : null;
-    const current = supportPage
-      ? `/support/${supportPage}`
-      : path === '/editor' ? '/services/editor'
-        : path.startsWith('/notices/') ? '/notices' : path;
-    for (const link of document.querySelectorAll<HTMLAnchorElement>('.zoj-header .zoj-header__item')) {
-      const target = new URL(link.href).pathname.replace(/\/+$/, '') || '/';
-      if (target === current) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
     if (supportPage) {
       const title = supportPage === 'contact' ? '서비스 문의'
         : supportPage === 'privacy' ? '개인정보처리방침'
           : path === '/support/help' ? '자주 묻는 질문' : '도움말';
       document.title = `ZOJ Home | ${title}`;
     }
-    document.querySelector<HTMLDetailsElement>('.zoj-header__mobile-menu')?.removeAttribute('open');
   }, [pathname, search]);
   return null;
 }
@@ -64,7 +54,7 @@ export default function PublicPages() {
   const [client] = useState(() => new QueryClient());
   return (
     <QueryClientProvider client={client}>
-      <HeaderCurrentPage />
+      <SupportPageTitle />
       <Routes>
         <Route path="/about" element={<AboutExperience><AboutPage /></AboutExperience>} />
         <Route path="/services/contest" element={<ContestAboutPage />} />
