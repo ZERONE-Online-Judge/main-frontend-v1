@@ -1,16 +1,23 @@
 import { useEffect, useRef } from "react";
 import { ArrowDown, CodeXml, Check } from "lucide-react";
+import { usePublicEasterEggs } from "@/components/public/easterEggs/context";
 import { Link } from "./ui";
 function Model() {
+  const { openSnake, snakeActive } = usePublicEasterEggs();
   const ref = useRef(),
+    rotate = useRef(),
+    dot = useRef(),
     canvas = useRef(),
     theme = "a";
   useEffect(() => {
     const el = ref.current,
-      root = el.parentElement;
+      root = el.parentElement,
+      rotateButton = rotate.current,
+      dotButton = dot.current;
     let active = true,
       visible = true,
       disposed = false,
+      playing = false,
       scene,
       frame = 0,
       last = 0,
@@ -43,6 +50,10 @@ function Model() {
       if (!active || !visible) return;
       frame = requestAnimationFrame(animate);
       if (document.hidden || now - last < 24) return;
+      // Hide the square once, then leave the GPU free for the game.
+      const nextPlaying = dotButton.dataset.playing === "true";
+      if (playing && nextPlaying) return;
+      playing = nextPlaying;
       last = now;
       t = now * 0.001;
       x += (tx - x) * 0.09;
@@ -52,8 +63,12 @@ function Model() {
       const scroll = Math.min(1, scrollY / 760);
       const ax = -y * 0.14 + scroll * 0.395 + Math.sin(t * 0.68) * 0.028,
         ay = x * 0.235 + Math.sin(t * 0.83) * 0.062;
-      if (scene) scene.paint(ax, ay, spin);
-      else
+      if (scene) {
+        // Anchor the hit target to the moving 3D dot, even during a tilt.
+        const point = scene.paint(ax, ay, spin, !playing);
+        dotButton.style.left = (1 + point.x) * 50 + "%";
+        dotButton.style.top = (1 - point.y) * 50 + "%";
+      } else
         el.style.transform =
           "rotateY(" + (ay + spin * 6.283) + "rad) rotateX(" + -ax + "rad)";
       root.style.setProperty("--dx", x * 14 + "px");
@@ -67,7 +82,7 @@ function Model() {
     obs.observe(root);
     window.addEventListener("pointermove", move);
     window.addEventListener("blur", reset);
-    el.addEventListener("click", turn);
+    rotateButton.addEventListener("click", turn);
     const test = document.createElement("canvas"),
       gl = test.getContext("webgl2", { failIfMajorPerformanceCaveat: true });
     if (gl) {
@@ -83,6 +98,7 @@ function Model() {
           .then(({ create }) => {
             if (disposed) return;
             scene = create(canvas.current, theme);
+            playing = false;
             el.style.transform = "";
             el.classList.add("loaded");
           })
@@ -95,19 +111,39 @@ function Model() {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("blur", reset);
-      el.removeEventListener("click", turn);
+      rotateButton.removeEventListener("click", turn);
       scene?.dispose();
       el.style.transform = "";
       el.classList.remove("loaded");
     };
   }, [theme]);
   return (
-    <button ref={ref} className="mono3d" aria-label="ZOJ 회전">
-      <span aria-hidden="true">
-        Z<i>O</i>J<b>.</b>
-      </span>
-      <canvas ref={canvas} key={theme} />
-    </button>
+    <div ref={ref} className="mono3d">
+      <button
+        type="button"
+        ref={rotate}
+        className="mono-rotate"
+        aria-label="ZOJ 회전"
+      />
+      <div className="mono-word">
+        <span aria-hidden="true">
+          Z<i>O</i>J
+        </span>
+        <button
+          type="button"
+          ref={dot}
+          className="home-monogram-dot"
+          aria-label="ZOJ 네모 점"
+          aria-haspopup="dialog"
+          data-playing={snakeActive}
+          onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true });
+            openSnake(event.currentTarget.getBoundingClientRect());
+          }}
+        />
+      </div>
+      <canvas ref={canvas} key={theme} aria-hidden="true" />
+    </div>
   );
 }
 export default function Monogram() {

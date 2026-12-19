@@ -107,7 +107,9 @@ def render(catalog):
     pages = {"index.html": layout(
         title=None,
         description="대회, 에디터와 문제집을 둘러보고 공통 공지사항을 확인하세요.",
-        head='<link rel="stylesheet" href="/assets/original-home.css?v=13">\n  <script type="module" src="/assets/original-home.js?v=13"></script>\n  <script type="module" src="/assets/zoj-shared/v5/zoj-public-notices.js"></script>',
+        head=(f'<link rel="stylesheet" href="{public_asset_url(SOURCE, "original-home.css")}">\n'
+              f'  <script type="module" src="{public_asset_url(SOURCE, "original-home.js")}"></script>\n'
+              '  <script type="module" src="/assets/zoj-shared/v5/zoj-public-notices.js"></script>'),
         body=home,
     )}
     introductions = json.loads((SOURCE / "introductions.json").read_text(encoding="utf-8"))

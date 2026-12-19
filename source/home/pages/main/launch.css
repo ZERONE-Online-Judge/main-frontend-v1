@@ -190,7 +190,12 @@
   translate: 0 calc(var(--dy, 0px) * 0.32);
   color: #272b40;
 }
-.mono3d span {
+.mono-rotate {
+  position: absolute;
+  inset: 0;
+}
+.mono-word {
+  pointer-events: none;
   font-family: Arial, sans-serif;
   font-size: 31.7cqw;
   font-weight: 900;
@@ -202,6 +207,10 @@
   text-shadow:
     0 9px 0 #ffffff35,
     0 21px 45px #40405e18;
+}
+.mono-word > span {
+  display: flex;
+  align-items: baseline;
   transition: opacity 0.3s;
 }
 .mono3d i {
@@ -217,15 +226,38 @@
   color: transparent;
   text-shadow: 0 8px 0 #7a7c9730;
 }
-.mono3d b {
-  font-size: 0;
-  display: inline-block;
+.home-monogram-dot {
+  position: relative;
+  pointer-events: auto;
   width: 3cqw;
   height: 3cqw;
-  background: #7b619e;
+  padding: 0;
   margin-left: 2.5cqw;
+  touch-action: manipulation;
+}
+.home-monogram-dot::before {
+  content: "";
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.home-monogram-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+#home-app .mono3d:not(.loaded) .home-monogram-dot[data-playing="false"] {
+  background: #7b619e;
+}
+.mono3d.loaded .home-monogram-dot {
+  position: absolute;
+  margin: 0;
+  translate: -50% -50%;
 }
 .mono3d canvas {
+  pointer-events: none;
   position: absolute;
   width: 100%;
   height: 100%;
@@ -362,6 +394,18 @@
     font-size: 11px;
   }
 }
+/* Keep the dot clear of the floating verdict card at tablet widths. */
+@media (650px < width <= 790px) {
+  .satellite.result {
+    right: -1%;
+    padding: 8px 10px;
+    gap: 7px;
+  }
+  .satellite.result i {
+    width: 24px;
+    height: 24px;
+  }
+}
 @media(max-width:650px){
   .launchHead h1,
   .theme-b .launchHead h1 {
@@ -388,7 +432,7 @@
   }
   .universe,
   .theme-b .universe {
-    margin: 20px auto 14px;
+    margin: 20px auto max(14px, 73px - 10vw);
     width: 101%;
     aspect-ratio: 1.73;
   }
@@ -411,7 +455,8 @@
   }
   .satellite.result,
   .theme-b .satellite.result {
-    bottom: 2%;
+    top: calc(50% + 19cqw + 15px);
+    bottom: auto;
     right: 1%;
   }
   .satellite strong,
@@ -448,10 +493,10 @@
   .mono3d {
     width: 84%;
   }
-  .mono3d span {
+  .mono-word {
     font-size: 35.2cqw;
   }
-  .mono3d b {
+  .home-monogram-dot {
     height: 3.66cqw;
     width: 3.66cqw;
   }

@@ -94,7 +94,9 @@ export function create(canvas, theme) {
   point.lineTo(1, 0);
   point.lineTo(1, 1);
   point.lineTo(0, 1);
-  glyph(point, 2.169, 0.233, 0.233, "#9275b2").position.y = -0.713;
+  const dot = glyph(point, 2.169, 0.233, 0.233, "#9275b2");
+  dot.position.y = -0.713;
+  const projected = new T.Vector3();
   scene.add(new T.HemisphereLight("#ffffff", "#c6badb", 1.99));
   const sun = new T.DirectionalLight("#fffaf9", 1.55);
   sun.position.set(-4, 6, 8);
@@ -102,10 +104,12 @@ export function create(canvas, theme) {
   const rim = new T.DirectionalLight("#d4c3ff", 1.2);
   rim.position.set(4, 1, -2);
   scene.add(rim);
-  function paint(x, y, r) {
+  function paint(x, y, r, showDot = true) {
     parent.rotation.set(x, y, 0);
     disc.rotation.y = r * 2 * Math.PI;
+    dot.visible = showDot;
     renderer.render(scene, cam);
+    return dot.getWorldPosition(projected).project(cam);
   }
   paint(0, 0, 0);
   return {
