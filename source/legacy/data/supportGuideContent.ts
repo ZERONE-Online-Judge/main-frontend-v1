@@ -63,7 +63,7 @@ export const supportSections: SupportSection[] = [
     eyebrow: '개인정보',
     title: '개인정보처리방침',
     description:
-      'Zerone Online Judge의 개인정보 처리 기준을 안내합니다. 아래에서 수집 항목과 이용 목적, 보관 기준을 확인할 수 있습니다.',
+      'ZOJ의 개인정보 처리 기준을 안내합니다. 아래에서 수집 항목과 이용 목적, 보관 기준을 확인할 수 있습니다.',
     groups: [
       {
         title: '수집하는 개인정보',

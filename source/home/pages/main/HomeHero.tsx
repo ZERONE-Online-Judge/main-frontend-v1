@@ -11,7 +11,7 @@ export default function HomeHero() {
       <div className="home-launch-aurora" aria-hidden="true" />
       <div className="experience-container">
         <div className="home-launch-heading">
-          <p>ZERONE ONLINE JUDGE</p>
+          <p>ZOJ</p>
           <h1 id="home-launch-title">당신의 다음 프로그래밍 플랫폼</h1>
           <p className="home-launch-description">
             문제 출제 · 코드 제출 · 자동 채점 · 스코어보드
@@ -82,9 +82,7 @@ export default function HomeHero() {
             <InterfaceIcon name="sparkle" />
           </button>
           <span className="home-universe-coordinate" aria-hidden="true">
-            ZERONE
-            <br />
-            ONLINE JUDGE
+            ZOJ
           </span>
         </div>
         <div className="home-launch-bottom">

@@ -147,26 +147,13 @@ function Model() {
   );
 }
 export default function Monogram() {
-  const theme = "a";
   return (
     <section className="launch">
       <div className="aurora" />
       <div className="wrap launchWrap">
         <div className="launchHead">
-          <span>
-            {theme === "c" ? "제로원 온라인 저지" : "ZERONE ONLINE JUDGE"}
-          </span>
-          <h1>
-            {theme !== "c" ? (
-              <>
-                프로그래밍 대회와 <span>알고리즘 문제 풀이</span>
-              </>
-            ) : (
-              <>
-                Zerone <span>Online Judge</span>
-              </>
-            )}
-          </h1>
+          <span>ZOJ</span>
+          <h1>프로그래밍 대회와 <span>알고리즘 문제 풀이</span></h1>
           <p>문제를 만들고, 대회를 열고, 함께 풀어요.</p>
         </div>
         <div className="universe">
@@ -199,9 +186,7 @@ export default function Monogram() {
           <span className="satStar one">✳</span>
           <span className="satStar two">✦</span>
           <small className="coord">
-            ZERONE
-            <br />
-            ONLINE JUDGE
+            ZOJ
           </small>
         </div>
         <div className="launchGo">
