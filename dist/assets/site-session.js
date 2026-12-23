@@ -1,5 +1,5 @@
-import './zoj-shared/v13/zoj-header-account.js';
-import './zoj-shared/v7/zoj-admin-shortcut.js';
+import './zoj-shared/v15/zoj-header-account.js';
+import './zoj-shared/v15/zoj-admin-shortcut.js';
 
 const control = document.querySelector('zoj-header-account');
 const adminShortcut = document.querySelector('zoj-admin-shortcut');

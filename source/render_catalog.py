@@ -25,11 +25,11 @@ def template(filename, values):
 @cache
 def navigation_bootstrap():
     # Register the shared element before the parser reaches the static header.
-    asset = ROOT / "dist/assets/zoj-shared/v13/zoj-navigation.js"
+    asset = ROOT / "dist/assets/zoj-shared/v15/zoj-navigation.js"
     script = asset.read_text(encoding="utf-8").strip()
     if "</script" in script.lower():
         raise ValueError("Navigation asset contains a script closing tag")
-    return f'<script data-source="/assets/zoj-shared/v13/zoj-navigation.js">\n(() => {{\n"use strict";\n{script}\n}})();\n</script>'
+    return f'<script data-source="/assets/zoj-shared/v15/zoj-navigation.js">\n(() => {{\n"use strict";\n{script}\n}})();\n</script>'
 
 
 def layout(*, title, description, head, body, legacy=False):
@@ -46,7 +46,7 @@ def layout(*, title, description, head, body, legacy=False):
         "bodyClass": ' class="zoj-product legacy-public-page"' if legacy else "",
         "body": body.rstrip(),
         "navigationBootstrap": navigation_bootstrap(),
-        "navigationStyles": public_asset_url(SOURCE, "zoj-shared/v13/zoj-navigation.css"),
+        "navigationStyles": public_asset_url(SOURCE, "zoj-shared/v15/zoj-navigation.css"),
         "footer": '  <zoj-site-footer product="home"></zoj-site-footer>',
     })
 

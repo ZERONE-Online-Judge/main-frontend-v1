@@ -1,6 +1,8 @@
 # ZOJ 공통 웹 디자인
 
-공통 자산의 원본은 `dist/assets/zoj-shared/`에 있습니다. 헤더 스타일시트와 푸터의 최신 모듈은 `v6/`에 있으며, 서비스 링크, 디자인 토큰과 푸터 스타일시트는 `v5/`에 있습니다. 각 서비스는 `public/assets/zoj-shared/`에 같은 버전의 파일을 포함합니다. 브라우저는 현재 접속한 서비스에서 파일을 내려받습니다.
+공통 헤더 메뉴와 계정 버튼은 통합 로그인 저장소의 `zoj_sso/static/zoj-shared/v15/`에서 관리합니다. `python3 tools/sync_site_ui.py --header-only`로 각 프런트엔드에 반영하고 홈에서 `python3 source/render_catalog.py`를 실행합니다. 로고는 항상 `https://zoj.kr/`로 이동합니다. 모바일 메뉴 상단은 각 서비스의 홈으로 연결하며, 서비스별 기능은 데스크톱과 같은 목록에서 분류합니다.
+
+그 밖의 공통 자산의 원본은 `dist/assets/zoj-shared/`에 있습니다. 헤더 스타일시트와 푸터의 최신 모듈은 `v6/`에 있으며, 서비스 링크, 디자인 토큰과 푸터 스타일시트는 `v5/`에 있습니다. 각 서비스는 `public/assets/zoj-shared/`에 같은 버전의 파일을 포함합니다. 브라우저는 현재 접속한 서비스에서 파일을 내려받습니다.
 
 ```sh
 python3 source/sync_shared_brand.py /path/to/contest /path/to/editor /path/to/problems
@@ -9,9 +11,9 @@ python3 source/sync_shared_brand.py --check /path/to/contest /path/to/editor /pa
 
 공통 헤더에 서비스 이동 메뉴를 둘 때는 `zoj-site-header.css`와 모듈 `zoj-service-links.js`를 로드하고 헤더의 버튼 영역에 `<zoj-service-links product="home">`을 삽입합니다. 대회는 `contest`, 에디터는 `editor`를 사용합니다.
 
-관리자 바로가기는 `v7/zoj-admin-shortcut.js`의 `<zoj-admin-shortcut hidden>`을 사용합니다. 홈의 세션 응답과 대회·에디터의 공통 SSO 세션은 `can_access_admin`으로 통합 관리자의 접근 권한을 확인합니다. 대회 내부 역할과 별개이며, 실제 접근 권한은 Admin API에서도 확인합니다. 바로가기는 서비스 메뉴와 계정 사이에 배치하고 공유 헤더의 모바일 크기 규칙을 따릅니다.
+관리자 바로가기는 `v15/zoj-admin-shortcut.js`의 `<zoj-admin-shortcut hidden>`을 사용합니다. 홈의 세션 응답과 대회·에디터의 공통 SSO 세션은 `can_access_admin`으로 통합 관리자의 접근 권한을 확인합니다. 대회 내부 역할과 별개이며, 실제 접근 권한은 Admin API에서도 확인합니다. 바로가기는 서비스 메뉴와 계정 사이에 배치하고 공유 헤더의 모바일 크기 규칙을 따릅니다.
 
-로그인·내 정보는 `v11/zoj-header-account.js`와 `<zoj-header-account>`로 표시합니다. `signed-in`이면 드롭다운을 열고 `href`는 그 안의 수정하기에 연결합니다. 로그아웃 상태인 `signed-out`에서는 `href`가 로그인 링크입니다. 프로필은 `v11/zoj-avatar.js`의 공통 렌더러를 사용하며 SSO가 전처리한 `avatar_url` 사진, 이모지, 아이디 첫 글자 순으로 표시합니다. 이미지를 불러오지 못하면 이모지나 첫 글자로 돌아갑니다. `zoj-avatar` 요소는 `avatar-url`, `emoji`, `handle`, `email` 속성을 지원합니다. 이 두 모듈은 SSO의 `zoj_sso/static/zoj-shared/v11/`과 같은 내용을 사용합니다.
+로그인·내 정보는 `v15/zoj-header-account.js`와 `<zoj-header-account>`로 표시합니다. `signed-in`이면 드롭다운을 열고 `href`는 그 안의 수정하기에 연결합니다. 로그아웃 상태인 `signed-out`에서는 `href`가 로그인 링크입니다. 프로필은 `v11/zoj-avatar.js`의 공통 렌더러를 사용하며 SSO가 전처리한 `avatar_url` 사진, 이모지, 아이디 첫 글자 순으로 표시합니다. 이미지를 불러오지 못하면 이모지나 첫 글자로 돌아갑니다. `zoj-avatar` 요소는 `avatar-url`, `emoji`, `handle`, `email` 속성을 지원합니다. 프로필과 관리자 바로가기는 같은 계정의 진행 중인 세션 조회를 공유합니다.
 
 Main의 `/api/main/v1/session`은 SSO의 `/api/header-session`에서 로그인 여부와 로그인한 본인의 아이디·이메일·프로필 이모지·사진 주소를 읽습니다. 대회와 에디터는 `profile-url`로 같은 정보를 읽고 `zoj-account-logout` 이벤트에서 기존 서비스 로그아웃 흐름을 실행합니다. 이 SSO 경로를 지원하는 릴리스를 먼저 배포합니다.
 
