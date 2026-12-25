@@ -502,3 +502,22 @@
     width: 3.66cqw;
   }
 }
+
+/* The light logo keeps its click interaction without a rendering loop. */
+.launch[data-motion="light"] :is(.aurora, .orbit i, .satStar, .satellite, .universe) {
+  animation: none;
+}
+.launch[data-motion="light"] .mono-word > span {
+  animation: logo-breathe 6s ease-in-out infinite alternate;
+}
+@keyframes logo-breathe {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+.launch[data-paused] * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .launch *, .launch *::before, .launch *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

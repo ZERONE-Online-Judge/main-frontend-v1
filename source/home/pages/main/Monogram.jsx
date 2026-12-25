@@ -12,109 +12,168 @@ function Model() {
   useEffect(() => {
     const el = ref.current,
       root = el.parentElement,
+      hero = el.closest(".launch"),
       rotateButton = rotate.current,
-      dotButton = dot.current;
-    let active = true,
-      visible = true,
-      disposed = false,
-      playing = false,
-      scene,
+      dotButton = dot.current,
+      surface = canvas.current;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let limited =
+      navigator.hardwareConcurrency <= 2 || navigator.deviceMemory <= 2;
+    let visible = !window.IntersectionObserver,
       frame = 0,
-      last = 0,
-      t = 0,
-      tx = 0,
+      scene,
+      generation = 0;
+    let last = 0,
+      previous = 0,
+      samples = 0,
+      slow = 0;
+    let tx = 0,
       ty = 0,
       x = 0,
       y = 0,
-      twirl = -4000;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    function move(e) {
+      twirl = -4000,
+      playing = false;
+    let spinAnimation;
+
+    function move(event) {
+      if (!visible || !scene || playing) return;
       const r = root.getBoundingClientRect();
       tx = Math.max(
         -1,
-        Math.min(1, ((e.clientX - r.left - r.width / 2) * 2) / r.width),
+        Math.min(1, (2 * (event.clientX - r.left)) / r.width - 1),
       );
       ty = Math.max(
         -1,
-        Math.min(1, ((e.clientY - r.top - r.height / 2) * 2) / r.height),
+        Math.min(1, (2 * (event.clientY - r.top)) / r.height - 1),
       );
     }
     function reset() {
       tx = ty = 0;
     }
     function turn() {
-      if (performance.now() - twirl > 1100) twirl = performance.now();
+      if (preference.matches) return;
+      if (scene) {
+        if (performance.now() - twirl > 1100) twirl = performance.now();
+      } else if (spinAnimation?.playState !== "running") {
+        spinAnimation = el
+          .querySelector(".mono-word i")
+          .animate?.(
+            [{ transform: "rotateY(0deg)" }, { transform: "rotateY(360deg)" }],
+            { duration: 720, easing: "ease-in-out" },
+          );
+      }
+    }
+    function schedule() {
+      cancelAnimationFrame(frame);
+      previous = samples = slow = 0;
+      const paused = document.hidden || !visible;
+      hero.toggleAttribute("data-paused", paused);
+      if (!paused && scene) frame = requestAnimationFrame(animate);
+    }
+    function fallback() {
+      limited = true;
+      chooseMotion();
     }
     function animate(now) {
-      if (!active || !visible) return;
-      frame = requestAnimationFrame(animate);
-      if (document.hidden || now - last < 24) return;
-      // Hide the square once, then leave the GPU free for the game.
-      const nextPlaying = dotButton.dataset.playing === "true";
-      if (playing && nextPlaying) return;
-      playing = nextPlaying;
-      last = now;
-      t = now * 0.001;
-      x += (tx - x) * 0.09;
-      y += (ty - y) * 0.09;
-      const v = Math.min(1, Math.max(0, (now - twirl) / 1100)),
-        spin = v === 1 ? 0 : v * v * (3 - 2 * v);
-      const scroll = Math.min(1, scrollY / 760);
-      const ax = -y * 0.14 + scroll * 0.395 + Math.sin(t * 0.68) * 0.028,
-        ay = x * 0.235 + Math.sin(t * 0.83) * 0.062;
-      if (scene) {
-        // Anchor the hit target to the moving 3D dot, even during a tilt.
+      // Measure real frame intervals before applying the logo's render cap.
+      if (previous && now - previous > 32) slow++;
+      previous = now;
+      if (++samples === 24) {
+        if (slow >= 9) return fallback();
+        samples = slow = 0;
+      }
+      if (now - last >= 24) {
+        playing = dotButton.dataset.playing === "true";
+        last = now;
+        const t = now * 0.001;
+        x += (tx - x) * 0.09;
+        y += (ty - y) * 0.09;
+        const v = Math.min(1, Math.max(0, (now - twirl) / 1100)),
+          spin = v === 1 ? 0 : v * v * (3 - 2 * v);
+        const scroll = Math.min(1, scrollY / 760);
+        const ax = -y * 0.14 + scroll * 0.395 + Math.sin(t * 0.68) * 0.028,
+          ay = x * 0.235 + Math.sin(t * 0.83) * 0.062;
         const point = scene.paint(ax, ay, spin, !playing);
         dotButton.style.left = (1 + point.x) * 50 + "%";
         dotButton.style.top = (1 - point.y) * 50 + "%";
-      } else
-        el.style.transform =
-          "rotateY(" + (ay + spin * 6.283) + "rad) rotateX(" + -ax + "rad)";
-      root.style.setProperty("--dx", x * 14 + "px");
-      root.style.setProperty("--dy", y * 9 + scroll * 42 + "px");
+        root.style.setProperty("--dx", (x * 14).toFixed(1) + "px");
+        root.style.setProperty("--dy", (y * 9 + scroll * 42).toFixed(1) + "px");
+        if (playing) return;
+      }
+      frame = requestAnimationFrame(animate);
     }
-    const obs = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    function clearScene() {
+      generation++;
       cancelAnimationFrame(frame);
-      if (visible) frame = requestAnimationFrame(animate);
-    });
-    obs.observe(root);
-    window.addEventListener("pointermove", move);
-    window.addEventListener("blur", reset);
-    rotateButton.addEventListener("click", turn);
-    const test = document.createElement("canvas"),
-      gl = test.getContext("webgl2", { failIfMajorPerformanceCaveat: true });
-    if (gl) {
-      const ext = gl.getExtension("WEBGL_debug_renderer_info"),
-        soft =
-          ext &&
-          /swiftshader|llvmpipe/i.test(
-            gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),
-          );
+      spinAnimation?.cancel();
+      scene?.dispose();
+      scene = undefined;
+      el.classList.remove("loaded");
+      root.style.removeProperty("--dx");
+      root.style.removeProperty("--dy");
+      dotButton.style.left = dotButton.style.top = "";
+    }
+    function chooseMotion() {
+      clearScene();
+      rotateButton.disabled = preference.matches;
+      hero.dataset.motion = preference.matches ? "reduced" : "light";
+      if (preference.matches || limited) return;
+      const test = document.createElement("canvas");
+      const gl = test.getContext("webgl2", {
+        failIfMajorPerformanceCaveat: true,
+      });
+      if (!gl) return;
+      const ext = gl.getExtension("WEBGL_debug_renderer_info");
+      const soft =
+        ext &&
+        /swiftshader|llvmpipe|software rasterizer|basic render/i.test(
+          gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),
+        );
       gl.getExtension("WEBGL_lose_context")?.loseContext();
-      if (!soft)
-        import("./type3d")
-          .then(({ create }) => {
-            if (disposed) return;
-            scene = create(canvas.current, theme);
-            playing = false;
-            el.style.transform = "";
-            el.classList.add("loaded");
-          })
-          .catch(() => el.classList.remove("loaded"));
+      if (soft) return;
+      const attempt = generation;
+      import("./type3d")
+        .then(({ create }) => {
+          if (attempt !== generation) return;
+          scene = create(surface, theme);
+          spinAnimation?.cancel();
+          el.classList.add("loaded");
+          hero.dataset.motion = "full";
+          schedule();
+        })
+        .catch(() => {
+          if (attempt === generation) fallback();
+        });
     }
+    const observer =
+      window.IntersectionObserver &&
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        schedule();
+      });
+    observer?.observe(root);
+    const game = new MutationObserver(schedule);
+    game.observe(dotButton, {
+      attributes: true,
+      attributeFilter: ["data-playing"],
+    });
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("blur", reset);
+    document.addEventListener("visibilitychange", schedule);
+    rotateButton.addEventListener("click", turn);
+    surface.addEventListener("webglcontextlost", fallback);
+    preference.addEventListener?.("change", chooseMotion);
+    chooseMotion();
     return () => {
-      disposed = true;
-      active = false;
-      obs.disconnect();
-      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      game.disconnect();
       window.removeEventListener("pointermove", move);
       window.removeEventListener("blur", reset);
+      document.removeEventListener("visibilitychange", schedule);
       rotateButton.removeEventListener("click", turn);
-      scene?.dispose();
-      el.style.transform = "";
-      el.classList.remove("loaded");
+      surface.removeEventListener("webglcontextlost", fallback);
+      preference.removeEventListener?.("change", chooseMotion);
+      clearScene();
     };
   }, [theme]);
   return (
@@ -153,7 +212,9 @@ export default function Monogram() {
       <div className="wrap launchWrap">
         <div className="launchHead">
           <span>ZOJ</span>
-          <h1>모두를 위한 <span>알고리즘 플랫폼</span></h1>
+          <h1>
+            모두를 위한 <span>알고리즘 플랫폼</span>
+          </h1>
           <p>다양한 문제를 풀고, 직접 만든 문제로 대회도 열어 보세요.</p>
         </div>
         <div className="universe">
@@ -185,9 +246,7 @@ export default function Monogram() {
           </Link>
           <span className="satStar one">✳</span>
           <span className="satStar two">✦</span>
-          <small className="coord">
-            ZOJ
-          </small>
+          <small className="coord">ZOJ</small>
         </div>
         <div className="launchGo">
           <Link className="more" to="#explore">
