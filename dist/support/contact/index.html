@@ -43,11 +43,11 @@ const sections = {
     ['단계별로 풀기', '/problems/steps', '문제 풀이'],
     ['알고리즘별로 풀기', '/problems/algorithms', '문제 풀이'],
     ['문제셋', '/problems/workbooks', '문제 풀이'],
-    ['티어 안내', '/problems/tiers', '이용 안내'],
     ['제출 현황', '/problems/status', '활동'],
     ['그룹', '/problems/groups', '활동'],
     ['커뮤니티', '/problems/community', '활동'],
     ['문제 제안', '/problems/publish', '활동'],
+    ['티어 안내', '/problems/tiers', '이용 안내'],
     ['지원 언어', '/judge-status', '이용 안내'],
     ['도움말', '/help', '이용 안내'],
   ],
@@ -261,7 +261,7 @@ class SiteNavigation extends HTMLElement {
       ];
       for (const [id, label] of products)
         for (const [title, path] of sections[id])
-          items.push([label + ' · ' + title, url(id, path)]);
+          items.push([label + ' / ' + title, url(id, path)]);
       const filtered = items
         .filter(([label]) => label.toLowerCase().includes(q))
         .map((item) => link(item));
@@ -377,7 +377,7 @@ if (!customElements.get('zoj-site-nav'))
   customElements.define('zoj-site-nav', SiteNavigation);
 })();
 </script>
-  <script type="module" src="/assets/site-session.js?v=15"></script>
+  <script type="module" src="/assets/site-session.js?v=16"></script>
   <script type="module" src="/assets/spotlight.js"></script>
   <script type="module" src="/assets/zoj-shared/v13/zoj-site-footer.js?v=9422ab4b6a8f"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-handle-enrollment.js"></script>
@@ -387,6 +387,7 @@ if (!customElements.get('zoj-site-nav'))
   <title>ZOJ Home | 서비스 문의</title>
   <script type="module" src="https://sso.zoj.kr/static/zoj-shared/v9/zoj-account-suspension.js"></script>
   <script type="module" src="https://sso.zoj.kr/static/zoj-shared/v14/zoj-login-modal.js"></script>
+  <script type="module" src="https://sso.zoj.kr/static/zoj-shared/v16/zoj-inbox.js"></script>
 </head>
 <body id="top" class="zoj-product legacy-public-page">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -403,6 +404,7 @@ if (!customElements.get('zoj-site-nav'))
         <zoj-site-nav product="home"></zoj-site-nav>
         <div class="zoj-header__actions">
           <zoj-admin-shortcut hidden></zoj-admin-shortcut>
+          <zoj-inbox></zoj-inbox>
           <zoj-header-account state="checking" href="https://sso.zoj.kr/account?client=home">
             <a class="zoj-header__action" href="https://sso.zoj.kr/account?client=home" aria-label="계정">
               <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">

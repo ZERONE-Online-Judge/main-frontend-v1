@@ -1,13 +1,15 @@
-import './zoj-shared/v15/zoj-header-account.js';
+import './zoj-shared/v15/zoj-header-account.js?v=16';
 import './zoj-shared/v15/zoj-admin-shortcut.js';
 
 const control = document.querySelector('zoj-header-account');
+const inbox = document.querySelector('zoj-inbox');
 const adminShortcut = document.querySelector('zoj-admin-shortcut');
 const ssoOrigin = control && new URL(control.getAttribute('href'), location.origin).origin;
 let pending = false;
 let sessionRevision = 0;
 
 function setAdminAccess(allowed) {
+  if (control.getAttribute('state') !== 'signed-in') inbox?.removeAttribute('account-email');
   if (adminShortcut) adminShortcut.allowed = allowed;
   control.toggleAttribute('service-master', allowed);
 }
@@ -34,6 +36,7 @@ async function refreshSession() {
     if (revision !== sessionRevision) return;
     control.setAttribute('state', data.signed_in ? 'signed-in' : 'signed-out');
     control.profile = data.account;
+    inbox?.setAttribute('account-email', data.signed_in ? data.account?.email || '' : '');
     setAdminAccess(data.signed_in && data.can_access_admin === true);
   } catch {
     // The central account page can check the session if the status API fails.

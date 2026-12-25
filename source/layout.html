@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/assets/spotlight.css">
   <link rel="stylesheet" href="{{navigationStyles}}">
   {{navigationBootstrap}}
-  <script type="module" src="/assets/site-session.js?v=15"></script>
+  <script type="module" src="/assets/site-session.js?v=16"></script>
   <script type="module" src="/assets/spotlight.js"></script>
   <script type="module" src="/assets/zoj-shared/v13/zoj-site-footer.js?v=9422ab4b6a8f"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-handle-enrollment.js"></script>
@@ -26,6 +26,7 @@
   <title>{{title}}</title>
   <script type="module" src="https://sso.zoj.kr/static/zoj-shared/v9/zoj-account-suspension.js"></script>
   <script type="module" src="https://sso.zoj.kr/static/zoj-shared/v14/zoj-login-modal.js"></script>
+  <script type="module" src="https://sso.zoj.kr/static/zoj-shared/v16/zoj-inbox.js"></script>
 </head>
 <body id="top"{{bodyClass}}>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -42,6 +43,7 @@
         <zoj-site-nav product="home"></zoj-site-nav>
         <div class="zoj-header__actions">
           <zoj-admin-shortcut hidden></zoj-admin-shortcut>
+          <zoj-inbox></zoj-inbox>
           <zoj-header-account state="checking" href="https://sso.zoj.kr/account?client=home">
             <a class="zoj-header__action" href="https://sso.zoj.kr/account?client=home" aria-label="계정">
               <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
