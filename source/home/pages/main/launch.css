@@ -97,6 +97,7 @@
   margin: 14px 0 18px;
 }
 .launchHead p {
+  text-wrap: balance;
   color: var(--muted);
   font-weight: 485;
   font-size: 14px;

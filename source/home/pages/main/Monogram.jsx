@@ -153,8 +153,8 @@ export default function Monogram() {
       <div className="wrap launchWrap">
         <div className="launchHead">
           <span>ZOJ</span>
-          <h1>프로그래밍 대회와 <span>알고리즘 문제 풀이</span></h1>
-          <p>문제를 만들고, 대회를 열고, 함께 풀어요.</p>
+          <h1>모두를 위한 <span>알고리즘 플랫폼</span></h1>
+          <p>다양한 문제를 풀고, 직접 만든 문제로 대회도 열어 보세요.</p>
         </div>
         <div className="universe">
           <div className="halo" />
