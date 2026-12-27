@@ -463,7 +463,7 @@
     border-bottom-width: 1px;
   }
   .border-slate-200 {
-    border-color: var(--color-slate-200);
+    border-color: var(--zt-line, var(--color-slate-200));
   }
   .border-slate-700 {
     border-color: var(--color-slate-700);
@@ -472,31 +472,31 @@
     border-color: var(--color-slate-800);
   }
   .bg-amber-100 {
-    background-color: var(--color-amber-100);
+    background-color: var(--zt-warn-soft, var(--color-amber-100));
   }
   .bg-amber-400 {
     background-color: var(--color-amber-400);
   }
   .bg-blue-50 {
-    background-color: var(--color-blue-50);
+    background-color: var(--zt-info-soft, var(--color-blue-50));
   }
   .bg-emerald-100 {
-    background-color: var(--color-emerald-100);
+    background-color: var(--zt-good-soft, var(--color-emerald-100));
   }
   .bg-indigo-100 {
-    background-color: var(--color-indigo-100);
+    background-color: var(--zt-accent-soft, var(--color-indigo-100));
   }
   .bg-indigo-500 {
     background-color: var(--color-indigo-500);
   }
   .bg-red-100 {
-    background-color: var(--color-red-100);
+    background-color: var(--zt-danger-soft, var(--color-red-100));
   }
   .bg-slate-50 {
-    background-color: var(--color-slate-50);
+    background-color: var(--zt-inset, var(--color-slate-50));
   }
   .bg-slate-100 {
-    background-color: var(--color-slate-100);
+    background-color: var(--zt-hover, var(--color-slate-100));
   }
   .bg-slate-900 {
     background-color: var(--color-slate-900);
@@ -505,7 +505,7 @@
     background-color: var(--color-slate-950);
   }
   .bg-white {
-    background-color: var(--color-white);
+    background-color: var(--zt-panel, white);
   }
   .object-contain {
     object-fit: contain;
@@ -659,37 +659,37 @@
     white-space: pre-wrap;
   }
   .text-amber-600 {
-    color: var(--color-amber-600);
+    color: var(--zt-warn, var(--color-amber-600));
   }
   .text-amber-800 {
-    color: var(--color-amber-800);
+    color: var(--zt-warn, var(--color-amber-800));
   }
   .text-amber-900 {
-    color: var(--color-amber-900);
+    color: var(--zt-warn, var(--color-amber-900));
   }
   .text-emerald-600 {
-    color: var(--color-emerald-600);
+    color: var(--zt-good, var(--color-emerald-600));
   }
   .text-emerald-700 {
-    color: var(--color-emerald-700);
+    color: var(--zt-good, var(--color-emerald-700));
   }
   .text-emerald-900 {
-    color: var(--color-emerald-900);
+    color: var(--zt-good, var(--color-emerald-900));
   }
   .text-indigo-600 {
-    color: var(--color-indigo-600);
+    color: var(--zt-accent, var(--color-indigo-600));
   }
   .text-indigo-700 {
-    color: var(--color-indigo-700);
+    color: var(--zt-accent, var(--color-indigo-700));
   }
   .text-indigo-900 {
-    color: var(--color-indigo-900);
+    color: var(--zt-accent, var(--color-indigo-900));
   }
   .text-purple-700 {
-    color: var(--color-purple-700);
+    color: var(--zt-accent, var(--color-purple-700));
   }
   .text-red-500 {
-    color: var(--color-red-500);
+    color: var(--zt-danger, var(--color-red-500));
   }
   .text-slate-50 {
     color: var(--color-slate-50);
@@ -698,25 +698,25 @@
     color: var(--color-slate-200);
   }
   .text-slate-400 {
-    color: var(--color-slate-400);
+    color: var(--zt-muted, var(--color-slate-400));
   }
   .text-slate-500 {
-    color: var(--color-slate-500);
+    color: var(--zt-muted, var(--color-slate-500));
   }
   .text-slate-600 {
-    color: var(--color-slate-600);
+    color: var(--zt-text, var(--color-slate-600));
   }
   .text-slate-700 {
-    color: var(--color-slate-700);
+    color: var(--zt-text, var(--color-slate-700));
   }
   .text-slate-800 {
-    color: var(--color-slate-800);
+    color: var(--zt-ink, var(--color-slate-800));
   }
   .text-slate-900 {
-    color: var(--color-slate-900);
+    color: var(--zt-ink, var(--color-slate-900));
   }
   .text-slate-950 {
-    color: var(--color-slate-950);
+    color: var(--zt-ink, var(--color-slate-950));
   }
   .text-zoj-blue {
     color: var(--color-zoj-blue);
@@ -771,16 +771,16 @@
   }
   .marker\:text-slate-500 {
     & *::marker {
-      color: var(--color-slate-500);
+      color: var(--zt-muted, var(--color-slate-500));
     }
     &::marker {
-      color: var(--color-slate-500);
+      color: var(--zt-muted, var(--color-slate-500));
     }
     & *::-webkit-details-marker {
-      color: var(--color-slate-500);
+      color: var(--zt-muted, var(--color-slate-500));
     }
     &::-webkit-details-marker {
-      color: var(--color-slate-500);
+      color: var(--zt-muted, var(--color-slate-500));
     }
   }
   .hover\:border-slate-400 {
@@ -793,14 +793,14 @@
   .hover\:text-indigo-900 {
     &:hover {
       @media (hover: hover) {
-        color: var(--color-indigo-900);
+        color: var(--zt-accent, var(--color-indigo-900));
       }
     }
   }
   .hover\:text-slate-950 {
     &:hover {
       @media (hover: hover) {
-        color: var(--color-slate-950);
+        color: var(--zt-ink, var(--color-slate-950));
       }
     }
   }
@@ -825,7 +825,7 @@
   }
   .disabled\:text-slate-400 {
     &:disabled {
-      color: var(--color-slate-400);
+      color: var(--zt-muted, var(--color-slate-400));
     }
   }
   .sm\:gap-6 {
@@ -1031,7 +1031,7 @@
     text-shadow: 0 0 0 rgb(123 97 255 / 0);
   }
   56%, 68% {
-    color: #a991ff;
+    color: var(--zt-accent, #a991ff);
     text-shadow: 0 0 18px rgb(123 97 255 / 0.55), 0 0 34px rgb(255 255 255 / 0.18);
   }
 }
@@ -1185,16 +1185,16 @@
     height: 12px;
   }
   .zoj-horizontal-scroll::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: var(--zt-inset, #f1f5f9);
     border-radius: 999px;
   }
   .zoj-horizontal-scroll::-webkit-scrollbar-thumb {
-    background: #94a3b8;
-    border: 3px solid #f1f5f9;
+    background: var(--zt-edge, #94a3b8);
+    border: 3px solid var(--zt-line, #f1f5f9);
     border-radius: 999px;
   }
   .zoj-horizontal-scroll::-webkit-scrollbar-thumb:hover {
-    background: #64748b;
+    background: var(--zt-edge, #64748b);
   }
 }
 .zoj-pressable:active {

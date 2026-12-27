@@ -10,7 +10,7 @@
 }
 .experience-story + .experience-story {
   padding-top: clamp(34px, 6vw, 74px);
-  border-top: 1px solid #e5e7f2;
+  border-top: 1px solid var(--zt-line, #e5e7f2);
 }
 .experience-story.is-reversed .experience-story-copy {
   order: 1;
@@ -39,7 +39,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #5c4f9f;
+  color: var(--zt-accent, #5c4f9f);
   font-size: 14px;
   font-weight: 650;
   min-height: 36px;
@@ -50,16 +50,16 @@
 }
 .experience-story-panel {
   overflow: hidden;
-  border: 1px solid #e1e4f2;
+  border: 1px solid var(--zt-info-edge, #e1e4f2);
   border-radius: 18px;
-  background: #fff;
+  background: var(--zt-panel, #fff);
   box-shadow: 0 18px 60px #24224908;
 }
 .experience-story-toolbar {
   padding: 12px 20px;
-  border-bottom: 1px solid #e1e4f2;
-  background: #f8f9ff;
-  color: #59617d;
+  border-bottom: 1px solid var(--zt-info-edge, #e1e4f2);
+  background: var(--zt-inset, #f8f9ff);
+  color: var(--zt-muted, #59617d);
   font-weight: 650;
   font-size: 13px;
 }
@@ -74,10 +74,10 @@
   align-items: start;
   gap: 12px;
   padding: 14px 0;
-  color: #20253c;
+  color: var(--zt-ink, #20253c);
 }
 .experience-story-steps li + li {
-  border-top: 1px solid #ebedf5;
+  border-top: 1px solid var(--zt-line, #ebedf5);
 }
 .experience-story-icon {
   display: grid;
@@ -85,8 +85,8 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #f0edff;
-  color: #6450b4;
+  background: var(--zt-accent-soft, #f0edff);
+  color: var(--zt-accent, #6450b4);
   font-size: 17px;
 }
 .experience-story-steps strong {
@@ -95,7 +95,7 @@
 }
 .experience-story .experience-story-steps p {
   margin-top: 4px;
-  color: #59617d;
+  color: var(--zt-muted, #59617d);
   font-size: 13px;
   line-height: 1.65;
   word-break: keep-all;

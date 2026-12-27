@@ -2,27 +2,27 @@
   font-weight: 480;
   line-height: 1.56;
   letter-spacing: -0.024em;
-  --ink: #171930;
-  --muted: #68708b;
-  --dim: #566078;
-  --bg: #fff;
-  --card: #fff;
-  --tint: #f6f7fb;
-  --soft: #f0eeff;
+  --ink: var(--zt-ink, #171930);
+  --muted: var(--zt-muted, #68708b);
+  --dim: var(--zt-muted, #566078);
+  --bg: var(--zt-page, #fff);
+  --card: var(--zt-panel, #fff);
+  --tint: var(--zt-inset, #f6f7fb);
+  --soft: var(--zt-accent-soft, #f0eeff);
   --sky: #84b6ff;
-  --accent: #5947b7;
-  --hover: #5133dc;
-  --action: #5848b3;
+  --accent: var(--zt-accent, #5947b7);
+  --hover: var(--zt-accent-hover, #5133dc);
+  --action: var(--zt-accent, #5848b3);
   --on: #fff;
-  --line: #e6e7f0;
-  --boldline: #d7d9e6;
+  --line: var(--zt-line, #e6e7f0);
+  --boldline: var(--zt-line, #d7d9e6);
   --radius: 14px;
   --round: 10px;
   --edge: 1px solid var(--line);
   --lift: 0 3px 12px #12132d04;
   --shade: 0 20px 42px #2d236b19;
-  --good: #008469;
-  --bad: #d83f62;
+  --good: var(--zt-good, #008469);
+  --bad: var(--zt-danger, #d83f62);
   --header: 69px;
   --max: 1200px;
   --gutter: 6vw;
@@ -38,23 +38,23 @@
 #home-app button{cursor:pointer}
 #home-app .wrap{width:calc(100% - 2 * var(--zs-inset,5vw));margin-inline:auto;max-width:none}
 #home-app .more{color:var(--accent);display:inline-flex;align-items:center;gap:8px;font-weight:700}
-#home-app .btn{display:inline-flex;justify-content:center;align-items:center;background:var(--accent);color:white;min-height:42px;border-radius:10px;font-weight:700;padding:0 18px}
+#home-app .btn{display:inline-flex;justify-content:center;align-items:center;background:var(--zt-primary, var(--accent));color:white;min-height:42px;border-radius:10px;font-weight:700;padding:0 18px}
 .reveal{transition:opacity .5s,transform .5s}
 @media(prefers-reduced-motion:no-preference){.reveal.out{opacity:0;transform:translateY(16px)}}
 .launch {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #f6f7f3;
+  background: var(--zt-inset, #f6f7f3);
 }
 .aurora {
   position: absolute;
   inset: -20%;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 24% 45%, #daf8bf 0, transparent 40%),
-    radial-gradient(ellipse at 76% 50%, #d9cef9 0, transparent 40%),
-    radial-gradient(ellipse at 50% 90%, #e1f3d7 0, transparent 46%);
+    radial-gradient(ellipse at 24% 45%, var(--zt-good-soft, #daf8bf) 0, transparent 40%),
+    radial-gradient(ellipse at 76% 50%, var(--zt-accent-soft, #d9cef9) 0, transparent 40%),
+    radial-gradient(ellipse at 50% 90%, var(--zt-good-soft, #e1f3d7) 0, transparent 46%);
   animation: aurora 14s ease-in-out infinite alternate;
 }
 @keyframes aurora {
@@ -127,7 +127,7 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at 33% 25%,
-    #ffffffa0,
+    var(--zt-glass, #ffffffa0),
     #ffffff10 50%,
     #b4a1d92a 80%
   );
@@ -149,7 +149,7 @@
 .orbit.second {
   width: 67%;
   height: 61%;
-  border-color: #ffffffc0;
+  border-color: var(--zt-line, #ffffffc0);
   transform: translate(
       calc(-0.57 * var(--dx, 0px)),
       calc(-0.45 * var(--dy, 0px))
@@ -189,7 +189,7 @@
   place-items: center;
   transition: none;
   translate: 0 calc(var(--dy, 0px) * 0.32);
-  color: #272b40;
+  color: var(--zt-ink, #272b40);
 }
 .mono-rotate {
   position: absolute;
@@ -279,9 +279,9 @@
   gap: 11px;
   align-items: center;
   padding: 14px 17px;
-  border: 1px solid #fff9;
+  border: 1px solid var(--zt-line, #fff9);
   border-radius: 16px;
-  background: #ffffffe0;
+  background: var(--zt-glass, #ffffffe0);
   box-shadow: 0 12px 35px #3b355a0d;
   animation: satellite 6s ease-in-out infinite;
   text-align: left;
@@ -308,16 +308,16 @@
   border-radius: 10px;
   width: 34px;
   height: 34px;
-  background: #f0ecfa;
-  color: #7863bf;
+  background: var(--zt-inset, #f0ecfa);
+  color: var(--zt-accent, #7863bf);
 }
 .satellite svg,
 .serviceCards i svg {
   width: 18px;
 }
 .satellite.result i {
-  background: #e5f2db;
-  color: #59834a;
+  background: var(--zt-good-soft, #e5f2db);
+  color: var(--zt-good, #59834a);
 }
 .satellite small {
   font-size: 8px;
@@ -341,7 +341,7 @@
 }
 .satStar {
   font-size: 5.56cqw;
-  color: #8c76a9;
+  color: var(--zt-accent, #8c76a9);
   line-height: 1;
   right: 12%;
   top: 12%;
@@ -352,7 +352,7 @@
   top: auto;
   bottom: 13%;
   left: 16%;
-  color: #809d5f;
+  color: var(--zt-good, #809d5f);
   font-size: 3.9cqw;
 }
 @keyframes turn {

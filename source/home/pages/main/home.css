@@ -97,26 +97,26 @@
   transform: translateX(5px);
 }
 .path-mark {
-  --wash: #efecff;
+  --wash: var(--zt-accent-soft, #efecff);
   --fill: #bfb3ff;
-  color: #5e49bc;
+  color: var(--zt-accent, #5e49bc);
   margin-left: -8px;
   transition: transform 0.33s;
   width: 74px;
   height: auto;
 }
 .mark-editor {
-  --wash: #eaf5ff;
+  --wash: var(--zt-info-soft, #eaf5ff);
   --fill: #aecbfc;
-  color: #3b65af;
+  color: var(--zt-info, #3b65af);
 }
 .mark-problems {
-  --wash: #ecf9e2;
+  --wash: var(--zt-good-soft, #ecf9e2);
   --fill: #b9e7ba;
-  color: #36735b;
+  color: var(--zt-good, #36735b);
 }
 .theme-c .path-mark {
-  --card: #fff;
+  --card: var(--zt-panel, #fff);
 }
 .path-link:hover .path-mark {
   transform: translateY(-4px);
@@ -144,7 +144,7 @@
   font-weight: 620;
 }
 .cafe {
-  background: linear-gradient(114deg, #f6f6fd, #f2f2fc 63%, #eef7f5);
+  background: linear-gradient(114deg, var(--zt-inset, #f6f6fd), var(--zt-inset, #f2f2fc) 63%, var(--zt-inset, #eef7f5));
   padding: var(--pad) 0;
 }
 .theme-c .cafe {
@@ -447,7 +447,7 @@
   content: "";
   margin-left: 5px;
   box-shadow: 0 0 0 5px var(--soft);
-  background: var(--accent);
+  background: var(--zt-primary, var(--accent));
   border-radius: 50%;
 }
 .home-notices ::part(title),

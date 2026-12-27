@@ -35,7 +35,7 @@
   height: 8px;
   flex: none;
   border-radius: 50%;
-  background: #bfb1ee;
+  background: var(--zt-accent-soft, #bfb1ee);
 }
 .hub-intro-flow li p {
   grid-column: 2;
@@ -45,7 +45,7 @@
   line-height: 1.7;
   word-break: keep-all;
 }
-.hub-intro-flow li:last-child::before { background: #b8f28b; }
+.hub-intro-flow li:last-child::before { background: var(--zt-good-soft, #b8f28b); }
 .hub-intro-status {
   display: inline-flex;
   border-radius: 8px;

@@ -35,7 +35,7 @@ def navigation_bootstrap():
 def layout(*, title, description, head, body, legacy=False):
     page_styles = ['legacy-base.css', 'legacy-public.css'] if legacy else ['styles.css']
     stylesheet_urls = [
-        public_asset_url(SOURCE, style) if style == 'legacy-public.css' else f'/assets/{style}'
+        public_asset_url(SOURCE, style)
         for style in page_styles
     ]
     return template("layout.html", {
@@ -109,7 +109,7 @@ def render(catalog):
         description="대회, 에디터와 문제집을 둘러보고 공통 공지사항을 확인하세요.",
         head=(f'<link rel="stylesheet" href="{public_asset_url(SOURCE, "original-home.css")}">\n'
               f'  <script type="module" src="{public_asset_url(SOURCE, "original-home.js")}"></script>\n'
-              '  <script type="module" src="/assets/zoj-shared/v16/zoj-public-notices.js"></script>'),
+              f'  <script type="module" src="{public_asset_url(SOURCE, "zoj-shared/v16/zoj-public-notices.js")}"></script>'),
         body=home,
     )}
     introductions = json.loads((SOURCE / "introductions.json").read_text(encoding="utf-8"))
@@ -121,7 +121,7 @@ def render(catalog):
         pages[f"services/{service_id}/index.html"] = layout(
             title=introduction["title"],
             description=introduction["introduction"],
-            head='<link rel="stylesheet" href="/assets/service-introduction.css">',
+            head=f'<link rel="stylesheet" href="{public_asset_url(SOURCE, "service-introduction.css")}">',
             body=service_intro(service, introduction),
             legacy=True,
         )

@@ -1,6 +1,6 @@
 import { serviceUrl } from '../v5/zoj-service-destinations.js';
 
-const stylesheet = new URL('../v5/zoj-public-notices.css', import.meta.url);
+const stylesheet = new URL('../v5/zoj-public-notices.css?v=0973a55865ff', import.meta.url);
 const dateFormatter = new Intl.DateTimeFormat('ko-KR', {
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Seoul',
 });
