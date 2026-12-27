@@ -37,16 +37,21 @@ function BookPage({ to, label, count }) {
   );
 }
 
-export default function ProblemLibrary() {
+function useCounts(path) {
   const [counts, setCounts] = useState(null);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/main/v1/problems/overview", { signal: controller.signal, credentials: "omit" })
+    fetch(path, { signal: controller.signal, credentials: "omit" })
       .then(response => response.ok ? response.json() : null)
       .then(data => { if (!controller.signal.aborted) setCounts(data); })
-      .catch(() => { /* The two catalog links work even without counts. */ });
+      .catch(() => { /* Navigation stays available if counts fail. */ });
     return () => controller.abort();
-  }, []);
+  }, [path]);
+  return counts;
+}
+
+export default function ProblemLibrary() {
+  const counts = useCounts("/api/main/v1/problems/overview");
 
   return (
     <section className="home-block practice-band" aria-labelledby="practice-title">
@@ -68,6 +73,54 @@ export default function ProblemLibrary() {
           <BookPage to="problems" label="공개 문제" count={counts?.problem_count} />
           <BookPage to="workbooks" label="공개 문제셋" count={counts?.workbook_count} />
         </div>
+      </Reveal>
+    </section>
+  );
+}
+
+function TrophyStand({ counts }) {
+  const count = n => Number.isSafeInteger(n) && n >= 0 ? <>{n.toLocaleString("ko-KR")}<small>개</small></> : "–";
+  return (
+    <div className="practice-book contest-stand">
+      <svg viewBox="0 0 560 294" fill="none" aria-hidden="true">
+        <g strokeLinecap="round" strokeLinejoin="round">
+          <path d="M237 43H208Q204 88 253 91M323 43H352Q356 88 307 91" stroke="#eaa43a" strokeWidth="10" />
+          <path d="M270 99H290V123L307 133H253L270 123Z" fill="#eaa43a" />
+          <path d="M232 28H328Q324 113 280 113Q236 113 232 28" fill="#ffc958" />
+          <path d="M280 28H328Q324 113 280 113Z" fill="#f6b347" />
+          <path d="M280 46L287 60L303 62L291 73L294 89L280 81L266 89L269 73L257 62L273 60Z" fill="#fffaeb" />
+          <path d="M230 27H330" stroke="#ffdc87" strokeWidth="10" />
+          <path d="M248 136H312" stroke="var(--cover)" strokeWidth="12" />
+          <path d="M75 105L62 119M399 56L409 42M177 70L163 63M491 109L504 119" stroke="var(--cover)" strokeWidth="8" />
+          <path d="M108 52L112 66L126 70L112 74L108 88L104 74L90 70L104 66ZM450 85L454 99L468 103L454 107L450 121L446 107L432 103L446 99Z" fill="var(--ribbon)" />
+          <path d="M14 168H209V262H14ZM351 168H546V262H351Z" fill="var(--card)" stroke="var(--rule)" strokeWidth="2"/>
+          <path d="M14 264H546" stroke="var(--cover)" strokeWidth="10"/>
+          <path d="M42 168L60 142H500L518 168Z" fill="var(--leaves)" />
+          <path d="M209 142H351V270H209Z" fill="var(--cover)"/>
+          <path d="M265 195L284 182V231M266 231H302" stroke="white" strokeWidth="12"/>
+        </g>
+      </svg>
+      <div className="practice-page"><span>전체 대회</span><strong>{count(counts?.total)}</strong></div>
+      <div className="practice-page"><span>비공개 대회</span><strong>{count(counts?.private)}</strong></div>
+    </div>
+  );
+}
+
+export function ContestBand() {
+  const counts = useCounts("/api/main/v1/contests/counts");
+  return (
+    <section className="home-block contest-band" aria-labelledby="contest-band-title">
+      <Reveal cls="wrap practice-inner">
+        <div className="practice-copy">
+          <h2 id="contest-band-title">ZOJ 대회</h2>
+          <p>개인전부터 팀전까지, 실시간 순위표에서 내 순위를 확인하며 도전해 보세요.</p>
+          <p>학교나 동아리에서 초대한 사람만 참가하는 비공개 대회도 열 수 있어요.</p>
+          <div className="practice-actions">
+            <Link to="contests" className="btn">대회 둘러보기 <ArrowRight size={17} /></Link>
+            <Link to="contests/host" className="more">대회 개최 문의 <ArrowUpRight size={17} /></Link>
+          </div>
+        </div>
+        <TrophyStand counts={counts?.data} />
       </Reveal>
     </section>
   );

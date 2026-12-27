@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Reveal } from './ui';
 import Monogram from './Monogram';
 import {Services,CodingTest,Contests} from './HomeSections';
-import ProblemLibrary from './ProblemLibrary';
+import ProblemLibrary, { ContestBand } from './ProblemLibrary';
 import './launch.css';
 import './home.css';
 
@@ -14,6 +14,7 @@ export default function MainPage() {
       <div id="home-explore"><Services /></div>
       <CodingTest />
       <Contests />
+      <ContestBand />
       <ProblemLibrary />
       <section className="wrap home-block home-notices" aria-labelledby="home-notices-title">
         <Reveal>
