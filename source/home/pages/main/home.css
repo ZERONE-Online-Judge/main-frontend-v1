@@ -370,7 +370,7 @@
 .event-info {
   flex: 1;
   display: grid;
-  grid-template-columns: var(--date-width) clamp(165px, 14vw, 250px) 1fr;
+  grid-template-columns: var(--date-width) clamp(240px, 18vw, 320px) minmax(0, 1fr);
   color: var(--dim);
   font-size: var(--copy);
 }
@@ -395,11 +395,13 @@
 .event-info strong {
   font-size: clamp(20px, 1.55vw, 27px);
   letter-spacing: -0.028em;
-}
-.event-info strong {
+  padding-right: 12px;
+  word-break: keep-all;
+  text-wrap: balance;
   color: var(--ink);
 }
 .event-size {
+  white-space: nowrap;
   gap: 12px;
   color: var(--dim);
   font-size: 16px;
@@ -537,6 +539,7 @@
     display: none;
   }
   .event-info strong {
+    padding-right: 0;
     font-size: 19px;
   }
   .event-size {
@@ -550,6 +553,7 @@
   .past-details {
     padding: 0 0 20px;
     font-size: 14px;
+    text-wrap: balance;
   }
   .coffee-prompt {
     gap: 6px 12px;

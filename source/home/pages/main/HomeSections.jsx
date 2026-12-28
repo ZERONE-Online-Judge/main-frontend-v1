@@ -7,7 +7,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { Link, Reveal } from "./ui";
-import { operatingHistory } from "./original/operatingHistory";
+import { operatingHistory } from "../../../legacy/data/operatingHistory";
 import { createCafeQuestion, countDrink } from "./original/receiptData";
 
 const activities = [
@@ -334,12 +334,12 @@ export function Contests() {
                   </span>
                   <span className="event-size">
                     {e.participants}명 참여 <i /> {e.problems}문제 <i />{" "}
-                    {e.hours}시간
+                    {e.duration}
                   </span>
                   <ChevronDown size={20} />
                 </summary>
                 <div className="past-details">
-                  <p lang="en">{e.name}</p>
+                  {e.name && <p lang="en">{e.name}</p>}
                   <p>
                     {e.teams}팀 · 테스트케이스 {e.testCases}개 ·{" "}
                     {e.submissionScope} {e.submissions}건
