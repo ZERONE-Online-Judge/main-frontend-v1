@@ -1,5 +1,7 @@
 export type ServiceNotice = import('@zoj/notice-content').NoticeBody & {
   service_notice_id: string;
+  author_handle?: string | null;
+  pin_order?: number | null;
   title: string;
   summary: string;
   body: string;

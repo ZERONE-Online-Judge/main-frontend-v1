@@ -92,8 +92,8 @@ class ZojPublicNotices extends HTMLElement {
   #render(notices) {
     const latest = notices
       .filter((notice) => typeof notice?.service_notice_id === 'string' && typeof notice.title === 'string')
-      .map((notice) => ({ id: notice.service_notice_id, title: notice.title, emergency: Boolean(notice.emergency), date: notice.published_at }))
-      .sort((a, b) => Number(b.emergency) - Number(a.emergency) || Date.parse(b.date) - Date.parse(a.date))
+      .map((notice) => ({ id: notice.service_notice_id, title: notice.title, emergency: Boolean(notice.emergency), date: notice.published_at, pin: notice.pin_order }))
+      .sort((a, b) => (a.pin ?? Infinity) - (b.pin ?? Infinity) || Number(b.emergency) - Number(a.emergency) || Date.parse(b.date) - Date.parse(a.date))
       .slice(0, 5);
     const signature = JSON.stringify(latest);
     if (signature !== this.#signature) {
@@ -112,7 +112,7 @@ class ZojPublicNotices extends HTMLElement {
     link.href = serviceUrl('home', `notices/${encodeURIComponent(notice.id)}`);
     const badge = document.createElement('span');
     badge.className = notice.emergency ? 'badge emergency' : 'badge';
-    badge.textContent = notice.emergency ? '긴급' : '공지';
+    badge.textContent = notice.pin ? (notice.emergency ? '고정 · 긴급' : '상단 고정') : notice.emergency ? '긴급' : '공지';
     const title = document.createElement('span');
     title.className = 'title';
     title.textContent = notice.title;
@@ -127,7 +127,7 @@ class ZojPublicNotices extends HTMLElement {
     arrow.setAttribute('aria-hidden', 'true');
     arrow.textContent = '→';
     link.part.add('row');
-    badge.part.add(notice.emergency ? 'emergency' : 'badge');
+    badge.part.add(notice.emergency ? 'emergency' : notice.pin ? 'pinned' : 'badge');
     title.part.add('title');
     time.part.add('date');
     arrow.part.add('arrow');

@@ -682,6 +682,11 @@
 .home-notices ::part(badge) {
   display: none;
 }
+.home-notices ::part(pinned) {
+  background: var(--soft);
+  color: var(--accent);
+}
+.home-notices ::part(pinned),
 .home-notices ::part(emergency) {
   grid-area: 1 / 1;
   margin-right: 8px;

@@ -42,6 +42,7 @@ export default function NoticesPage() {
     () =>
       [...(noticesQuery.data ?? [])].sort(
         (a, b) =>
+          (a.pin_order ?? Infinity) - (b.pin_order ?? Infinity) ||
           Number(b.emergency) - Number(a.emergency) ||
           new Date(b.published_at).getTime() -
             new Date(a.published_at).getTime(),
@@ -54,7 +55,7 @@ export default function NoticesPage() {
       (notice) =>
         (!emergencyOnly || notice.emergency) &&
         (!keyword ||
-          `${notice.title}\n${notice.summary}\n${notice.body}`
+          `${notice.title}\n${notice.summary}\n${notice.body}\n@${notice.author_handle ?? 'ZOJ 운영진'}`
             .toLocaleLowerCase('ko-KR')
             .includes(keyword)),
     );
@@ -195,7 +196,7 @@ export default function NoticesPage() {
               type="search"
               value={search}
               onChange={(event) => updateFilter('q', event.target.value)}
-              placeholder="제목이나 내용으로 찾아보세요"
+              placeholder="제목·내용·작성자 검색"
             />
             {search ? (
               <button
@@ -280,7 +281,6 @@ export default function NoticesPage() {
                   : '확인할 수 있는 소식'}{' '}
                 <strong>{filtered.length}개</strong>
               </span>
-              <span>최근 소식 순</span>
             </div>
             {pageNotices.length ? (
               <ul className="notices-list">
@@ -331,9 +331,6 @@ export default function NoticesPage() {
             ) : null}
           </>
         ) : null}
-        <p className="notices-update-note">
-          이 화면이 열려 있는 동안 새로운 공지를 주기적으로 확인합니다.
-        </p>
       </section>
 
       <aside className="experience-container notices-help">
@@ -368,6 +365,7 @@ function NoticeRow({
   return (
     <li
       className={`notices-row ${expanded ? 'is-expanded' : ''} ${notice.emergency ? 'is-emergency' : ''}`}
+      data-pinned={notice.pin_order != null}
     >
       <h3>
         <Link
@@ -392,25 +390,28 @@ function NoticeRow({
             }
           }}
         >
-          <span
-            className={`notices-badge ${notice.emergency ? 'is-emergency' : ''}`}
-          >
-            {notice.emergency ? '긴급 안내' : '공지'}
+          <span className="notices-labels">
+            {notice.pin_order != null && <span className="notices-badge is-pinned">상단 고정</span>}
+            {notice.emergency && <span className="notices-badge is-emergency">긴급 안내</span>}
+            {notice.pin_order == null && !notice.emergency && <span className="notices-badge">공지</span>}
           </span>
           <span className="notices-row-copy">
             <strong>{notice.title}</strong>
             {summary ? <span>{summary}</span> : null}
           </span>
-          <time
-            dateTime={notice.published_at}
-            title={formatDateTime(notice.published_at)}
-          >
-            {new Intl.DateTimeFormat('ko-KR', {
-              year: 'numeric',
-              month: '2-digit',
-              day: '2-digit',
-            }).format(new Date(notice.published_at))}
-          </time>
+          <span className="notices-meta">
+            <span><span className="sr-only">작성자 </span>{notice.author_handle ? '@' + notice.author_handle : 'ZOJ 운영진'}</span>
+            <time
+              dateTime={notice.published_at}
+              title={formatDateTime(notice.published_at)}
+            >
+              {new Intl.DateTimeFormat('ko-KR', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+              }).format(new Date(notice.published_at))}
+            </time>
+          </span>
           <span className="notices-row-chevron" aria-hidden="true">
             <InterfaceIcon name="chevronDown" />
           </span>
