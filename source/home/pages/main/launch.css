@@ -117,7 +117,6 @@
 .halo,
 .orbit,
 .satellite,
-.coord,
 .satStar {
   position: absolute;
 }
@@ -364,14 +363,6 @@
     rotate: 360deg;
   }
 }
-.coord {
-  right: 0;
-  top: 8%;
-  font: 9px/1.52 monospace;
-  text-align: left;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-}
 .launchGo {
   display: flex;
   justify-content: center;
@@ -480,9 +471,6 @@
   }
   .satellite svg {
     width: 12px;
-  }
-  .coord {
-    display: none;
   }
   .satStar.one {
     top: 13%;

@@ -245,7 +245,6 @@ export default function Monogram() {
           </Link>
           <span className="satStar one">✳</span>
           <span className="satStar two">✦</span>
-          <small className="coord">ZOJ</small>
         </div>
         <div className="launchGo">
           <Link className="more" to="#explore">
