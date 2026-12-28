@@ -287,6 +287,8 @@ const labels = {
   "문제 지문 · LaTeX": ["Problem statement · LaTeX", "問題文 · LaTeX", "题面 · LaTeX"],
   "대회 중 참가자 제출": ["Participant submissions during the contest", "コンテスト中の参加者の提出", "比赛期间选手提交"],
   "전체 제출 건수": ["Total submissions", "総提出件数", "提交总数"],
+  "일치하는 질문이 없어요.": ["No matching questions.", "一致する質問がありません。", "没有匹配的问题。"],
+  "전체 질문 보기": ["Show all questions", "すべての質問を表示", "查看全部问题"],
 };
 
 // Short fragments from the editor illustration apply only on the introduction page.
