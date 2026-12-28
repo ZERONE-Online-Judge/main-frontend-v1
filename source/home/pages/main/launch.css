@@ -250,7 +250,11 @@
   outline-offset: 4px;
 }
 #home-app .mono3d:not(.loaded) .home-monogram-dot[data-playing="false"] {
-  background: #7b619e;
+  background: var(--mono-dot, #7b619e);
+}
+:root[data-zoj-theme="dark"] .mono3d {
+  color: #fff;
+  --mono-dot: #fff;
 }
 .mono3d.loaded .home-monogram-dot {
   position: absolute;

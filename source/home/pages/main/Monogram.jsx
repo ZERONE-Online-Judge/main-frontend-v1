@@ -7,8 +7,7 @@ function Model() {
   const ref = useRef(),
     rotate = useRef(),
     dot = useRef(),
-    canvas = useRef(),
-    theme = "a";
+    canvas = useRef();
   useEffect(() => {
     const el = ref.current,
       root = el.parentElement,
@@ -135,7 +134,7 @@ function Model() {
       import("./type3d")
         .then(({ create }) => {
           if (attempt !== generation) return;
-          scene = create(surface, theme);
+          scene = create(surface);
           spinAnimation?.cancel();
           el.classList.add("loaded");
           hero.dataset.motion = "full";
@@ -175,7 +174,7 @@ function Model() {
       preference.removeEventListener?.("change", chooseMotion);
       clearScene();
     };
-  }, [theme]);
+  }, []);
   return (
     <div ref={ref} className="mono3d">
       <button
@@ -201,7 +200,7 @@ function Model() {
           }}
         />
       </div>
-      <canvas ref={canvas} key={theme} aria-hidden="true" />
+      <canvas ref={canvas} aria-hidden="true" />
     </div>
   );
 }

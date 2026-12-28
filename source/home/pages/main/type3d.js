@@ -1,5 +1,5 @@
 import * as T from "three";
-export function create(canvas, theme) {
+export function create(canvas) {
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: true,
@@ -12,8 +12,7 @@ export function create(canvas, theme) {
   cam.position.z = 9;
   const parent = new T.Group();
   scene.add(parent);
-  const night = theme === "c";
-  const ink = night ? "#f4f1ff" : "#272b40";
+  const ink = "#272b40";
   const items = [];
   function glyph(s, x, w, h, col, gradient = false) {
     const g = new T.ExtrudeGeometry(s, {
@@ -33,8 +32,8 @@ export function create(canvas, theme) {
       metalness: 0.035,
     });
     if (gradient) {
-      const a = new T.Color(night ? "#cbeea7" : "#738262"),
-        b = new T.Color(night ? "#b698ff" : "#9b82b4");
+      const a = new T.Color("#738262"),
+        b = new T.Color("#9b82b4");
       const position = g.attributes.position,
         colors = [];
       for (let i = 0; i < position.count; i++) {
@@ -50,7 +49,7 @@ export function create(canvas, theme) {
       front.vertexColors = true;
     }
     const side = new T.MeshStandardMaterial({
-      color: gradient ? "#827596" : night ? "#756298" : "#595975",
+      color: gradient ? "#827596" : "#595975",
       roughness: 0.3,
     });
     const o = new T.Mesh(g, [front, side]);
@@ -96,6 +95,26 @@ export function create(canvas, theme) {
   point.lineTo(0, 1);
   const dot = glyph(point, 2.169, 0.233, 0.233, "#9275b2");
   dot.position.y = -0.713;
+  // Swap materials without rebuilding the geometry or interrupting a spin.
+  const original = items.map((item) => item.material);
+  const white = [
+    new T.MeshStandardMaterial({
+      color: "#ffffff",
+      emissive: "#707070",
+      roughness: 0.53,
+    }),
+    new T.MeshStandardMaterial({ color: "#bdc7df", roughness: 0.3 }),
+  ];
+  const root = canvas.ownerDocument.documentElement;
+  function syncTheme() {
+    const dark = root.dataset.zojTheme === "dark";
+    items.forEach((item, i) => {
+      item.material = dark && item !== disc ? white : original[i];
+    });
+  }
+  const theme = new MutationObserver(syncTheme);
+  theme.observe(root, { attributes: true, attributeFilter: ["data-zoj-theme"] });
+  syncTheme();
   const projected = new T.Vector3();
   scene.add(new T.HemisphereLight("#ffffff", "#c6badb", 1.99));
   const sun = new T.DirectionalLight("#fffaf9", 1.55);
@@ -115,10 +134,10 @@ export function create(canvas, theme) {
   return {
     paint,
     dispose() {
-      items.forEach((o) => {
-        o.geometry.dispose();
-        o.material.forEach((m) => m.dispose());
-      });
+      theme.disconnect();
+      items.forEach((item) => item.geometry.dispose());
+      original.flat().forEach((material) => material.dispose());
+      white.forEach((material) => material.dispose());
       renderer.dispose();
     },
   };
