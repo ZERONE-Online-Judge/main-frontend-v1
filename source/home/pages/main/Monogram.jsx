@@ -217,7 +217,7 @@ export default function Monogram() {
           </h1>
           <p>다양한 문제를 풀고, 직접 만든 문제로 대회도 열어 보세요.</p>
         </div>
-        <div className="universe">
+        <div className="universe" data-nosnippet="">
           <div className="halo" />
           <div className="orbit first">
             <i />
