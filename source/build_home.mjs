@@ -61,7 +61,7 @@ try {
     }
   }
   const { default: { default: html } } = await import(pathToFileURL(server));
-  await writeFile(join(root, 'source', 'index.html'), `    <div id="home-app">${html}</div>\n`);
+  await writeFile(join(root, 'source', 'index.html'), `    <div id="home-app" data-no-i18n="">${html}</div>\n`);
 } finally {
   await rm(scratch, { recursive: true, force: true });
 }

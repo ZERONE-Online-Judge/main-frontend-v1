@@ -6,6 +6,7 @@
   <meta name="description" content="대회, 에디터와 문제집을 둘러보고 공통 공지사항을 확인하세요.">
   <meta name="theme-color" content="#f6f7f2">
   <script src="/assets/zoj-shared/v17/zoj-theme.js?v=9da3b0993f4a"></script>
+  <script type="module" src="/assets/zoj-shared/v19/zoj-language.js?v=470f289a3da4"></script>
   <link rel="stylesheet" href="/assets/zoj-shared/v17/zoj-theme.css?v=08cbff3a5329" />
   <link rel="icon" href="/assets/zoj-logo.png" type="image/png">
   <link rel="stylesheet" href="/assets/zoj-shared/v5/zoj-brand-tokens.css">
@@ -16,7 +17,7 @@
   <link rel="stylesheet" href="/assets/zoj-shared/v9/zoj-contest-reminder.css?v=9f1922a69a97">
   <link rel="stylesheet" href="/assets/zoj-shared/v5/zoj-handle-enrollment.css?v=31c1a75e838a">
   <link rel="stylesheet" href="/assets/spotlight.css">
-  <link rel="stylesheet" href="/assets/zoj-shared/v15/zoj-navigation.css?v=b8ce36fe4514">
+  <link rel="stylesheet" href="/assets/zoj-shared/v15/zoj-navigation.css?v=6545b8a2ef65">
   <script data-source="/assets/zoj-shared/v15/zoj-navigation.js">
 (() => {
 "use strict";
@@ -34,6 +35,10 @@ const products = [
   ['contest', '대회', '/contests'],
   ['editor', '에디터', '/problems'],
 ];
+const catalogViews = [
+  ['단계별로 풀기', '/problems/steps'],
+  ['알고리즘별로 풀기', '/problems/algorithms'],
+];
 // Desktop tabs and the mobile groups are built from the same destinations.
 // The mobile service icons already lead to each product's landing page.
 const sections = {
@@ -41,12 +46,12 @@ const sections = {
   problems: [
     ['문제집 홈', '/'],
     ['문제 목록', '/problems', '문제 풀이'],
-    ['단계별로 풀기', '/problems/steps', '문제 풀이'],
-    ['알고리즘별로 풀기', '/problems/algorithms', '문제 풀이'],
     ['문제셋', '/problems/workbooks', '문제 풀이'],
     ['제출 현황', '/problems/status', '활동'],
+    ['랭킹', '/problems/rankings', '활동'],
     ['그룹', '/problems/groups', '활동'],
     ['커뮤니티', '/problems/community', '활동'],
+    ['코드 입력기', '/problems/editor', '활동'],
     ['문제 제안', '/problems/publish', '활동'],
     ['티어 안내', '/problems/tiers', '이용 안내'],
     ['지원 언어', '/judge-status', '이용 안내'],
@@ -108,14 +113,35 @@ function link([title, href], active = false) {
   return a;
 }
 class SiteNavigation extends HTMLElement {
-  static observedAttributes = ['data-group-count', 'data-invitation-count'];
+  static observedAttributes = [
+    'data-workbook-count',
+    'data-group-count',
+    'data-invitation-count',
+    'data-community-new',
+  ];
   attributeChangedCallback() {
-    this.updateGroupCounts();
+    this.updateBadges();
   }
-  updateGroupCounts() {
+  updateBadges() {
     if (this.getAttribute('product') !== 'problems') return;
+    const community = url('problems', '/problems/community');
+    for (const link of this.querySelectorAll('a[href="' + community + '"]')) {
+      const existing = link.querySelector('.community-new');
+      if (this.getAttribute('data-community-new') !== 'true')
+        existing?.remove();
+      else if (!existing) {
+        const badge = document.createElement('span');
+        badge.className = 'community-new';
+        badge.setAttribute('aria-label', '새 글 있음');
+        badge.textContent = 'NEW';
+        link.append(badge);
+      }
+    }
     const href = url('problems', '/problems/groups');
-    for (const link of this.querySelectorAll('a[href="' + href + '"]')) {
+    const workbooks = url('problems', '/problems/workbooks');
+    for (const link of this.querySelectorAll(
+      'a[href="' + href + '"], a[href="' + workbooks + '"]',
+    )) {
       for (const badge of link.querySelectorAll('.group-nav-count'))
         badge.remove();
       const add = (value, label, invite = false) => {
@@ -127,6 +153,11 @@ class SiteNavigation extends HTMLElement {
         badge.textContent = invite ? '초대 ' + value : value;
         link.append(badge);
       };
+      if (link.getAttribute('href') === workbooks) {
+        const count = this.getAttribute('data-workbook-count');
+        add(count, '공개 및 내 문제셋 ' + count + '개');
+        continue;
+      }
       const count = this.getAttribute('data-group-count');
       const invitations = this.getAttribute('data-invitation-count');
       add(count, '내 그룹 ' + count + '개');
@@ -149,6 +180,7 @@ class SiteNavigation extends HTMLElement {
     <div class="zs-tools"><nav class="zs-support" aria-label="지원"></nav>
       <button type="button" aria-label="검색" aria-haspopup="dialog">${icon('M19 10.5a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M16.4 16.4 L21 21')}</button>
       <zoj-theme-toggle></zoj-theme-toggle>
+      <zoj-language></zoj-language>
       <button type="button" class="zs-toggle" aria-label="메뉴" aria-haspopup="dialog" aria-expanded="false">${icon('M3 6h18M3 12h18M3 18h18')}</button>
     </div>
     <nav class="zs-tabs" aria-label="서비스 메뉴"></nav>
@@ -176,6 +208,9 @@ class SiteNavigation extends HTMLElement {
         const active =
           current === path ||
           (product === 'problems' &&
+            path === '/problems' &&
+            catalogViews.some(([, destination]) => current === destination)) ||
+          (product === 'problems' &&
             path.startsWith('/problems/') &&
             current.startsWith(path + '/')) ||
           (path === '/problems/status' &&
@@ -191,7 +226,7 @@ class SiteNavigation extends HTMLElement {
         (product === 'problems' && /^\/problems\/\d+\/?$/.test(prevPath)) ||
         (product === 'editor' && /^\/problems\/[^/]+/.test(prevPath));
       tabs.replaceChildren(...(compact ? [] : local()));
-      this.updateGroupCounts();
+      this.updateBadges();
       const active = tabs.querySelector('[aria-current]');
       if (active)
         window.requestAnimationFrame(() => {
@@ -250,7 +285,7 @@ class SiteNavigation extends HTMLElement {
         '고객 지원',
         support.map((item) => link(item)),
       );
-      this.updateGroupCounts();
+      this.updateBadges();
     };
     const matches = () => {
       const q = field.value.trim().toLowerCase();
@@ -258,6 +293,10 @@ class SiteNavigation extends HTMLElement {
         ...paths,
         ...support,
         ...homeInfo,
+        ...catalogViews.map(([title, path]) => [
+          '문제집 / 문제 목록 / ' + title,
+          url('problems', path),
+        ]),
         ['계정 관리', url('sso', '/account')],
         ['개인정보처리방침', url('home', '/support/privacy/')],
       ];
@@ -265,7 +304,11 @@ class SiteNavigation extends HTMLElement {
         for (const [title, path] of sections[id])
           items.push([label + ' / ' + title, url(id, path)]);
       const filtered = items
-        .filter(([label]) => label.toLowerCase().includes(q))
+        .filter(
+          ([label]) =>
+            label.toLowerCase().includes(q) ||
+            window.zojTranslate?.(label).toLowerCase().includes(q),
+        )
         .map((item) => link(item));
       if (q)
         filtered.unshift(
@@ -278,7 +321,7 @@ class SiteNavigation extends HTMLElement {
           ]),
         );
       results.replaceChildren(...filtered);
-      this.updateGroupCounts();
+      this.updateBadges();
     };
     const open = (isSearch) => {
       const title = isSearch ? '검색' : '전체 메뉴';
@@ -299,7 +342,7 @@ class SiteNavigation extends HTMLElement {
       mobile.setAttribute('aria-expanded', 'false');
       search.setAttribute('aria-expanded', 'false');
     };
-    const narrow = window.matchMedia?.('(max-width: 865px)');
+    const narrow = window.matchMedia?.('(max-width: 940px)');
     narrow?.addEventListener?.(
       'change',
       () => {
@@ -384,7 +427,7 @@ if (!customElements.get('zoj-site-nav'))
   <script type="module" src="/assets/zoj-shared/v13/zoj-site-footer.js?v=828d4e4499f7"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-handle-enrollment.js?v=e5964192f986"></script>
   <link rel="stylesheet" href="/assets/original-home.css?v=79c218d95abc">
-  <script type="module" src="/assets/original-home.js?v=024c5e340ede"></script>
+  <script type="module" src="/assets/original-home.js?v=8837c038001f"></script>
   <script type="module" src="/assets/zoj-shared/v16/zoj-public-notices.js?v=1251c34ded98"></script>
   <script type="module" src="/assets/zoj-shared/v18/zoj-contact-form.js?v=91de26336087"></script>
   <script type="module" src="/assets/zoj-shared/v9/zoj-contest-reminder.js?v=12a375fc0a7c"></script>
@@ -424,7 +467,7 @@ if (!customElements.get('zoj-site-nav'))
     </header>
 
   <main id="main">
-    <div id="home-app"><section class="launch"><div class="aurora"></div><div class="wrap launchWrap"><div class="launchHead"><span>ZOJ</span><h1>모두를 위한 <span>알고리즘 플랫폼</span></h1><p>다양한 문제를 풀고, 직접 만든 문제로 대회도 열어 보세요.</p></div><div class="universe" data-nosnippet=""><div class="halo"></div><div class="orbit first"><i></i></div><div class="orbit second"><i></i></div><div class="mono3d"><button type="button" class="mono-rotate" aria-label="ZOJ 회전"></button><div class="mono-word"><span aria-hidden="true">Z<i>O</i>J</span><button type="button" class="home-monogram-dot" aria-label="ZOJ 네모 점" aria-haspopup="dialog" data-playing="false"></button></div><canvas aria-hidden="true"></canvas></div><a href="https://editor.zoj.kr/problems" class="satellite code"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml" aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></i><div><small>C++17</small><strong>int main() <!-- -->{ return 0; }</strong></div></a><a href="https://contest.zoj.kr/judge-status" class="satellite result"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></i><div><small>판정 예시</small><strong>Accepted</strong></div></a><span class="satStar one">✳</span><span class="satStar two">✦</span><small class="coord">ZOJ</small></div><div class="launchGo"><a href="#explore" class="more">ZOJ 둘러보기<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a></div></div></section><section id="explore" tabindex="-1" class="wrap home-block home-notices" aria-labelledby="home-notices-title"><div class="reveal "><div class="past-heading"><h2 id="home-notices-title">공지사항</h2><a class="more" href="/notices/">전체 보기 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><zoj-public-notices list-only=""></zoj-public-notices></div></section><section id="coding-test" tabindex="-1" class="home-block cafe" aria-labelledby="cafe-title"><div class="reveal wrap cafe-inner"><div class="cafe-copy"><h2 id="cafe-title">코딩 테스트란?</h2><p>주어진 문제를 코드로 풀어 보는 시험이에요.</p><p>카페에서 하루 동안 팔린 음료를 세어 볼까요?<br/> 영수증 세 장은 금방 세겠지만, 만 장이라면 어떨까요?</p><div class="story-links"><a href="https://problems.zoj.kr/problems">첫 문제 풀어보기 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="https://contest.zoj.kr/judge-status">채점 방법 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="/support/help/">도움말 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div><div class="coffee-example"><div class="coffee-prompt"><h3>오늘 팔린 <strong>카푸치노</strong>는 모두 몇 잔일까요?</h3><button type="button" aria-label="다른 주문 보기" title="다른 주문 보기"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>다른 주문</button></div><div class="coffee-orders"><section aria-label="영수증 1"><h4><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-coffee" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg>주문 <!-- -->1</h4><div data-hit="false"><span>바닐라라떼</span><b>1<!-- -->잔</b></div><div data-hit="false"><span>카푸치노</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>녹차</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>라떼</span><b>2<!-- -->잔</b></div></section><section aria-label="영수증 2"><h4><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-coffee" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg>주문 <!-- -->2</h4><div data-hit="false"><span>라떼</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>바닐라라떼</span><b>1<!-- -->잔</b></div><div data-hit="false"><span>아메리카노</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>녹차</span><b>2<!-- -->잔</b></div><div data-hit="false"><span>카푸치노</span><b>3<!-- -->잔</b></div></section><section aria-label="영수증 3"><h4><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-coffee" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg>주문 <!-- -->3</h4><div data-hit="false"><span>녹차</span><b>2<!-- -->잔</b></div><div data-hit="false"><span>라떼</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>카푸치노</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>바닐라라떼</span><b>2<!-- -->잔</b></div></section></div><form><label><input aria-label="음료 수량" autoComplete="off" placeholder="0" inputMode="numeric" pattern="[0-9]+" maxLength="3" required="" value=""/>잔</label><button class="btn" type="submit">정답 확인</button><button class="coffee-code-toggle" type="button" aria-controls="coffee-solution" aria-expanded="false">코드로 보기 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></form><div role="status" class="coffee-answer"></div><div id="coffee-solution" hidden=""><p>주문을 하나씩 읽다가 이름이 ‘<!-- -->카푸치노<!-- -->’인 음료를 만나면 잔 수를 더해요.</p><pre aria-label="파이썬 풀이"><code>total = 0
+    <div id="home-app" data-no-i18n=""><section class="launch"><div class="aurora"></div><div class="wrap launchWrap"><div class="launchHead"><span>ZOJ</span><h1>모두를 위한 <span>알고리즘 플랫폼</span></h1><p>다양한 문제를 풀고, 직접 만든 문제로 대회도 열어 보세요.</p></div><div class="universe" data-nosnippet=""><div class="halo"></div><div class="orbit first"><i></i></div><div class="orbit second"><i></i></div><div class="mono3d"><button type="button" class="mono-rotate" aria-label="ZOJ 회전"></button><div class="mono-word"><span aria-hidden="true">Z<i>O</i>J</span><button type="button" class="home-monogram-dot" aria-label="ZOJ 네모 점" aria-haspopup="dialog" data-playing="false"></button></div><canvas aria-hidden="true"></canvas></div><a href="https://editor.zoj.kr/problems" class="satellite code"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml" aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></i><div><small>C++17</small><strong>int main() <!-- -->{ return 0; }</strong></div></a><a href="https://contest.zoj.kr/judge-status" class="satellite result"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></i><div><small>판정 예시</small><strong>Accepted</strong></div></a><span class="satStar one">✳</span><span class="satStar two">✦</span><small class="coord">ZOJ</small></div><div class="launchGo"><a href="#explore" class="more">ZOJ 둘러보기<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a></div></div></section><section id="explore" tabindex="-1" class="wrap home-block home-notices" aria-labelledby="home-notices-title"><div class="reveal "><div class="past-heading"><h2 id="home-notices-title">공지사항</h2><a class="more" href="/notices/">전체 보기 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><zoj-public-notices list-only=""></zoj-public-notices></div></section><section id="coding-test" tabindex="-1" class="home-block cafe" aria-labelledby="cafe-title"><div class="reveal wrap cafe-inner"><div class="cafe-copy"><h2 id="cafe-title">코딩 테스트란?</h2><p>주어진 문제를 코드로 풀어 보는 시험이에요.</p><p>카페에서 하루 동안 팔린 음료를 세어 볼까요?<br/> 영수증 세 장은 금방 세겠지만, 만 장이라면 어떨까요?</p><div class="story-links"><a href="https://problems.zoj.kr/problems">첫 문제 풀어보기 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="https://contest.zoj.kr/judge-status">채점 방법 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="/support/help/">도움말 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div><div class="coffee-example"><div class="coffee-prompt"><h3>오늘 팔린 <strong>카푸치노</strong>는 모두 몇 잔일까요?</h3><button type="button" aria-label="다른 주문 보기" title="다른 주문 보기"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>다른 주문</button></div><div class="coffee-orders"><section aria-label="영수증 1"><h4><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-coffee" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg>주문 <!-- -->1</h4><div data-hit="false"><span>바닐라라떼</span><b>1<!-- -->잔</b></div><div data-hit="false"><span>카푸치노</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>녹차</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>라떼</span><b>2<!-- -->잔</b></div></section><section aria-label="영수증 2"><h4><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-coffee" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg>주문 <!-- -->2</h4><div data-hit="false"><span>라떼</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>바닐라라떼</span><b>1<!-- -->잔</b></div><div data-hit="false"><span>아메리카노</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>녹차</span><b>2<!-- -->잔</b></div><div data-hit="false"><span>카푸치노</span><b>3<!-- -->잔</b></div></section><section aria-label="영수증 3"><h4><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-coffee" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg>주문 <!-- -->3</h4><div data-hit="false"><span>녹차</span><b>2<!-- -->잔</b></div><div data-hit="false"><span>라떼</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>카푸치노</span><b>3<!-- -->잔</b></div><div data-hit="false"><span>바닐라라떼</span><b>2<!-- -->잔</b></div></section></div><form><label><input aria-label="음료 수량" autoComplete="off" placeholder="0" inputMode="numeric" pattern="[0-9]+" maxLength="3" required="" value=""/>잔</label><button class="btn" type="submit">정답 확인</button><button class="coffee-code-toggle" type="button" aria-controls="coffee-solution" aria-expanded="false">코드로 보기 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></form><div role="status" class="coffee-answer"></div><div id="coffee-solution" hidden=""><p>주문을 하나씩 읽다가 이름이 ‘<!-- -->카푸치노<!-- -->’인 음료를 만나면 잔 수를 더해요.</p><pre aria-label="파이썬 풀이"><code>total = 0
 <b>for</b> order <b>in</b> receipts:
     <b>for</b> name, cups <b>in</b> order:
         <b>if</b> name == <em>&quot;카푸치노&quot;</em>:
