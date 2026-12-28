@@ -54,7 +54,7 @@ export default function ProblemLibrary() {
   const counts = useCounts("/api/main/v1/problems/overview");
 
   return (
-    <section className="home-block practice-band" aria-labelledby="practice-title">
+    <section id="explore-problems" tabIndex={-1} className="home-block practice-band" aria-labelledby="practice-title">
       <Reveal cls="wrap practice-inner">
         <div className="practice-copy">
           <h2 id="practice-title">ZOJ 문제집</h2>
@@ -68,7 +68,7 @@ export default function ProblemLibrary() {
             </Link>
           </div>
         </div>
-        <div className="practice-book">
+        <div className="practice-visual">
           <OpenBook />
           <BookPage to="problems" label="공개 문제" count={counts?.problem_count} />
           <BookPage to="workbooks" label="공개 문제셋" count={counts?.workbook_count} />
@@ -81,7 +81,7 @@ export default function ProblemLibrary() {
 function TrophyStand({ counts }) {
   const count = n => Number.isSafeInteger(n) && n >= 0 ? <>{n.toLocaleString("ko-KR")}<small>개</small></> : "–";
   return (
-    <div className="practice-book contest-stand">
+    <div className="practice-visual contest-stand">
       <svg viewBox="0 0 560 294" fill="none" aria-hidden="true">
         <g strokeLinecap="round" strokeLinejoin="round">
           <path d="M237 43H208Q204 88 253 91M323 43H352Q356 88 307 91" stroke="#eaa43a" strokeWidth="10" />
@@ -109,7 +109,7 @@ function TrophyStand({ counts }) {
 export function ContestBand() {
   const counts = useCounts("/api/main/v1/contests/counts");
   return (
-    <section className="home-block contest-band" aria-labelledby="contest-band-title">
+    <section id="explore-contests" tabIndex={-1} className="home-block contest-band" aria-labelledby="contest-band-title">
       <Reveal cls="wrap practice-inner">
         <div className="practice-copy">
           <h2 id="contest-band-title">ZOJ 대회</h2>
@@ -121,6 +121,67 @@ export function ContestBand() {
           </div>
         </div>
         <TrophyStand counts={counts?.data} />
+      </Reveal>
+    </section>
+  );
+}
+
+function EditorWindow() {
+  return (
+    <div className="practice-visual">
+      <svg viewBox="0 0 560 294" fill="none" aria-hidden="true">
+        <g strokeLinecap="round" strokeLinejoin="round">
+          <path d="M33 118L38 133L53 138L38 143L33 158L28 143L13 138L28 133ZM491 14L495 27L508 31L495 35L491 48L487 35L474 31L487 27Z" fill="var(--ribbon)" />
+          <path d="M29 60L42 73M77 10L82 21M517 210L536 218M501 239L511 252" stroke="var(--cover)" strokeWidth="7" />
+          <rect x="66" y="33" width="392" height="232" rx="20" fill="var(--cover)" />
+          <rect x="70" y="28" width="384" height="228" rx="17" fill="var(--card)" stroke="var(--rule)" strokeWidth="2" />
+          <path d="M69 70V45Q69 27 87 27H437Q455 27 455 45V70Z" fill="var(--cover)" />
+          <circle cx="94" cy="49" r="6" fill="#ff9285" />
+          <circle cx="114" cy="49" r="6" fill="#ffcf66" />
+          <circle cx="134" cy="49" r="6" fill="#62e0bd" />
+          <path d="M275 70V255" stroke="var(--rule)" strokeWidth="2" />
+          <g strokeWidth="9">
+            <path d="M114 98L98 112L114 126M163 98L179 112L163 126M145 93L132 131" stroke="var(--cover)" />
+            <path d="M102 161H138M122 213H195" stroke="var(--sky)" />
+            <path d="M156 161H234M184 187H216" stroke="var(--rule)" />
+            <path d="M122 187H166" stroke="var(--ribbon)" />
+          </g>
+          {[112, 159, 206].map(y => (
+            <g key={y} transform={"translate(316 " + y + ")"}>
+              <circle r="15" fill="var(--ribbon)" />
+              <path d="M-7 0L-2 5L7 -5" stroke="var(--card)" strokeWidth="4.5" />
+              <path d="M31 0H97" stroke="var(--rule)" strokeWidth="9" />
+            </g>
+          ))}
+          <g transform="translate(354 277) rotate(-48)">
+            <path d="M0 0L43 -23H207V23H43Z" fill="#ffdda1" />
+            <path d="M0 0L17 -9V9Z" fill="var(--cover)" />
+            <path d="M43 -23H203V23H43Z" fill="#ffca5a" />
+            <path d="M43 6H203V23H43Z" fill="#eca13a" />
+            <path d="M43 -23H203V-12H43Z" fill="#ffe08b" />
+            <path d="M202 -23H221Q234 -23 234 -10V10Q234 23 221 23H202Z" fill="#f28a82" />
+            <path d="M194 -23H209V23H194Z" fill="var(--cover)" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+export function EditorBand() {
+  return (
+    <section id="explore-editor" tabIndex={-1} className="home-block editor-band" aria-labelledby="editor-band-title">
+      <Reveal cls="wrap practice-inner">
+        <div className="practice-copy">
+          <h2 id="editor-band-title">ZOJ 에디터</h2>
+          <p>지문과 테스트케이스를 만들고, 여러 풀이로 문제를 검증해 보세요.</p>
+          <p>완성한 문제는 대회에 출제하거나 문제집에 공개를 요청할 수 있어요.</p>
+          <div className="practice-actions">
+            <Link to="editor" className="btn">에디터 열기 <ArrowRight size={17} /></Link>
+            <Link to="editor/guide" className="more">문제 제작 가이드 <ArrowUpRight size={17} /></Link>
+          </div>
+        </div>
+        <EditorWindow />
       </Reveal>
     </section>
   );

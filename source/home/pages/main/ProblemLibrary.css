@@ -1,7 +1,13 @@
-.practice-band {
-  background: linear-gradient(112deg, var(--tint) 4%, var(--soft) 76%, var(--zt-good-soft, #e5f7f2));
+.practice-band, .contest-band, .editor-band {
   padding-block: calc(var(--pad) * .78);
 }
+.practice-band {
+  background: linear-gradient(112deg, var(--tint) 4%, var(--soft) 76%, var(--zt-good-soft, #e5f7f2));
+}
+.editor-band {
+  background: linear-gradient(112deg, var(--soft), var(--tint) 62%, var(--zt-info-soft, #e1f1ff));
+}
+.editor-band .practice-copy p { text-wrap: balance; }
 .practice-inner {
   display: grid;
   grid-template-columns: 1.18fr 1fr;
@@ -44,7 +50,7 @@
 #home-app .practice-actions .more:hover {
   color: var(--hover);
 }
-.practice-book {
+.practice-visual {
   --cover: var(--zt-primary, #6254c3);
   --leaves: var(--zt-inset, #e0dcfa);
   --rule: var(--zt-edge, #d6d3ed);
@@ -56,7 +62,7 @@
   aspect-ratio: 560 / 294;
   container-type: inline-size;
 }
-.practice-book > svg {
+.practice-visual > svg {
   display: block;
   width: 100%;
   filter: drop-shadow(0 12px 13px #2820611a);
@@ -105,8 +111,8 @@ a.practice-page:hover span, a.practice-page:focus-visible span {
 }
 @media (max-width: 840px) {
   .practice-inner { grid-template-columns: 100%; gap: 24px; }
-  .practice-band { padding-block: var(--pad); }
-  .practice-book { max-width: 480px; }
+  .practice-band, .contest-band, .editor-band { padding-block: var(--pad); }
+  .practice-visual { max-width: 480px; }
   .practice-actions { font-size: 14px; margin-top: 20px; gap: 10px 18px; }
   #home-app .practice-actions .btn { padding: 0 14px; min-height: 42px; gap: 6px; }
   #home-app .practice-actions .more { gap: 4px; }
@@ -114,7 +120,6 @@ a.practice-page:hover span, a.practice-page:focus-visible span {
 
 .contest-band {
   background: linear-gradient(112deg, var(--soft), var(--tint) 68%, var(--zt-warn-soft, #fff3db));
-  padding-block: calc(var(--pad) * .78);
 }
 #home-app .contest-stand .practice-page {
   inset: 57% 63% 12% 3%;
@@ -123,6 +128,3 @@ a.practice-page:hover span, a.practice-page:focus-visible span {
 #home-app .contest-stand .practice-page:last-child { inset-inline: 63% 3%; }
 .contest-stand .practice-page strong { font-size: clamp(17px, 7cqw, 40px); }
 .contest-stand .practice-page span { font-size: clamp(11px, 3cqw, 18px); }
-@media (max-width: 840px) {
-  .contest-band { padding-block: var(--pad); }
-}
