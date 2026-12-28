@@ -1,5 +1,5 @@
 import InterfaceIcon from '@/components/common/InterfaceIcon';
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import PublicHero from '@/components/common/PublicHero';
 import {
   ExperienceArrow,
@@ -9,8 +9,17 @@ import {
 import MarkdownPreview from '@/shared/ui/MarkdownPreview';
 import './EditorAboutPage.css';
 
-const statement =
-  '정수 $N$개로 이루어진 수열 $A$와 기준값 $X$가 주어진다.\n\n수열의 원소 중 $X$보다 작거나 같은 원소의 개수를 구하자.';
+const examples = {
+  ko: ['한국어', '정수 $N$개로 이루어진 수열 $A$와 기준값 $X$가 주어진다.\n\n수열의 원소 중 $X$보다 작거나 같은 원소의 개수를 구하자.'],
+  en: ['English', 'You are given a sequence $A$ of $N$ integers and a threshold $X$.\n\nCount the elements of $A$ that are less than or equal to $X$.'],
+  ja: ['日本語', '$N$ 個の整数からなる数列 $A$ と基準値 $X$ が与えられます。\n\n数列 $A$ の要素のうち、$X$ 以下のものの個数を求めてください。'],
+  'zh-CN': ['简体中文', '给定一个由 $N$ 个整数组成的数列 $A$ 和一个阈值 $X$。\n\n求数列 $A$ 中小于或等于 $X$ 的元素个数。'],
+};
+
+function subscribe(refresh: () => void) {
+  window.addEventListener('zoj:languagechange', refresh);
+  return () => window.removeEventListener('zoj:languagechange', refresh);
+}
 
 function WindowTitle({ title }: { title: string }) {
   return (
@@ -27,6 +36,12 @@ function WindowTitle({ title }: { title: string }) {
 }
 
 function StatementPreview() {
+  const language = useSyncExternalStore(
+    subscribe,
+    () => document.documentElement.lang,
+    () => 'ko',
+  );
+  const [name, statement] = examples[language as keyof typeof examples] ?? examples.ko;
   return (
     <div className="editor-about-window">
       <WindowTitle title="ZOJ Editor / 기준 이하의 수" />
@@ -46,7 +61,7 @@ function StatementPreview() {
         <div className="editor-about-statement">
           <div className="editor-about-panel-title">
             <strong>지문</strong>
-            <span>한국어</span>
+            <span translate="no">{name}</span>
           </div>
           <div className="editor-about-source">
             <small>문제 지문 · LaTeX</small>
