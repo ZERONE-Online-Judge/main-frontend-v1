@@ -97,19 +97,18 @@ export function create(canvas) {
   dot.position.y = -0.713;
   // Swap materials without rebuilding the geometry or interrupting a spin.
   const original = items.map((item) => item.material);
-  const white = [
+  const darkMaterials = [
     new T.MeshStandardMaterial({
-      color: "#ffffff",
-      emissive: "#707070",
+      color: "#bbc8df",
       roughness: 0.53,
     }),
-    new T.MeshStandardMaterial({ color: "#bdc7df", roughness: 0.3 }),
+    new T.MeshStandardMaterial({ color: "#8490ad", roughness: 0.3 }),
   ];
   const root = canvas.ownerDocument.documentElement;
   function syncTheme() {
     const dark = root.dataset.zojTheme === "dark";
     items.forEach((item, i) => {
-      item.material = dark && item !== disc ? white : original[i];
+      item.material = dark && item !== disc ? darkMaterials : original[i];
     });
   }
   const theme = new MutationObserver(syncTheme);
@@ -137,7 +136,7 @@ export function create(canvas) {
       theme.disconnect();
       items.forEach((item) => item.geometry.dispose());
       original.flat().forEach((material) => material.dispose());
-      white.forEach((material) => material.dispose());
+      darkMaterials.forEach((material) => material.dispose());
       renderer.dispose();
     },
   };

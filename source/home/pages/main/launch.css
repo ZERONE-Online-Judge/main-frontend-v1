@@ -253,8 +253,8 @@
   background: var(--mono-dot, #7b619e);
 }
 :root[data-zoj-theme="dark"] .mono3d {
-  color: #fff;
-  --mono-dot: #fff;
+  --mono-dot: var(--zt-muted, #b3bfd9);
+  color: var(--mono-dot);
 }
 .mono3d.loaded .home-monogram-dot {
   position: absolute;
