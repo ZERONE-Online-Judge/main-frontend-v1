@@ -210,7 +210,6 @@ export default function Monogram() {
       <div className="aurora" />
       <div className="wrap launchWrap">
         <div className="launchHead">
-          <span>ZOJ</span>
           <h1>
             모두를 위한 <span>알고리즘 플랫폼</span>
           </h1>

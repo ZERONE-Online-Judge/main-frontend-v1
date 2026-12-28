@@ -83,18 +83,12 @@
   pointer-events: none;
   animation: enter 0.62s ease-out;
 }
-.launchHead > span {
-  font-size: 12px;
-  font-weight: 460;
-  color: var(--muted);
-  letter-spacing: 0.015em;
-}
 .launchHead h1 {
   font-size: clamp(38px, 4.35vw, 62px);
   font-weight: 730;
   line-height: 1.3;
   letter-spacing: -0.06em;
-  margin: 14px 0 18px;
+  margin: 0 0 18px;
 }
 .launchHead p {
   text-wrap: balance;
@@ -407,16 +401,12 @@
   .theme-b .launchHead h1 {
     font-size: clamp(28px, 6.8vw, 37px);
     line-height: 1.24;
-    margin: 16px auto 15px;
+    margin: 0 auto 15px;
     letter-spacing: -0.05em;
   }
   .launchHead h1 span,
   .theme-b .launchHead h1 span {
     display: block;
-  }
-  .launchHead > span {
-    font-size: 11px;
-    letter-spacing: 0.05em;
   }
   .launchHead p {
     font-size: 13px;
