@@ -501,6 +501,9 @@
   background: transparent;
   color: inherit;
 }
+.home-notices h2 a:is(:hover, :focus-visible) {
+  color: var(--hover);
+}
 .home-notices ::part(inner) {
   width: 100%;
   padding: 0;

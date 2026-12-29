@@ -19,7 +19,9 @@ export default function MainPage() {
       >
         <Reveal>
           <div className="past-heading">
-            <h2 id="home-notices-title">공지사항</h2>
+            <h2 id="home-notices-title">
+              <a href="/notices/">공지사항</a>
+            </h2>
             <a className="more" href="/notices/">
               전체 보기 <ArrowRight size={17} />
             </a>

@@ -1,5 +1,16 @@
 // The locale columns are English, Japanese and Simplified Chinese.
 const labels = {
+  "다른 공지사항": ["Other notices", "他のお知らせ", "其他公告"],
+  "이전 글": ["Previous", "前の記事", "上一篇"],
+  "다음 글": ["Next", "次の記事", "下一篇"],
+  "요청한 공지가 없습니다.": ["This notice is unavailable.", "お知らせが見つかりません。", "未找到该公告。"],
+  "전체 공지 보기": ["See all notices", "すべてのお知らせを見る", "查看全部公告"],
+  "조건에 맞는 공지가 없습니다.": ["No matching notices.", "条件に合うお知らせはありません。", "没有符合条件的公告。"],
+  "공지사항을 불러오는 중입니다.": ["Loading notices…", "お知らせを読み込んでいます…", "正在加载公告…"],
+  "지금 보이는 내용은 마지막으로 가져온 공지입니다.": ["Showing the last available notices.", "前回取得したお知らせを表示しています。", "正在显示上次加载的公告。"],
+  "별도로 등록된 본문이 없습니다.": ["This notice has no additional text.", "本文はありません。", "此公告没有正文。"],
+  "복사 실패": ["Copy failed", "コピーできませんでした", "复制失败"],
+  "대회별 공지와 문제 관련 질문은 해당 대회 게시판에서 확인하세요.": ["For contest notices and problem questions, visit the contest board.", "大会のお知らせや問題に関する質問は、各大会の掲示板をご覧ください。", "请在相应比赛的讨论区查看比赛公告和题目相关问题。"],
   "ZOJ의 개인정보 처리 기준을 안내합니다. 아래에서 수집 항목과 이용 목적, 보관 기준을 확인할 수 있습니다.": ["This policy describes how ZOJ handles personal information, including what we collect, why we use it and how long we keep it.", "ZOJ における個人情報の取り扱いについて、収集項目、利用目的、保管基準を以下に示します。", "本政策介绍 ZOJ 处理个人信息的规则，包括收集的项目、使用目的和保存标准。"],
   "개인정보": ["Personal information", "個人情報", "个人信息"],
   "개인정보 처리 기준": ["How we handle personal information", "個人情報の取り扱い基準", "个人信息处理标准"],

@@ -25,13 +25,13 @@ def public_asset_url(source, filename):
 def render_public(source, layout):
     rendered = json.loads((source / "legacy/prerendered.json").read_text(encoding="utf-8"))
     pages = {}
-    for path, (title, description) in PAGES.items():
-        pages[path.lstrip("/") + "index.html"] = layout(
+    for path, (title, description) in {**PAGES, "/notices/detail.html": PAGES["/notices/"]}.items():
+        filename = path.lstrip("/") + ("index.html" if path.endswith("/") else "")
+        pages[filename] = layout(
             title=title,
             description=description,
             head=f'<script type="module" src="{public_asset_url(source, "legacy-public.js")}"></script>',
             body=f'    <div id="legacy-public">{rendered[path]}</div>',
             legacy=True,
         )
-    pages["notices/detail.html"] = pages["notices/index.html"]
     return pages

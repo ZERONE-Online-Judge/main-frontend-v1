@@ -4,5 +4,11 @@ import PublicPages from './PublicPages';
 
 const root = document.getElementById('legacy-public');
 if (root) {
-  createRoot(root).render(<BrowserRouter><PublicPages /></BrowserRouter>);
+  // Notice search is controlled by the URL. Keep each keystroke and filter change synchronous.
+  const isNotices = /^\/notices(?:\/|$)/.test(window.location.pathname);
+  createRoot(root).render(
+    <BrowserRouter useTransitions={isNotices ? false : undefined}>
+      <PublicPages />
+    </BrowserRouter>,
+  );
 }

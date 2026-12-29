@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#f6f7f2">
   <script src="/assets/zoj-shared/v17/zoj-theme.js?v=9da3b0993f4a"></script>
   <script type="module" src="/assets/zoj-shared/v19/zoj-language.js?v=3f3e33a46212"></script>
-  <script type="module" src="/assets/page-locale.js?v=6dfa686392fb"></script>
+  <script type="module" src="/assets/page-locale.js?v=4d642919fccf"></script>
   <link rel="stylesheet" href="/assets/zoj-shared/v17/zoj-theme.css?v=08cbff3a5329" />
   <link rel="icon" href="/assets/zoj-logo.png" type="image/png">
   <link rel="stylesheet" href="/assets/zoj-shared/v5/zoj-brand-tokens.css">
   <link rel="stylesheet" href="/assets/contest-design-tokens.css">
   <link rel="stylesheet" href="/assets/legacy-base.css?v=070ccd7df42f">
-  <link rel="stylesheet" href="/assets/legacy-public.css?v=53971e3c6e16">
+  <link rel="stylesheet" href="/assets/legacy-public.css?v=b6c7630f5174">
   <link rel="stylesheet" href="/assets/zoj-shared/v6/zoj-site-header.css?v=2c7ebcb97c99">
   <link rel="stylesheet" href="/assets/zoj-shared/v7/zoj-admin-shortcut.css?v=d64e860c6547">
   <link rel="stylesheet" href="/assets/zoj-shared/v9/zoj-contest-reminder.css?v=9f1922a69a97">
@@ -447,7 +447,7 @@ if (!customElements.get('zoj-site-nav'))
   <script type="module" src="/assets/spotlight.js"></script>
   <script type="module" src="/assets/zoj-shared/v13/zoj-site-footer.js?v=7ff4b4f47384"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-handle-enrollment.js?v=e5964192f986"></script>
-  <script type="module" src="/assets/legacy-public.js?v=b28a88683cae"></script>
+  <script type="module" src="/assets/legacy-public.js?v=d90ddc38ae68"></script>
   <script type="module" src="/assets/zoj-shared/v18/zoj-contact-form.js?v=91de26336087"></script>
   <script type="module" src="/assets/zoj-shared/v9/zoj-contest-reminder.js?v=12a375fc0a7c"></script>
   <title>ZOJ Home | 공지사항</title>
@@ -486,7 +486,7 @@ if (!customElements.get('zoj-site-nav'))
     </header>
 
   <main id="main">
-    <div id="legacy-public"><div class="public-experience notices-experience"><header class="experience-container notices-page-heading"><h1>공지사항</h1><p>서비스 업데이트, 점검과 긴급 안내를 확인합니다.</p></header><section class="experience-container notices-content" id="notice-list"><h2 id="notice-list-heading" class="sr-only" tabindex="-1">공지 목록</h2><div class="notices-toolbar"><div class="notices-filters" role="group" aria-label="공지 유형"><button aria-pressed="true" type="button">전체 <span>—</span></button><button aria-pressed="false" type="button">긴급 안내 <span>—</span></button></div><div class="notices-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><label class="sr-only" for="notice-search">공지 검색</label><input id="notice-search" type="search" placeholder="제목·내용·작성자 검색" value=""/></div></div><div class="notices-loading" role="status"><span>공지사항을 불러오는 중입니다.</span><div aria-hidden="true"><div><i></i><span></span><b></b></div><div><i></i><span></span><b></b></div><div><i></i><span></span><b></b></div></div></div></section><aside class="experience-container notices-help"><p>대회별 공지와 문제 관련 질문은 해당 대회 게시판에서 확인하세요.</p><a href="https://contest.zoj.kr/contests">대회 목록 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a><a href="/support/help" data-discover="true">도움말 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></aside></div></div>
+    <div id="legacy-public"><div class="notice-board notice-reader"><nav class="notice-actions" aria-label="공지사항"><a href="/notices/" data-discover="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;flex-shrink:0;vertical-align:-0.125em"><path d="M21 12H3m6-6-6 6 6 6"></path></svg> 공지사항 목록</a></nav><div class="notices-message" role="status">공지사항을 불러오는 중입니다.</div></div></div>
   </main>
 
   <zoj-handle-enrollment client="home" sso-origin="https://sso.zoj.kr" session-url="/api/main/v1/session"></zoj-handle-enrollment>

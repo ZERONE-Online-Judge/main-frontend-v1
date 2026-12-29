@@ -1,38 +1,43 @@
 import { NoticeContent } from '@zoj/notice-content';
 import '@zoj/notice-content/styles.css';
-import InterfaceIcon from '@/components/common/InterfaceIcon';
 import { useQuery } from '@tanstack/react-query';
-import { Fragment, useEffect, useMemo } from 'react';
-import {
-  Link,
-  useLocation,
-  useNavigate,
-  useParams,
-  useSearchParams,
-} from 'react-router-dom';
-import { ExperienceArrow } from '@/components/common/PublicExperience';
+import InterfaceIcon from '@/components/common/InterfaceIcon';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import type { ServiceNotice } from '@/domains/serviceCommunication/types';
 import { getPublicServiceNotices } from '@/domains/serviceCommunication/api';
 import useDocumentVisibility from '@/shared/hooks/useDocumentVisibility';
-import { formatDateTime } from '@/shared/lib/dateTime';
-import './PublicExperience.css';
 import './NoticesPage.css';
 
 const NOTICE_PAGE_SIZE = 20;
 
+function noticePath(id: string) {
+  return '/notices/' + encodeURIComponent(id);
+}
+
+function summaryOf(notice: ServiceNotice) {
+  const summary = notice.summary?.trim();
+  return summary === notice.title.trim() ? '' : summary;
+}
+
 export default function NoticesPage() {
   const [params] = useSearchParams();
-  const { noticeId } = useParams<{ noticeId: string }>();
+  const { noticeId } = useParams();
   const navigate = useNavigate();
-  const { state } = useLocation();
-  const preserveNoticeScroll = state?.preserveNoticeScroll === true;
   const visible = useDocumentVisibility();
-  const requestedId = (noticeId === 'detail.html' ? params.get('id') : noticeId)
-    ?? params.get('noticeId') ?? '';
+  const requestedId =
+    (noticeId === 'detail.html'
+      ? params.get('id')
+      : noticeId === 'index.html'
+        ? null
+        : noticeId) ??
+    params.get('noticeId') ??
+    '';
+  const detail = Boolean(requestedId) || noticeId === 'detail.html';
   const search = params.get('q') ?? '';
   const emergencyOnly = params.get('filter') === 'emergency';
   const requestedPage = Number(params.get('page'));
-  const noticesQuery = useQuery({
+  const notices = useQuery({
     queryKey: ['public-service-notices'],
     queryFn: getPublicServiceNotices,
     refetchInterval: visible ? 15_000 : false,
@@ -40,14 +45,13 @@ export default function NoticesPage() {
   });
   const ordered = useMemo(
     () =>
-      [...(noticesQuery.data ?? [])].sort(
+      [...(notices.data ?? [])].sort(
         (a, b) =>
           (a.pin_order ?? Infinity) - (b.pin_order ?? Infinity) ||
           Number(b.emergency) - Number(a.emergency) ||
-          new Date(b.published_at).getTime() -
-            new Date(a.published_at).getTime(),
+          Date.parse(b.published_at) - Date.parse(a.published_at),
       ),
-    [noticesQuery.data],
+    [notices.data],
   );
   const filtered = useMemo(() => {
     const keyword = search.trim().toLocaleLowerCase('ko-KR');
@@ -60,9 +64,9 @@ export default function NoticesPage() {
             .includes(keyword)),
     );
   }, [ordered, search, emergencyOnly]);
-  const selectedIndex = filtered.findIndex(
-    (notice) => notice.service_notice_id === requestedId,
-  );
+  // A shared article remains readable even if its original filters no longer match.
+  const selected = ordered.find((notice) => notice.service_notice_id === requestedId);
+  const selectedIndex = selected ? filtered.indexOf(selected) : -1;
   const totalPages = Math.max(1, Math.ceil(filtered.length / NOTICE_PAGE_SIZE));
   const currentPage =
     selectedIndex >= 0
@@ -71,389 +75,339 @@ export default function NoticesPage() {
           totalPages,
           Math.max(1, Number.isSafeInteger(requestedPage) ? requestedPage : 1),
         );
-  const pageNotices = filtered.slice(
-    (currentPage - 1) * NOTICE_PAGE_SIZE,
-    currentPage * NOTICE_PAGE_SIZE,
+  const offset = (currentPage - 1) * NOTICE_PAGE_SIZE;
+  const pageNotices = filtered.slice(offset, offset + NOTICE_PAGE_SIZE);
+  const lastRead = useRef('');
+  const [locale, setLocale] = useState(() =>
+    typeof document === 'undefined' ? 'ko' : document.documentElement.lang,
   );
-  const selectedId = selectedIndex >= 0 ? requestedId : '';
-  const missingRequested =
-    !!requestedId &&
-    !!noticesQuery.data &&
-    !ordered.some((notice) => notice.service_notice_id === requestedId);
-  const hiddenRequested =
-    !!requestedId &&
-    !!noticesQuery.data &&
-    !missingRequested &&
-    selectedIndex < 0;
-  const emergencyCount = ordered.filter((notice) => notice.emergency).length;
+  useEffect(() => {
+    const change = () => setLocale(document.documentElement.lang);
+    window.addEventListener('zoj:languagechange', change);
+    return () => window.removeEventListener('zoj:languagechange', change);
+  }, []);
+  const date = useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale, {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        timeZone: 'Asia/Seoul',
+        ...(detail ? { hour: '2-digit', minute: '2-digit' } : {}),
+      }),
+    [locale, detail],
+  );
+
+  const selectedTitle = selected?.title;
+  useEffect(() => {
+    if (!selectedTitle) return;
+    const title = document.title;
+    document.title = selectedTitle + ' · ZOJ';
+    return () => {
+      document.title = title;
+    };
+  }, [selectedTitle]);
 
   useEffect(() => {
-    if (!selectedId || preserveNoticeScroll) return;
-    const frame = requestAnimationFrame(() => {
-      const button = document.getElementById(`notice-toggle-${selectedId}`);
-      button?.scrollIntoView({ block: 'start' });
-      button?.focus({ preventScroll: true });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [selectedId, preserveNoticeScroll]);
+    if (detail) {
+      lastRead.current = requestedId;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      document.getElementById('notice-heading')?.focus({ preventScroll: true });
+    } else if (lastRead.current) {
+      const row = document.getElementById('notice-' + lastRead.current);
+      lastRead.current = '';
+      if (row) {
+        row.focus({ preventScroll: true });
+        row.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      } else window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [detail, requestedId, notices.isPending]);
 
-  function updateFilter(key: 'q' | 'filter', value: string) {
+  function locationFor(id?: string, page = currentPage) {
     const next = new URLSearchParams(params);
+    next.delete('noticeId');
+    next.delete('id');
+    if (page > 1) next.set('page', String(page));
+    else next.delete('page');
+    return { pathname: id ? noticePath(id) : '/notices/', search: next.toString() };
+  }
+  function updateFilter(key: 'q' | 'filter', value: string) {
+    const next = new URLSearchParams(locationFor(undefined, 1).search);
     if (value) next.set(key, value);
     else next.delete(key);
-    next.delete('noticeId');
-    next.delete('page');
     navigate(
-      { pathname: '/notices', search: next.toString() },
+      { pathname: '/notices/', search: next.toString() },
       { replace: key === 'q', preventScrollReset: true },
     );
   }
-  function noticeLocation(id?: string) {
-    const next = new URLSearchParams(params);
-    next.delete('noticeId');
-    if (currentPage > 1) next.set('page', String(currentPage));
-    else next.delete('page');
-    return {
-      pathname: id ? `/notices/${encodeURIComponent(id)}` : '/notices',
-      search: next.toString(),
-    };
-  }
-  function collapseNotice() {
-    navigate(noticeLocation(), { preventScrollReset: true });
-  }
-  function changePage(page: number) {
-    const next = new URLSearchParams(params);
-    next.delete('noticeId');
-    if (page > 1) next.set('page', String(page));
-    else next.delete('page');
-    navigate(
-      { pathname: '/notices', search: next.toString() },
-      { preventScrollReset: true },
-    );
-    document
-      .getElementById('notice-list-heading')
-      ?.focus({ preventScroll: true });
-    document.getElementById('notice-list')?.scrollIntoView({ block: 'start' });
-  }
-  function resetFilters() {
-    navigate(
-      requestedId && !missingRequested
-        ? `/notices/${encodeURIComponent(requestedId)}`
-        : '/notices',
-      { preventScrollReset: true },
+
+  const feedback = notices.isError ? (
+    <div className="notices-message" role="alert">
+      <strong>공지사항을 불러오지 못했습니다.</strong>
+      {notices.data && <p>지금 보이는 내용은 마지막으로 가져온 공지입니다.</p>}
+      <button
+        disabled={notices.isFetching}
+        onClick={() => void notices.refetch()}
+        type="button"
+      >
+        <InterfaceIcon name="refresh" size={15} /> 다시 시도
+      </button>
+    </div>
+  ) : notices.isPending ? (
+    <div className="notices-message" role="status">
+      공지사항을 불러오는 중입니다.
+    </div>
+  ) : null;
+
+  if (detail) {
+    const back = locationFor();
+    return (
+      <div className="notice-board notice-reader">
+        <nav className="notice-actions" aria-label="공지사항">
+          <Link to={back}>
+            <InterfaceIcon name="arrowLeft" size={17} /> 공지사항 목록
+          </Link>
+          {selected && <CopyNoticeLink key={requestedId} id={requestedId} />}
+        </nav>
+        {feedback}
+        {selected ? (
+          <>
+            <article className="notice-article" aria-labelledby="notice-heading">
+              <header>
+                <NoticeLabels notice={selected} />
+                <h1 id="notice-heading" tabIndex={-1} data-user-content>
+                  {selected.title}
+                </h1>
+                <NoticeMeta notice={selected} date={date} />
+              </header>
+              {summaryOf(selected) && (
+                <p className="notice-summary" data-user-content>
+                  {summaryOf(selected)}
+                </p>
+              )}
+              {selected.body || selected.attachments?.length ? (
+                <div data-user-content>
+                  <NoticeContent notice={selected} />
+                </div>
+              ) : (
+                !summaryOf(selected) && <p>별도로 등록된 본문이 없습니다.</p>
+              )}
+            </article>
+            {selectedIndex >= 0 && filtered.length > 1 && (
+              <nav className="notice-neighbors" aria-label="다른 공지사항">
+                {[-1, 1].map((step) => {
+                  const index = selectedIndex + step;
+                  const sibling = filtered[index];
+                  if (!sibling) return null;
+                  return (
+                    <Link
+                      key={step}
+                      to={locationFor(
+                        sibling.service_notice_id,
+                        Math.floor(index / NOTICE_PAGE_SIZE) + 1,
+                      )}
+                    >
+                      <span>{step < 0 ? '이전 글' : '다음 글'}</span>
+                      <strong data-user-content>{sibling.title}</strong>
+                      <InterfaceIcon name="chevronRight" size={17} />
+                    </Link>
+                  );
+                })}
+              </nav>
+            )}
+            <Link className="notice-return" to={back}>
+              목록으로
+            </Link>
+          </>
+        ) : (
+          notices.data && (
+            <div className="notices-message" role="status">
+              <h1 id="notice-heading" tabIndex={-1}>
+                요청한 공지가 없습니다.
+              </h1>
+              <Link to="/notices/">
+                전체 공지 보기 <InterfaceIcon name="arrowRight" size={16} />
+              </Link>
+            </div>
+          )
+        )}
+      </div>
     );
   }
 
   return (
-    <div className="public-experience notices-experience">
-      <header className="experience-container notices-page-heading">
-        <h1>공지사항</h1>
-        <p>서비스 업데이트, 점검과 긴급 안내를 확인합니다.</p>
+    <div className="notice-board">
+      <header className="notices-hero">
+        <div className="notices-inner">
+          <h1>공지사항</h1>
+          <p>서비스 업데이트, 점검과 긴급 안내를 확인합니다.</p>
+          <img src="/assets/notice-speaker.svg" width="360" height="184" alt="" />
+        </div>
       </header>
-
-      <section
-        className="experience-container notices-content"
-        id="notice-list"
-      >
-        <h2 id="notice-list-heading" className="sr-only" tabIndex={-1}>
-          공지 목록
-        </h2>
+      <section className="notices-inner notices-content" aria-label="공지 목록">
         <div className="notices-toolbar">
           <div className="notices-filters" role="group" aria-label="공지 유형">
             <button
+              type="button"
               aria-pressed={!emergencyOnly}
               onClick={() => updateFilter('filter', '')}
-              type="button"
             >
-              전체 <span>{noticesQuery.data ? ordered.length : '—'}</span>
+              전체 <span>{notices.data ? ordered.length : '—'}</span>
             </button>
             <button
+              type="button"
               aria-pressed={emergencyOnly}
               onClick={() => updateFilter('filter', 'emergency')}
-              type="button"
             >
-              긴급 안내 <span>{noticesQuery.data ? emergencyCount : '—'}</span>
+              긴급 안내{' '}
+              <span>
+                {notices.data ? ordered.filter((item) => item.emergency).length : '—'}
+              </span>
             </button>
           </div>
-          <div className="notices-search">
-            <svg
-              aria-hidden="true"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-            >
-              <circle cx="10.5" cy="10.5" r="6.5" />
-              <path d="m16 16 5 5" />
-            </svg>
-            <label className="sr-only" htmlFor="notice-search">
-              공지 검색
-            </label>
+          <div className="notices-search" role="search">
+            <InterfaceIcon name="search" size={18} />
             <input
-              id="notice-search"
               type="search"
+              aria-label="공지 검색"
               value={search}
               onChange={(event) => updateFilter('q', event.target.value)}
               placeholder="제목·내용·작성자 검색"
             />
-            {search ? (
+            {search && (
               <button
+                type="button"
                 aria-label="검색어 지우기"
                 onClick={() => updateFilter('q', '')}
-                type="button"
               >
-                ×
+                <InterfaceIcon name="close" size={16} />
               </button>
-            ) : null}
+            )}
           </div>
         </div>
-
-        {noticesQuery.isError ? (
-          <div className="notices-message is-error" role="alert">
-            <div>
-              <strong>
-                {noticesQuery.data
-                  ? '공지사항을 불러오지 못했습니다.'
-                  : '공지사항을 불러오지 못했습니다.'}
-              </strong>
-              <p>
-                {noticesQuery.data
-                  ? '지금 보이는 내용은 마지막으로 가져온 공지입니다.'
-                  : '잠시 후 다시 시도해 주세요.'}
-              </p>
-            </div>
-            <button
-              disabled={noticesQuery.isFetching}
-              onClick={() => void noticesQuery.refetch()}
-              type="button"
-            >
-              {noticesQuery.isFetching ? (
-                '확인 중…'
-              ) : (
-                <>
-                  다시 확인하기 <InterfaceIcon name="refresh" />
-                </>
-              )}
-            </button>
-          </div>
-        ) : null}
-        {missingRequested || hiddenRequested ? (
-          <div className="notices-message" role="status">
-            <div>
-              <strong>
-                {missingRequested
-                  ? '요청한 공지가 없습니다.'
-                  : '선택한 공지가 검색 조건에 포함되지 않습니다.'}
-              </strong>
-              <p>
-                {missingRequested
-                  ? '삭제되었거나 주소가 변경되었을 수 있습니다. 다른 소식을 확인해 주세요.'
-                  : '검색 조건을 초기화하면 해당 공지를 볼 수 있습니다.'}
-              </p>
-            </div>
-            <button type="button" onClick={resetFilters}>
-              {missingRequested ? '전체 공지 보기' : '검색 초기화'}
-            </button>
-          </div>
-        ) : null}
-        {noticesQuery.isPending ? (
-          <div className="notices-loading" role="status">
-            <span>공지사항을 불러오는 중입니다.</span>
-            <div aria-hidden="true">
-              {[0, 1, 2].map((i) => (
-                <div key={i}>
-                  <i />
-                  <span />
-                  <b />
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : null}
-        {noticesQuery.data ? (
+        {feedback}
+        {notices.data && (
           <>
-            <div className="notices-list-meta" role="status">
-              <span>
-                {search.trim()
-                  ? `“${search.trim()}” 검색 결과`
-                  : '확인할 수 있는 소식'}{' '}
-                <strong>{filtered.length}개</strong>
-              </span>
-            </div>
+            {search.trim() && (
+              <p className="notices-results" role="status">
+                검색 결과 <strong>{filtered.length}</strong>
+              </p>
+            )}
             {pageNotices.length ? (
               <ul className="notices-list">
                 {pageNotices.map((notice) => (
-                  <NoticeRow
-                    key={notice.service_notice_id}
-                    notice={notice}
-                    expanded={requestedId === notice.service_notice_id}
-                    to={noticeLocation(notice.service_notice_id)}
-                    onCollapse={collapseNotice}
-                  />
+                  <li key={notice.service_notice_id}>
+                    <Link
+                      id={'notice-' + notice.service_notice_id}
+                      to={locationFor(notice.service_notice_id)}
+                    >
+                      <div className="notice-copy">
+                        <div className="notice-headline">
+                          <NoticeLabels notice={notice} />
+                          <h2 data-user-content>{notice.title}</h2>
+                        </div>
+                        {summaryOf(notice) && <p data-user-content>{summaryOf(notice)}</p>}
+                        <NoticeMeta notice={notice} date={date} />
+                      </div>
+                      <InterfaceIcon name="chevronRight" className="notice-arrow" size={20} />
+                    </Link>
+                  </li>
                 ))}
               </ul>
             ) : (
-              <div className="notices-empty">
-                <span aria-hidden="true">
-                  <InterfaceIcon name={ordered.length ? 'search' : 'mail'} />
-                </span>
-                <h3>
+              <div className="notices-message" role="status">
+                <strong>
                   {ordered.length
                     ? '조건에 맞는 공지가 없습니다.'
                     : '등록된 공지사항이 없습니다.'}
-                </h3>
-                <p>
-                  {ordered.length
-                    ? '다른 검색어로 찾아보거나 전체 공지를 확인해 주세요.'
-                    : '등록된 공지사항이 없습니다.'}
-                </p>
-                {ordered.length ? (
-                  <button
-                    className="experience-text-link"
-                    onClick={() =>
-                      navigate('/notices', { preventScrollReset: true })
-                    }
-                    type="button"
-                  >
-                    전체 공지 보기 <ExperienceArrow />
-                  </button>
-                ) : null}
+                </strong>
+                {ordered.length > 0 && (
+                  <Link to="/notices/">
+                    전체 공지 보기 <InterfaceIcon name="arrowRight" size={16} />
+                  </Link>
+                )}
               </div>
             )}
-            {totalPages > 1 ? (
+            {totalPages > 1 && (
               <Pagination
                 current={currentPage}
                 total={totalPages}
-                onChange={changePage}
+                onChange={(page) => {
+                  navigate(locationFor(undefined, page));
+                  document
+                    .querySelector<HTMLElement>('.notices-content')
+                    ?.scrollIntoView({ block: 'start', behavior: 'instant' });
+                }}
               />
-            ) : null}
+            )}
           </>
-        ) : null}
+        )}
       </section>
-
-      <aside className="experience-container notices-help">
+      <aside className="notices-inner notices-help">
         <p>대회별 공지와 문제 관련 질문은 해당 대회 게시판에서 확인하세요.</p>
-        <Link to="https://contest.zoj.kr/contests">
-          대회 목록 <ExperienceArrow />
-        </Link>
-        <Link reloadDocument to="/support/help">
-          도움말 <ExperienceArrow />
-        </Link>
+        <a href="https://contest.zoj.kr/contests">
+          대회 목록 <InterfaceIcon name="arrowRight" size={15} />
+        </a>
+        <a href="/support/help/">
+          도움말 <InterfaceIcon name="arrowRight" size={15} />
+        </a>
       </aside>
     </div>
   );
 }
 
-function NoticeRow({
-  notice,
-  expanded,
-  to,
-  onCollapse,
-}: {
-  notice: ServiceNotice;
-  expanded: boolean;
-  to: { pathname: string; search: string };
-  onCollapse: () => void;
-}) {
-  const id = notice.service_notice_id;
-  const summary =
-    notice.summary?.trim() !== notice.title.trim()
-      ? notice.summary?.trim()
-      : '';
+function NoticeLabels({ notice }: { notice: ServiceNotice }) {
   return (
-    <li
-      className={`notices-row ${expanded ? 'is-expanded' : ''} ${notice.emergency ? 'is-emergency' : ''}`}
-      data-pinned={notice.pin_order != null}
+    <>
+      {notice.pin_order != null && (
+        <span className="notice-pin">
+          <InterfaceIcon name="pin" size={13} /> 상단 고정
+        </span>
+      )}
+      {notice.emergency && <span className="notice-urgent">긴급 안내</span>}
+    </>
+  );
+}
+
+function NoticeMeta({ notice, date }: { notice: ServiceNotice; date: Intl.DateTimeFormat }) {
+  return (
+    <div className="notice-meta">
+      <span>
+        <span className="sr-only">작성자 </span>
+        {notice.author_handle ? '@' + notice.author_handle : 'ZOJ 운영진'}
+      </span>
+      <time dateTime={notice.published_at}>{date.format(new Date(notice.published_at))}</time>
+    </div>
+  );
+}
+
+function CopyNoticeLink({ id }: { id: string }) {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  useEffect(() => {
+    if (status === 'idle') return;
+    const timer = window.setTimeout(() => setStatus('idle'), 2500);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+  return (
+    <button
+      type="button"
+      aria-live="polite"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(new URL(noticePath(id), location.origin).href);
+          setStatus('copied');
+        } catch {
+          setStatus('failed');
+        }
+      }}
     >
-      <h3>
-        <Link
-          className="notices-row-toggle"
-          id={`notice-toggle-${id}`}
-          aria-expanded={expanded}
-          aria-controls={`notice-body-${id}`}
-          to={to}
-          state={{ preserveNoticeScroll: true }}
-          preventScrollReset
-          onClick={(event) => {
-            if (
-              expanded &&
-              event.button === 0 &&
-              !event.metaKey &&
-              !event.ctrlKey &&
-              !event.shiftKey &&
-              !event.altKey
-            ) {
-              event.preventDefault();
-              onCollapse();
-            }
-          }}
-        >
-          <span className="notices-labels">
-            {notice.pin_order != null && <span className="notices-badge is-pinned">상단 고정</span>}
-            {notice.emergency && <span className="notices-badge is-emergency">긴급 안내</span>}
-            {notice.pin_order == null && !notice.emergency && <span className="notices-badge">공지</span>}
-          </span>
-          <span className="notices-row-copy">
-            <strong>{notice.title}</strong>
-            {summary ? <span>{summary}</span> : null}
-          </span>
-          <span className="notices-meta">
-            <span><span className="sr-only">작성자 </span>{notice.author_handle ? '@' + notice.author_handle : 'ZOJ 운영진'}</span>
-            <time
-              dateTime={notice.published_at}
-              title={formatDateTime(notice.published_at)}
-            >
-              {new Intl.DateTimeFormat('ko-KR', {
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-              }).format(new Date(notice.published_at))}
-            </time>
-          </span>
-          <span className="notices-row-chevron" aria-hidden="true">
-            <InterfaceIcon name="chevronDown" />
-          </span>
-        </Link>
-      </h3>
-      <div
-        id={`notice-body-${id}`}
-        role="region"
-        aria-labelledby={`notice-toggle-${id}`}
-        hidden={!expanded}
-      >
-        {expanded ? (
-          <article className="notices-body">
-            {summary ? (
-              <div className="notices-summary">
-                <span>요약</span>
-                <p>{summary}</p>
-              </div>
-            ) : null}
-            <div className="notices-body-text">
-              {notice.body || notice.attachments?.length ? (
-                <NoticeContent notice={notice} />
-              ) : '별도로 등록된 본문이 없습니다. 위 안내 내용을 확인해 주세요.'}
-            </div>
-            <div className="notices-body-footer">
-              <span>ZOJ 서비스 공지</span>
-              <button
-                onClick={() => {
-                  onCollapse();
-                  document
-                    .getElementById(`notice-toggle-${id}`)
-                    ?.focus({ preventScroll: true });
-                }}
-                type="button"
-              >
-                접기 <InterfaceIcon name="arrowUp" />
-              </button>
-            </div>
-          </article>
-        ) : null}
-      </div>
-    </li>
+      {status === 'copied' ? (
+        <InterfaceIcon name="check" size={16} />
+      ) : (
+        <InterfaceIcon name="link" size={16} />
+      )}
+      {status === 'copied' ? '복사 완료' : status === 'failed' ? '복사 실패' : '링크 복사'}
+    </button>
   );
 }
 
@@ -470,22 +424,19 @@ function Pagination({
     .filter((page) => page >= 1 && page <= total)
     .sort((a, b) => a - b);
   return (
-    <nav className="notices-pagination" aria-label="공지사항 페이지">
+    <nav className="notices-pagination" aria-label="페이지 이동">
       <button
         aria-label="이전 페이지"
         disabled={current <= 1}
         onClick={() => onChange(current - 1)}
         type="button"
       >
-        <InterfaceIcon name="arrowLeft" />
+        <InterfaceIcon name="chevronLeft" size={17} />
       </button>
       {pages.map((page, i) => (
         <Fragment key={page}>
-          {i > 0 && page - pages[i - 1] > 1 ? (
-            <span aria-hidden="true">…</span>
-          ) : null}
+          {i > 0 && page - pages[i - 1] > 1 && <span aria-hidden="true">…</span>}
           <button
-            aria-label={`${page}페이지`}
             aria-current={current === page ? 'page' : undefined}
             onClick={() => onChange(page)}
             type="button"
@@ -500,7 +451,7 @@ function Pagination({
         onClick={() => onChange(current + 1)}
         type="button"
       >
-        <InterfaceIcon name="arrowRight" />
+        <InterfaceIcon name="chevronRight" size={17} />
       </button>
     </nav>
   );

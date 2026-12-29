@@ -46,6 +46,7 @@ def layout(*, title, description, head, body, legacy=False):
         "bodyClass": ' class="zoj-product legacy-public-page"' if legacy else "",
         "body": body.rstrip(),
         "navigationBootstrap": navigation_bootstrap(),
+        "localeScript": public_asset_url(SOURCE, "page-locale.js"),
         "sessionScript": public_asset_url(SOURCE, "site-session.js"),
         "navigationStyles": public_asset_url(SOURCE, "zoj-shared/v15/zoj-navigation.css"),
         "footer": '  <zoj-site-footer product="home"></zoj-site-footer>',
