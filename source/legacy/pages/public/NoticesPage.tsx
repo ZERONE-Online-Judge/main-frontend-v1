@@ -98,15 +98,20 @@ export default function NoticesPage() {
     [locale, detail],
   );
 
+  // Direct links arrive with the article metadata. Keep it in sync on client navigation.
   const selectedTitle = selected?.title;
   useEffect(() => {
-    if (!selectedTitle) return;
-    const title = document.title;
-    document.title = selectedTitle + ' · ZOJ';
-    return () => {
-      document.title = title;
-    };
-  }, [selectedTitle]);
+    if (detail && notices.isPending) return;
+    const translate = (window as Window & { zojTranslate?: (text: string) => string })
+      .zojTranslate;
+    const label = translate?.('공지사항') ?? '공지사항';
+    document.title = [selectedTitle, label, 'ZOJ'].filter(Boolean).join(' · ');
+    const path = requestedId ? noticePath(requestedId) : '/notices/';
+    const url = new URL(path, window.location.origin).href;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
+  }, [selectedTitle, locale, detail, requestedId, notices.isPending]);
 
   useEffect(() => {
     if (detail) {
