@@ -38,7 +38,7 @@
   line-height: 1.5;
 }
 .experience-entry-copy > span {
-  color: #b8bdce;
+  color: var(--zt-secondary, #b8bdce);
   font-size: 12px;
   line-height: 1.6;
   word-break: keep-all;

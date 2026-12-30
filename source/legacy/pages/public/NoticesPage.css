@@ -29,9 +29,9 @@
 }
 [data-zoj-theme="dark"] .notices-hero {
   background:
-    radial-gradient(ellipse 43% 200% at 86% 20%, #42367a, transparent 95%),
-    radial-gradient(ellipse 32% 120% at 59% 105%, #1b424b, transparent),
-    #1c2237;
+    radial-gradient(ellipse 43% 200% at 86% 20%, var(--zt-hover, #42367a), transparent 95%),
+    radial-gradient(ellipse 32% 120% at 59% 105%, var(--zt-inset, #1b424b), transparent),
+    var(--zt-panel, #1c2237);
 }
 .notices-hero .notices-inner {
   position: relative;

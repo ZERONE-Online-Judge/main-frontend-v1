@@ -52,9 +52,9 @@
   inset: -20%;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 24% 45%, var(--zt-good-soft, #daf8bf) 0, transparent 40%),
+    radial-gradient(ellipse at 24% 45%, var(--zt-panel, #daf8bf) 0, transparent 40%),
     radial-gradient(ellipse at 76% 50%, var(--zt-accent-soft, #d9cef9) 0, transparent 40%),
-    radial-gradient(ellipse at 50% 90%, var(--zt-good-soft, #e1f3d7) 0, transparent 46%);
+    radial-gradient(ellipse at 50% 90%, var(--zt-panel, #e1f3d7) 0, transparent 46%);
   animation: aurora 14s ease-in-out infinite alternate;
 }
 @keyframes aurora {
@@ -122,10 +122,10 @@
     circle at 33% 25%,
     var(--zt-glass, #ffffffa0),
     #ffffff10 50%,
-    #b4a1d92a 80%
+    var(--zt-line, #b4a1d92a) 80%
   );
   box-shadow:
-    inset -15px -10px 50px #bdb1cf25,
+    inset -15px -10px 50px var(--zt-inset, #bdb1cf25),
     inset 4px 6px 30px #ffffffa0;
   opacity: 0.72;
   z-index: -2;
@@ -135,7 +135,7 @@
   border-radius: 50%;
   width: 84%;
   height: 47%;
-  border: 1px solid #69658052;
+  border: 1px solid var(--zt-line, #69658052);
   transform: translate(calc(var(--dx, 0px) * 0.5), var(--dy, 0)) rotate(-17deg);
   z-index: -1;
 }
@@ -156,7 +156,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #9583bb;
+  background: var(--zt-text, #9583bb);
   box-shadow: 0 0 0 5px #ffffff50;
   offset-path: ellipse(50% 50% at 50% 50%);
   animation: travel 14s linear infinite;
@@ -164,7 +164,7 @@
 .orbit.second i {
   width: 8px;
   height: 8px;
-  background: #8ba866;
+  background: var(--zt-secondary, #8ba866);
   animation-duration: 19s;
   animation-direction: reverse;
 }
@@ -246,6 +246,7 @@
   background: var(--mono-dot, #7b619e);
 }
 :root[data-zoj-theme="dark"] .mono3d {
+  filter: grayscale(1);
   --mono-dot: var(--zt-muted, #b3bfd9);
   color: var(--mono-dot);
 }
@@ -313,8 +314,8 @@
   width: 18px;
 }
 .satellite.result i {
-  background: var(--zt-good-soft, #e5f2db);
-  color: var(--zt-good, #59834a);
+  background: var(--zt-inset, #e5f2db);
+  color: var(--zt-accent, #59834a);
 }
 .satellite small {
   font-size: 8px;
@@ -349,7 +350,7 @@
   top: auto;
   bottom: 13%;
   left: 16%;
-  color: var(--zt-good, #809d5f);
+  color: var(--zt-text, #809d5f);
   font-size: 3.9cqw;
 }
 @keyframes turn {
