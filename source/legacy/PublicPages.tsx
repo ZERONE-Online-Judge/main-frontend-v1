@@ -1,13 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import AboutPage from '@/pages/public/AboutPage';
-import ContestAboutPage from '@/pages/public/ContestAboutPage';
-import EditorAboutPage from '@/pages/public/EditorAboutPage';
 import NoticesPage from '@/pages/public/NoticesPage';
 import SupportGuidePage from '@/pages/public/SupportGuidePage';
-import { PublicEggContext } from '@/components/public/easterEggs/context';
-import Confetti from '@/components/public/easterEggs/Confetti';
 import './styles/ProductExperience.css';
 import './base.css';
 
@@ -29,37 +24,12 @@ function SupportPageTitle() {
   return null;
 }
 
-function AboutExperience({ children }: { children: ReactNode }) {
-  const [celebration, setCelebration] = useState(0);
-  const [visible, setVisible] = useState(false);
-  const finish = useCallback(() => setVisible(false), []);
-  return (
-    <PublicEggContext.Provider value={{
-      snakeActive: false,
-      openSnake: () => {},
-      openTyping: () => {},
-      tapSpotlight: () => {},
-      celebrate: () => {
-        setCelebration((current) => current + 1);
-        setVisible(true);
-      },
-    }}>
-      {children}
-      {visible && <Confetti key={celebration} onFinish={finish} />}
-    </PublicEggContext.Provider>
-  );
-}
-
 export default function PublicPages() {
   const [client] = useState(() => new QueryClient());
   return (
     <QueryClientProvider client={client}>
       <SupportPageTitle />
       <Routes>
-        <Route path="/about" element={<AboutExperience><AboutPage /></AboutExperience>} />
-        <Route path="/services/contest" element={<ContestAboutPage />} />
-        <Route path="/editor" element={<EditorAboutPage />} />
-        <Route path="/services/editor" element={<EditorAboutPage />} />
         <Route path="/notices/:noticeId?" element={<NoticesPage />} />
         <Route path="/support/*" element={<SupportGuidePage />} />
       </Routes>

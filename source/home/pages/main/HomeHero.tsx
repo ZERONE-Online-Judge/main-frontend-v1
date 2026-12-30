@@ -87,8 +87,8 @@ export default function HomeHero() {
         </div>
         <div className="home-launch-bottom">
           <div className="home-launch-actions">
-            <a href="/about/" className="home-about-link">
-              ZOJ 알아보기{' '}
+            <a href="#explore" className="home-about-link">
+              ZOJ 둘러보기{' '}
               <span aria-hidden="true">
                 <InterfaceIcon name="arrowUpRight" />
               </span>

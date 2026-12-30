@@ -16,7 +16,7 @@ const common = {
   define: { 'process.env.NODE_ENV': '"production"' },
 };
 const paths = [
-  '/about/', '/services/contest/', '/services/editor/', '/notices/', '/notices/detail.html', '/support/',
+  '/notices/', '/notices/detail.html', '/support/',
   '/support/guide/', '/support/help/', '/support/privacy/', '/support/contact/',
 ];
 

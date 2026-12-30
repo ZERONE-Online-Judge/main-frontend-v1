@@ -6,7 +6,6 @@ from html import escape
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
 
 from render_public import public_asset_url, render_public
 
@@ -53,52 +52,6 @@ def layout(*, title, description, head, body, legacy=False):
     })
 
 
-def service_intro(service, introduction):
-    if service["id"] == "problems" and service["status"] == "in_preparation":
-        service = dict(service, status="available", url="https://problems.zoj.kr/problems", action="문제 풀기")
-    if service["id"] == "problems" and service["status"] == "in_preparation":
-        service = dict(service, status="available", url="https://problems.zoj.kr/problems", action="문제 풀기")
-    if service["status"] == "in_preparation":
-        action = '<span class="hub-intro-status">준비 중</span>'
-    else:
-        link = urlsplit(service["url"])
-        if link.scheme != "https" or not link.hostname or link.username or link.password:
-            raise ValueError(f'Invalid public URL for {service["id"]}')
-        action = (
-            f'<a class="experience-button is-lime" href="{escape(service["url"])}">'
-            f'{escape(service["action"])} <span aria-hidden="true">↗</span></a>'
-        )
-    preview = "\n".join(
-        f'                <li><strong>{escape(title)}</strong><p>{escape(detail)}</p></li>'
-        for title, detail in introduction["preview"]
-    )
-    sections = []
-    for section in introduction["sections"]:
-        heading = escape(section["id"] + "-heading")
-        cards = "\n".join(
-            f'          <article><h3>{escape(title)}</h3><p>{escape(detail)}</p></article>'
-            for title, detail in section["features"]
-        )
-        sections.append(
-            f'      <section class="experience-container experience-section hub-intro-section" '
-            f'id="{escape(section["id"])}" aria-labelledby="{heading}">\n'
-            f'        <div class="experience-section-heading">\n'
-            f'          <h2 id="{heading}">{escape(section["title"])}</h2>\n'
-            f'          <p>{escape(section["description"])}</p>\n'
-            f'        </div>\n'
-            f'        <div class="hub-intro-features">\n{cards}\n        </div>\n'
-            f'      </section>'
-        )
-    return template("service.html", {
-        "brand": escape(service["name"].upper()),
-        "title": escape(introduction["title"]),
-        "introduction": escape(introduction["introduction"]),
-        "action": action,
-        "featurePreview": preview,
-        "sections": "\n".join(sections),
-    })
-
-
 def render(catalog):
     services = catalog["services"]
     if {service["id"] for service in services} != SERVICE_IDS or len(services) != len(SERVICE_IDS):
@@ -114,21 +67,7 @@ def render(catalog):
               f'  <script type="module" src="{public_asset_url(SOURCE, "zoj-shared/v16/zoj-public-notices.js")}"></script>'),
         body=home,
     )}
-    introductions = json.loads((SOURCE / "introductions.json").read_text(encoding="utf-8"))
-    for service in services:
-        service_id = service["id"]
-        if service_id in {"contest", "editor"}:
-            continue
-        introduction = introductions[service_id]
-        pages[f"services/{service_id}/index.html"] = layout(
-            title=introduction["title"],
-            description=introduction["introduction"],
-            head=f'<link rel="stylesheet" href="{public_asset_url(SOURCE, "service-introduction.css")}">',
-            body=service_intro(service, introduction),
-            legacy=True,
-        )
     pages.update(render_public(SOURCE, layout))
-    pages["editor/index.html"] = pages["services/editor/index.html"]
     return pages
 
 
