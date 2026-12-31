@@ -1,3 +1,4 @@
+import PrivacyPolicy from './PrivacyPolicy';
 import ServiceHelp from '@/ServiceHelp';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
 import PublicHero from '@/components/common/PublicHero';
@@ -12,10 +13,7 @@ import {
   ExperienceReveal,
 } from '@/components/common/PublicExperience';
 import './PublicExperience.css';
-import {
-  supportSections,
-  type SupportTabId,
-} from '@/data/supportGuideContent';
+import { supportSections } from '@/data/supportGuideContent';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
 
 export default function SupportGuidePage() {
@@ -23,24 +21,17 @@ export default function SupportGuidePage() {
   const [searchParams] = useSearchParams();
   const requestedTab =
     location.pathname.split('/')[2] || searchParams.get('tab');
-  const initialTab = supportSections.some(
-    (section) => section.id === requestedTab,
-  )
-    ? (requestedTab as SupportTabId)
-    : 'help';
-  const activeTab = initialTab;
-  const [contactState, setContactState] = useState({ dirty: false, pending: false });
   const activeSection =
-    supportSections.find((section) => section.id === activeTab) ??
+    supportSections.find((section) => section.id === requestedTab) ??
     supportSections[0];
-  const privacy = activeTab === 'privacy';
-  const contact = activeTab === 'contact';
-  const heroTags = privacy ? ['수집 항목', '이용 목적', '보관 기준']
-    : contact ? ['서비스 선택', '문의 작성', '이메일 답변'] : ['로그인', '서비스 이동', '문의'];
-  useFrontendUpdateBlocker(activeTab === 'contact' && contactState.dirty);
-  useFrontendUpdateBlocker(activeTab === 'contact' && contactState.pending, 'operation');
+  const [contactState, setContactState] = useState({ dirty: false, pending: false });
+  const contact = activeSection.id === 'contact';
+  useFrontendUpdateBlocker(contact && contactState.dirty);
+  useFrontendUpdateBlocker(contact && contactState.pending, 'operation');
 
-  if (activeTab === 'help') {
+  if (requestedTab === 'privacy') return <PrivacyPolicy />;
+
+  if (!contact) {
     return (
       <ServiceHelp
         title="ZOJ 도움말"
@@ -54,31 +45,32 @@ export default function SupportGuidePage() {
     );
   }
 
+  const heroTags = ['서비스 선택', '문의 작성', '이메일 답변'];
   return (
     <div className="public-experience support-experience">
       <PublicHero className="support-hero">
         <div className="experience-hero-grid">
           <div className="experience-hero-copy">
-            <p className="experience-eyebrow">{privacy ? 'PRIVACY' : contact ? 'CONTACT' : 'ZOJ'}</p>
-            <h1>{privacy || contact ? activeSection.title : 'ZOJ 도움말'}</h1>
+            <p className="experience-eyebrow">CONTACT</p>
+            <h1>{activeSection.title}</h1>
             <p className="experience-lead">
-              {privacy || contact ? activeSection.description : '공통 계정과 서비스 이용 방법을 확인하고, 도움이 필요하면 문의를 남겨 주세요.'}
+              {activeSection.description}
             </p>
             <a className="experience-button is-lime" href="#support-content">
-              {privacy ? '개인정보 처리 기준 살펴보기' : contact ? '문의 작성하기' : '필요한 안내 찾아보기'} <ExperienceArrow />
+              {'문의 작성하기'} <ExperienceArrow />
             </a>
           </div>
           <div className="support-art" aria-hidden="true">
             <div className="support-art-orbit" />
             <div className="support-art-card back">
-              <span>{privacy ? 'ZOJ PRIVACY' : contact ? 'ZOJ CONTACT' : 'ZOJ HELP'}</span>
+              <span>ZOJ CONTACT</span>
               <i />
               <i />
               <i />
             </div>
             <div className="support-art-card front">
-              <span className="support-art-mark">{privacy ? <InterfaceIcon name="diamond" /> : contact ? <InterfaceIcon name="mail" /> : '?'}</span>
-              <strong>{privacy || contact ? activeSection.title : 'ZOJ 도움말'}</strong>
+              <span className="support-art-mark"><InterfaceIcon name="mail" /></span>
+              <strong>{activeSection.title}</strong>
               <p>{heroTags.join(' · ')}</p>
               <div>
                 {heroTags.map((label) => (
@@ -91,7 +83,7 @@ export default function SupportGuidePage() {
                 <InterfaceIcon name="check" />
               </span>
               <div>
-                {privacy ? '개인정보 처리 기준을 확인하세요.' : contact ? '서비스를 선택하고 문의를 남겨 주세요.' : '어떤 도움이 필요하신가요?'}
+                서비스를 선택하고 문의를 남겨 주세요.
               </div>
               <span>
                 <InterfaceIcon name="arrowUpRight" />
@@ -105,92 +97,29 @@ export default function SupportGuidePage() {
       </PublicHero>
 
       <article
-        className={`experience-container experience-section support-content${contact ? ' support-contact-content' : ''}`}
+        className="experience-container experience-section support-content support-contact-content"
         id="support-content"
       >
         <section
           aria-labelledby="support-section-title"
-          id={`support-panel-${activeTab}`}
+          id="support-panel-contact"
         >
-          <ExperienceReveal key={activeTab}>
+          <ExperienceReveal>
             <div className="support-section-intro">
               <p className="experience-eyebrow">{activeSection.eyebrow}</p>
-              <h2 id="support-section-title">{contact ? '문의 내용' : activeSection.title}</h2>
+              <h2 id="support-section-title">문의 내용</h2>
               <p>{activeSection.description}</p>
             </div>
 
-            {contact ? createElement('zoj-contact-form', {
+            {createElement('zoj-contact-form', {
               'heading-hidden': '',
               style: { '--zoj-contact-padding': '0' },
               'onzoj:contact-state': (event: CustomEvent<{ dirty: boolean; pending: boolean }>) =>
                 setContactState(event.detail),
-            }) : (
-              <div className="support-privacy">
-                <aside>
-                  <span className="support-large-mark" aria-hidden="true">
-                    <InterfaceIcon name="diamond" />
-                  </span>
-                  <h3>개인정보 처리 기준</h3>
-                  <nav aria-label="개인정보처리방침 목차">
-                    {activeSection.groups.map((group, i) => (
-                      <a key={group.title} href={`#privacy-${i + 1}`}>
-                        0{i + 1} <span>{group.title}</span>
-                      </a>
-                    ))}
-                  </nav>
-                  <a
-                    className="experience-text-link"
-                    href="mailto:zoj.service@gmail.com"
-                  >
-                    개인정보 문의 <InterfaceIcon name="arrowUpRight" />
-                  </a>
-                </aside>
-                <div>
-                  {activeSection.groups.map((group, i) => (
-                    <section id={`privacy-${i + 1}`} key={group.title}>
-                      <span className="experience-eyebrow">0{i + 1}</span>
-                      <h3>{group.title}</h3>
-                      <ul>
-                        {group.items.map((item) => (
-                          <li key={item}>
-                            {item.includes('zoj.service@gmail.com') ? (
-                              <a href="mailto:zoj.service@gmail.com">
-                                서비스 문의: zoj.service@gmail.com
-                              </a>
-                            ) : (
-                              item
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ))}
-                </div>
-              </div>
-            )}
+            })}
           </ExperienceReveal>
         </section>
       </article>
-      {!contact && <section className="experience-soft-section">
-        <div className="experience-container support-bottom">
-          <div>
-            <p className="experience-eyebrow">LET’S FIGURE IT OUT</p>
-            <h2>찾는 답이 없었나요?</h2>
-            <p>서비스 이용 중 궁금한 점을 남겨 주세요.</p>
-          </div>
-          <Link
-            className="experience-button is-dark"
-            onClick={() => {
-              document
-                .getElementById('support-content')
-                ?.scrollIntoView({ block: 'start' });
-            }}
-            to="/support/contact"
-          >
-            문의 남기기 <ExperienceArrow />
-          </Link>
-        </div>
-      </section>}
     </div>
   );
 }
