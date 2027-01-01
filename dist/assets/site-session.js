@@ -1,4 +1,4 @@
-import './zoj-shared/v15/zoj-header-account.js?v=3c715af3b8f2';
+import './zoj-shared/v15/zoj-header-account.js?v=091dbadfa90b';
 import './zoj-shared/v15/zoj-admin-shortcut.js';
 
 const control = document.querySelector('zoj-header-account');
@@ -34,7 +34,9 @@ async function refreshSession() {
     const { data } = await response.json();
     if (typeof data?.signed_in !== 'boolean') throw new Error('Invalid session status');
     if (revision !== sessionRevision) return;
+    const ended = !data.signed_in && control.getAttribute('state') === 'signed-in';
     control.setAttribute('state', data.signed_in ? 'signed-in' : 'signed-out');
+    if (ended) window.dispatchEvent(new Event('zoj:session-lost'));
     control.profile = data.account;
     inbox?.setAttribute('account-email', data.signed_in ? data.account?.email || '' : '');
     setAdminAccess(data.signed_in && data.can_access_admin === true);
