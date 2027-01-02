@@ -70,7 +70,7 @@ export default function ProblemLibrary() {
         </div>
         <div className="practice-visual">
           <OpenBook />
-          <BookPage to="problems" label="공개 문제" count={counts?.problem_count} />
+          <BookPage to="catalog" label="공개 문제" count={counts?.problem_count} />
           <BookPage to="workbooks" label="공개 문제셋" count={counts?.workbook_count} />
         </div>
       </Reveal>

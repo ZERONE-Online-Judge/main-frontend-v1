@@ -1,9 +1,9 @@
 import {useRef,useEffect} from 'react';
 const destinations = {
- editor:'https://editor.zoj.kr/problems','editor/guide':'https://editor.zoj.kr/help',
- contests:'https://contest.zoj.kr/contests',guide:'https://contest.zoj.kr/judge-status',
+ editor:'https://editor.zoj.kr/','editor/guide':'https://editor.zoj.kr/help',
+ contests:'https://contest.zoj.kr/',guide:'https://contest.zoj.kr/judge-status',
  'contests/host':'https://contest.zoj.kr/support/host',
- problems:'https://problems.zoj.kr/problems',help:'/support/help/',
+ problems:'https://problems.zoj.kr/',catalog:'https://problems.zoj.kr/problems',help:'/support/help/',
  workbooks:'https://problems.zoj.kr/problems/workbooks',
  solved:'https://sso.zoj.kr/account#solved-ac'
 };
