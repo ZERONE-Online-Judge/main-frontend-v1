@@ -220,7 +220,7 @@ class SiteNavigation extends HTMLElement {
         : url('sso', '/account');
     const accountLinks = [
       ['내 프로필', account + '#overview'],
-      ['계정 관리', account + '#profile'],
+      ['계정 설정', account + '#profile'],
     ];
     const support = [
       ['문의', url(product, contacts[product]) + '?service=' + product],
@@ -473,7 +473,7 @@ if (!customElements.get('zoj-site-nav'))
   customElements.define('zoj-site-nav', SiteNavigation);
 })();
 </script>
-  <script type="module" src="/assets/site-session.js?v=b9ae6ecd8bd2"></script>
+  <script type="module" src="/assets/site-session.js?v=01c897d64f9a"></script>
   <script type="module" src="/assets/spotlight.js"></script>
   <script type="module" src="/assets/zoj-shared/v13/zoj-site-footer.js?v=3bc4b707632f"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-handle-enrollment.js?v=e5964192f986"></script>
