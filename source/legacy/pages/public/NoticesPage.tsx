@@ -2,7 +2,7 @@ import { NoticeContent } from '@zoj/notice-content';
 import '@zoj/notice-content/styles.css';
 import { useQuery } from '@tanstack/react-query';
 import InterfaceIcon from '@/components/common/InterfaceIcon';
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { createElement, Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import type { ServiceNotice } from '@/domains/serviceCommunication/types';
 import { getPublicServiceNotices } from '@/domains/serviceCommunication/api';
@@ -66,6 +66,14 @@ export default function NoticesPage() {
   }, [ordered, search, emergencyOnly]);
   // A shared article remains readable even if its original filters no longer match.
   const selected = ordered.find((notice) => notice.service_notice_id === requestedId);
+  const openedId = visible && detail ? selected?.service_notice_id : undefined;
+  useEffect(() => {
+    if (!openedId) return;
+    window.dispatchEvent(new CustomEvent('zoj:notice-open', { detail: openedId }));
+    return () => {
+      window.dispatchEvent(new CustomEvent('zoj:notice-open', { detail: null }));
+    };
+  }, [openedId]);
   const selectedIndex = selected ? filtered.indexOf(selected) : -1;
   const totalPages = Math.max(1, Math.ceil(filtered.length / NOTICE_PAGE_SIZE));
   const currentPage =
@@ -310,6 +318,7 @@ export default function NoticesPage() {
                         <div className="notice-headline">
                           <NoticeLabels notice={notice} />
                           <h2 data-user-content>{notice.title}</h2>
+                          {createElement('zoj-notice-badge', { 'notice-id': notice.service_notice_id })}
                         </div>
                         {summaryOf(notice) && <p data-user-content>{summaryOf(notice)}</p>}
                         <NoticeMeta notice={notice} date={date} />
