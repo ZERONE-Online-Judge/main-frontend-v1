@@ -1,4 +1,4 @@
-import './zoj-shared/v15/zoj-header-account.js?v=091dbadfa90b';
+import './zoj-shared/v15/zoj-header-account.js?v=4949846bf961';
 import './zoj-shared/v15/zoj-admin-shortcut.js';
 
 const control = document.querySelector('zoj-header-account');

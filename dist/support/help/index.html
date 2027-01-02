@@ -6,7 +6,7 @@
   <meta name="description" content="ZOJ 이용 중 자주 묻는 질문을 확인하세요.">
   <meta name="theme-color" content="#f6f7f2">
   <script src="/assets/zoj-shared/v17/zoj-theme.js?v=1c99973721ec"></script>
-  <script type="module" src="/assets/zoj-shared/v19/zoj-language.js?v=607a5403c50d"></script>
+  <script type="module" src="/assets/zoj-shared/v19/zoj-language.js?v=ee52528df6f0"></script>
   <script type="module" src="/assets/page-locale.js?v=118ab182b053"></script>
   <link rel="stylesheet" href="/assets/zoj-shared/v17/zoj-theme.css?v=0003aa2b724f" />
   <link rel="icon" href="/assets/zoj-logo.png" type="image/png">
@@ -214,6 +214,14 @@ class SiteNavigation extends HTMLElement {
     if (!Object.hasOwn(sections, product)) return;
     reserveActions(this.closest('header.zoj-header'), signal);
     const sub = sections[product];
+    const account =
+      product === 'sso' && window.location.pathname === '/account'
+        ? ''
+        : url('sso', '/account');
+    const accountLinks = [
+      ['내 프로필', account + '#overview'],
+      ['계정 관리', account + '#profile'],
+    ];
     const support = [
       ['문의', url(product, contacts[product]) + '?service=' + product],
       notice,
@@ -322,7 +330,7 @@ class SiteNavigation extends HTMLElement {
       if (product === 'admin')
         menuGroup('관리자', [link(['관리자 홈', url('admin', '/')])]);
       if (product === 'sso')
-        menuGroup('통합 계정', [link(['계정 관리', url('sso', '/account')])]);
+        menuGroup('통합 계정', accountLinks.map((item) => link(item)));
       menuGroup(guide, grouped.get(guide) || []);
       menuGroup(
         '고객 지원',
@@ -340,7 +348,7 @@ class SiteNavigation extends HTMLElement {
           '문제집 / 문제 목록 / ' + title,
           url('problems', path),
         ]),
-        ['계정 관리', url('sso', '/account')],
+        ...accountLinks,
         ['개인정보처리방침', url('home', '/support/privacy/')],
       ];
       for (const [id, label] of products)
@@ -465,7 +473,7 @@ if (!customElements.get('zoj-site-nav'))
   customElements.define('zoj-site-nav', SiteNavigation);
 })();
 </script>
-  <script type="module" src="/assets/site-session.js?v=91fb5e507dd9"></script>
+  <script type="module" src="/assets/site-session.js?v=b9ae6ecd8bd2"></script>
   <script type="module" src="/assets/spotlight.js"></script>
   <script type="module" src="/assets/zoj-shared/v13/zoj-site-footer.js?v=3bc4b707632f"></script>
   <script type="module" src="/assets/zoj-shared/v5/zoj-handle-enrollment.js?v=e5964192f986"></script>
