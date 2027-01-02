@@ -739,16 +739,17 @@
   color: var(--zt-text, #334155);
   background: var(--zt-hover, #e9edf4);
 }
-.support-section-intro {
-  margin-bottom: 44px;
-  max-width: 780px;
+.support-experience .zs-guide-heading {
+  max-width: 48rem;
+  padding-block: clamp(24px, 4vw, 38px) 48px;
 }
-.support-section-intro > p:last-child {
-  margin-top: 20px;
+.support-section-intro {
+  margin-bottom: 20px;
+}
+.support-section-intro > p {
   font-size: 15px;
   color: var(--xp-muted);
-  line-height: 1.9;
-  max-width: 650px;
+  line-height: 1.6;
 }
 .support-steps {
   padding: 0;
@@ -1366,10 +1367,7 @@
     padding: 8px 12px;
     font-size: 12px;
   }
-  .support-section-intro {
-    margin-bottom: 30px;
-  }
-  .support-section-intro > p:last-child {
+  .support-section-intro > p {
     font-size: 14px;
   }
   .support-steps li {
@@ -1614,8 +1612,4 @@
   .experience-section {
     padding-block: 20px;
   }
-}
-
-.support-contact-content {
-  max-width: 48rem;
 }

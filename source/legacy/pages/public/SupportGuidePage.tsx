@@ -1,17 +1,7 @@
 import PrivacyPolicy from './PrivacyPolicy';
 import ServiceHelp from '@/ServiceHelp';
-import InterfaceIcon from '@/components/common/InterfaceIcon';
-import PublicHero from '@/components/common/PublicHero';
 import { createElement, useState } from 'react';
-import {
-  Link,
-  useLocation,
-  useSearchParams,
-} from 'react-router-dom';
-import {
-  ExperienceArrow,
-  ExperienceReveal,
-} from '@/components/common/PublicExperience';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import './PublicExperience.css';
 import { supportSections } from '@/data/supportGuideContent';
 import { useFrontendUpdateBlocker } from '@/shared/hooks/useFrontendUpdateBlocker';
@@ -45,81 +35,26 @@ export default function SupportGuidePage() {
     );
   }
 
-  const heroTags = ['서비스 선택', '문의 작성', '이메일 답변'];
   return (
     <div className="public-experience support-experience">
-      <PublicHero className="support-hero">
-        <div className="experience-hero-grid">
-          <div className="experience-hero-copy">
-            <p className="experience-eyebrow">CONTACT</p>
-            <h1>{activeSection.title}</h1>
-            <p className="experience-lead">
-              {activeSection.description}
-            </p>
-            <a className="experience-button is-lime" href="#support-content">
-              {'문의 작성하기'} <ExperienceArrow />
-            </a>
-          </div>
-          <div className="support-art" aria-hidden="true">
-            <div className="support-art-orbit" />
-            <div className="support-art-card back">
-              <span>ZOJ CONTACT</span>
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="support-art-card front">
-              <span className="support-art-mark"><InterfaceIcon name="mail" /></span>
-              <strong>{activeSection.title}</strong>
-              <p>{heroTags.join(' · ')}</p>
-              <div>
-                {heroTags.map((label) => (
-                  <span key={label}>{label}</span>
-                ))}
-              </div>
-            </div>
-            <div className="support-art-ticket">
-              <span>
-                <InterfaceIcon name="check" />
-              </span>
-              <div>
-                서비스를 선택하고 문의를 남겨 주세요.
-              </div>
-              <span>
-                <InterfaceIcon name="arrowUpRight" />
-              </span>
-            </div>
-            <i className="support-spark">
-              <InterfaceIcon name="asterisk" />
-            </i>
-          </div>
-        </div>
-      </PublicHero>
-
-      <article
-        className="experience-container experience-section support-content support-contact-content"
+      <section
         id="support-content"
+        className="zs-guide-heading"
+        aria-labelledby="support-title-contact"
       >
-        <section
-          aria-labelledby="support-section-title"
-          id="support-panel-contact"
-        >
-          <ExperienceReveal>
-            <div className="support-section-intro">
-              <p className="experience-eyebrow">{activeSection.eyebrow}</p>
-              <h2 id="support-section-title">문의 내용</h2>
-              <p>{activeSection.description}</p>
-            </div>
-
-            {createElement('zoj-contact-form', {
-              'heading-hidden': '',
-              style: { '--zoj-contact-padding': '0' },
-              'onzoj:contact-state': (event: CustomEvent<{ dirty: boolean; pending: boolean }>) =>
-                setContactState(event.detail),
-            })}
-          </ExperienceReveal>
-        </section>
-      </article>
+        <header className="support-section-intro">
+          <h1 id="support-title-contact">문의 내용</h1>
+          <p>{activeSection.description}</p>
+        </header>
+        {createElement('zoj-contact-form', {
+          id: 'support-panel-contact',
+          'heading-hidden': '',
+          style: { '--zoj-contact-padding': '0' },
+          'onzoj:contact-state': (
+            event: CustomEvent<{ dirty: boolean; pending: boolean }>,
+          ) => setContactState(event.detail),
+        })}
+      </section>
     </div>
   );
 }
